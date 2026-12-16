@@ -60,6 +60,21 @@ By default (`SWIGGY_MCP_MODE=sandbox`), all 17 tools execute against a stateful 
 
 Every MCP invocation emits structured JSON-RPC telemetry into the **MCP Trace Inspector Drawer** and the interactive **`/mcp` Playground**, giving judges and engineers full observability into tool latency, request/response payloads, and sandbox vs. live mode status.
 
+### Hostel Pool-Drop MCP Sequence & Judge Demo Flow (`/pool` & `/pool/[id]`)
+
+1. **Discover & Launch (`/pool`)**:
+   - Click **Sync Nearby via Swiggy MCP** to call `get_addresses` + `search_restaurants`.
+   - Click **Create New Pool-Drop** to search kitchens via `search_restaurants`, set a 10/15/20 min gate window, and jump straight into `/pool/[id]`.
+2. **Add Cravings & Simulate Roommate Join (`/pool/[id]`)**:
+   - Browse the kitchen menu (`get_restaurant_menu`) with **Pure Veg** and **Under ₹150** filters.
+   - Click **Simulate Roommate Join (+1 Peer)** to watch a hostel peer (e.g., *Aarav · Room 304*) join in real time, pushing the **MOV Progress Meter** across **₹199 (Free Delivery)**, **₹299 (`SWIGGYSTUDENT`)**, **₹499 (`POOLPARTY150`)**, and **₹799 (`MEGAHOSTEL225`)**.
+3. **AI Coupon Optimizer & MCP Cart Sync**:
+   - Click **Sync & Optimize via MCP** to run the live 4-step pipeline:
+     `flush_food_cart` → `update_food_cart` → `fetch_food_coupons` → `apply_food_coupon`.
+   - Inspect proportional GST/delivery/coupon allocation in the **Transparent Pro-Rata Bill Split** table and **Solo vs. Pool-Drop Savings** banner.
+4. **Consolidated Gate Checkout & Live Tracker**:
+   - Click **Lock Pool & Checkout via Swiggy MCP** to run `get_payment_options` → `place_food_order` → `track_food_order`, revealing the **Live Gate Drop Tracker**, **Gate Pickup OTP**, and roommate handoff checklist.
+
 ---
 
 ## 4. Tech Stack
