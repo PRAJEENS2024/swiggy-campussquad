@@ -3,13 +3,14 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Clock, Flame, Radio, Users } from "lucide-react";
-import { MOCK_POOLS } from "@/data/mock-pools";
 import { useCampus } from "@/context/CampusContext";
+import { usePoolStore } from "@/context/PoolContext";
 import { formatCountdown, formatINR } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
 
 export function LiveGateTicker() {
   const { selectedCampus } = useCampus();
+  const { pools } = usePoolStore();
   const [elapsedSec, setElapsedSec] = useState(0);
 
   useEffect(() => {
@@ -19,10 +20,10 @@ export function LiveGateTicker() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const campusPools = MOCK_POOLS.filter(
+  const campusPools = pools.filter(
     (pool) => pool.campusId === selectedCampus.id
   );
-  const displayPools = campusPools.length > 0 ? campusPools : MOCK_POOLS;
+  const displayPools = campusPools.length > 0 ? campusPools : pools;
 
   const tickerItems = [...displayPools, ...displayPools];
 
@@ -45,7 +46,7 @@ export function LiveGateTicker() {
                 return (
                   <Link
                     key={`${pool.id}-${idx}`}
-                    href="/pool"
+                    href={`/pool/${pool.id}`}
                     className="inline-flex items-center gap-2.5 text-xs whitespace-nowrap text-white/90 hover:text-[#FC8019] transition"
                   >
                     <Flame className="h-3.5 w-3.5 text-[#FC8019]" />
@@ -68,7 +69,7 @@ export function LiveGateTicker() {
 
       {/* Live Pool Cards Preview */}
       <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-        {MOCK_POOLS.map((pool) => {
+        {pools.slice(0, 3).map((pool) => {
           const remaining = Math.max(0, pool.countdownSeconds - elapsedSec);
           const progressPercent = Math.min(
             100,
@@ -78,7 +79,7 @@ export function LiveGateTicker() {
           return (
             <Link
               key={pool.id}
-              href="/pool"
+              href={`/pool/${pool.id}`}
               className="group rounded-2xl border border-[#ECE7E2] bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-[#FC8019]/50 hover:shadow-md"
             >
               <div className="flex items-start justify-between gap-2">

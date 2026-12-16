@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { useCampus } from "@/context/CampusContext";
+import { usePoolStore } from "@/context/PoolContext";
 import { formatINR } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -19,6 +20,22 @@ import { Button } from "@/components/ui/Button";
 export function HeroBanner() {
   const { selectedCampus, selectedGate, student, setGateModalOpen } =
     useCampus();
+  const { pools } = usePoolStore();
+
+  const liveCampusPoolsCount = Math.max(
+    selectedGate.activePoolsCount,
+    pools.filter((p) => p.campusId === selectedCampus.id).length
+  );
+  const liveAvgSavings =
+    pools.length > 0
+      ? Math.max(
+          selectedCampus.avgSavingsPerStudentINR,
+          Math.round(
+            pools.reduce((s, p) => s + p.estimatedSavingsPerStudentINR, 0) /
+              pools.length
+          )
+        )
+      : selectedCampus.avgSavingsPerStudentINR;
 
   const dailyRidersBatched = Math.round(
     selectedCampus.avgDailyBatchedOrders * 0.68
@@ -102,7 +119,7 @@ export function HeroBanner() {
                   Active Pools at Gate
                 </p>
                 <p className="font-display text-xl font-extrabold text-[#1B1E24]">
-                  {selectedGate.activePoolsCount} Live Windows
+                  {liveCampusPoolsCount} Live Windows
                 </p>
               </div>
             </div>
@@ -121,7 +138,7 @@ export function HeroBanner() {
                   Avg Student Savings Today
                 </p>
                 <p className="font-display text-xl font-extrabold text-[#1B1E24]">
-                  {formatINR(selectedCampus.avgSavingsPerStudentINR)} / order
+                  {formatINR(liveAvgSavings)} / order
                 </p>
               </div>
             </div>

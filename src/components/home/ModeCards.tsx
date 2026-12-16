@@ -11,12 +11,15 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { useCampus } from "@/context/CampusContext";
+import { usePoolStore } from "@/context/PoolContext";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
 export function ModeCards() {
   const { selectedGate } = useCampus();
+  const { pools } = usePoolStore();
+  const activePoolCount = Math.max(selectedGate.activePoolsCount, pools.length);
 
   return (
     <section aria-labelledby="mode-launchpad-heading" className="space-y-4">
@@ -50,7 +53,7 @@ export function ModeCards() {
             </div>
             <Badge variant="orange">
               <Clock className="h-3 w-3" />
-              {selectedGate.activePoolsCount} Drops Closing Soon
+              {activePoolCount} Drops Active Now
             </Badge>
           </div>
 
