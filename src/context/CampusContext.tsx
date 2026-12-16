@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useMemo, useState } from "react";
 import { CAMPUSES, DEFAULT_VERIFIED_STUDENT } from "@/data/campuses";
+import { useSwiggyMcp } from "@/context/McpTraceContext";
 import type {
   Campus,
   HostelGate,
@@ -76,13 +77,18 @@ const INITIAL_TRACES: McpToolCallTrace[] = [
 const CampusContext = createContext<CampusContextValue | undefined>(undefined);
 
 export function CampusProvider({ children }: { children: React.ReactNode }) {
+  const {
+    mode: mcpMode,
+    setMode: setMcpMode,
+    toggleMode: toggleMcpMode,
+    isDrawerOpen: isMcpDrawerOpen,
+    setDrawerOpen: setMcpDrawerOpen,
+  } = useSwiggyMcp();
   const [selectedCampusId, setSelectedCampusId] = useState<string>(CAMPUSES[0].id);
   const [selectedGateId, setSelectedGateId] = useState<string>(CAMPUSES[0].gates[0].id);
   const [student, setStudent] = useState<VerifiedStudent>(DEFAULT_VERIFIED_STUDENT);
-  const [mcpMode, setMcpMode] = useState<McpExecutionMode>("sandbox");
   const [mcpTraces, setMcpTraces] = useState<McpToolCallTrace[]>(INITIAL_TRACES);
-  const [isGateModalOpen, setGateModalOpen] = useState(false);
-  const [isMcpDrawerOpen, setMcpDrawerOpen] = useState(false);
+  const [isGateModalOpen, setGateModalOpen] = useState<boolean>(false);
 
   const selectedCampus = useMemo(
     () => CAMPUSES.find((c) => c.id === selectedCampusId) ?? CAMPUSES[0],
@@ -118,10 +124,6 @@ export function CampusProvider({ children }: { children: React.ReactNode }) {
 
   const updateStudentIdentity = (updates: Partial<VerifiedStudent>) => {
     setStudent((prev) => ({ ...prev, ...updates }));
-  };
-
-  const toggleMcpMode = () => {
-    setMcpMode((prev) => (prev === "sandbox" ? "live" : "sandbox"));
   };
 
   const addMcpTrace = (trace: McpToolCallTrace) => {
