@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-swiggy-orange: #FC8019;
+  --color-swiggy-orange-hover: #E56F0C;
+  --color-swiggy-orange-soft: #FFF1E6;
+  --color-dineout-violet: #6C47FF;
+  --color-dineout-violet-hover: #5835E8;
+  --color-dineout-violet-soft: #F1EDFF;
+  --color-savings-green: #1BA672;
+  --color-savings-green-soft: #E8F8F1;
+  --color-deep-slate: #1B1E24;
+  --color-muted-slate: #535665;
+  --color-warm-cream: #FFF7F2;
+  --color-border-subtle: #ECE7E2;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+
+  --shadow-card: 0 2px 12px -2px rgba(27, 30, 36, 0.06), 0 1px 3px 0 rgba(27, 30, 36, 0.04);
+  --shadow-card-hover: 0 14px 32px -8px rgba(27, 30, 36, 0.12), 0 4px 10px -2px rgba(27, 30, 36, 0.05);
+  --shadow-swiggy: 0 10px 26px -6px rgba(252, 128, 25, 0.36);
+  --shadow-dineout: 0 10px 26px -6px rgba(108, 71, 255, 0.34);
+  --shadow-drawer: -8px 0 36px -6px rgba(27, 30, 36, 0.16);
+}
+
 :root {
   /* Swiggy CampusSquad Brand Tokens */
   --swiggy-orange: #FC8019;
