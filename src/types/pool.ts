@@ -90,6 +90,7 @@ export interface PoolDropWindow {
   id: string;
   title: string;
   subtitle: string;
+  vibeTag?: string;
   campusId: string;
   gateId: string;
   gateName: string;
@@ -104,7 +105,86 @@ export interface PoolDropWindow {
   targetParticipants: number;
   participants: PoolParticipant[];
   couponCode: string;
+  appliedCouponDiscountINR?: number;
   estimatedSavingsPerStudentINR: number;
   ridersSavedCount: number;
   orders: PoolOrder[];
+  checkoutState?: PoolCheckoutState;
+}
+
+export interface PoolCouponTier {
+  id: string;
+  thresholdINR: number;
+  title: string;
+  badgeText: string;
+  rewardDescription: string;
+  couponCode?: string;
+  discountINR: number;
+  unlocked: boolean;
+  amountRemainingINR: number;
+}
+
+export interface PoolParticipantShare {
+  studentId: string;
+  studentName: string;
+  hostelBlock: string;
+  roomNumber?: string;
+  isCaptain?: boolean;
+  itemsCount: number;
+  itemSubtotalINR: number;
+  gstShareINR: number;
+  deliveryShareINR: number;
+  platformFeeShareINR: number;
+  couponDiscountShareINR: number;
+  netPayableINR: number;
+  soloEquivalentINR: number;
+  savingsVsSoloINR: number;
+  savingsPercent: number;
+  upiStatus: "pending" | "paid";
+  pickedUpAtGate?: boolean;
+}
+
+export interface SoloVsPoolComparison {
+  soloSubtotalINR: number;
+  soloDeliveryFeeINR: number;
+  soloSmallCartFeeINR: number;
+  soloPlatformFeeINR: number;
+  soloGstINR: number;
+  soloTotalINR: number;
+  poolItemSubtotalINR: number;
+  poolDeliveryShareINR: number;
+  poolPlatformFeeShareINR: number;
+  poolGstShareINR: number;
+  poolCouponDiscountShareINR: number;
+  poolTotalINR: number;
+  netSavingsINR: number;
+  savingsPercent: number;
+}
+
+export type GateDropStatus =
+  | "ORDER_CONFIRMED"
+  | "RESTAURANT_PREPARING"
+  | "BAG_PICKED_UP"
+  | "ARRIVING_AT_GATE"
+  | "DELIVERED_AT_GATE";
+
+export interface McpSyncStep {
+  id: string;
+  toolName: string;
+  label: string;
+  status: "idle" | "running" | "done" | "error";
+  latencyMs?: number;
+  detail?: string;
+}
+
+export interface PoolCheckoutState {
+  isCheckedOut: boolean;
+  orderId?: string;
+  paymentMethod?: string;
+  gatePickupCode?: string;
+  riderName?: string;
+  etaMinutes?: number;
+  gateStatus?: GateDropStatus;
+  checkedOutAtIso?: string;
+  collectedStudentIds?: string[];
 }
