@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CampusProvider } from "@/context/CampusContext";
+import { McpTraceProvider } from "@/context/McpTraceContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { CampusGateModal } from "@/components/campus/CampusGateModal";
@@ -35,15 +36,17 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${plusJakartaSans.variable} min-h-screen bg-[#FFF7F2] font-sans text-[#1B1E24] antialiased`}
       >
-        <CampusProvider>
-          <div className="flex min-h-screen flex-col">
-            <Navbar />
-            <main className="flex-1 pb-24 lg:pb-12">{children}</main>
-            <MobileNav />
-          </div>
-          <CampusGateModal />
-          <McpTraceDrawer />
-        </CampusProvider>
+        <McpTraceProvider>
+          <CampusProvider>
+            <div className="flex min-h-screen flex-col">
+              <Navbar />
+              <main className="flex-1 pb-24 lg:pb-12">{children}</main>
+              <MobileNav />
+            </div>
+            <CampusGateModal />
+            <McpTraceDrawer />
+          </CampusProvider>
+        </McpTraceProvider>
       </body>
     </html>
   );
