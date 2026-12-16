@@ -19,6 +19,7 @@ import { Card } from "@/components/ui/Card";
 import { AiCouponOptimizerCard } from "@/components/pool/AiCouponOptimizerCard";
 import { GateBatchingImpactStrip } from "@/components/pool/GateBatchingImpactStrip";
 import { LiveGateDropTracker } from "@/components/pool/LiveGateDropTracker";
+import { MobilePoolSummaryBar } from "@/components/pool/MobilePoolSummaryBar";
 import { MovProgressMeter } from "@/components/pool/MovProgressMeter";
 import { PoolCheckoutDrawer } from "@/components/pool/PoolCheckoutDrawer";
 import { PoolRoomHeader } from "@/components/pool/PoolRoomHeader";
@@ -194,6 +195,12 @@ export default function PoolRoomPage() {
           )}
         </div>
       </div>
+
+      {/* Sticky Mobile Summary Bar */}
+      <MobilePoolSummaryBar
+        pool={pool}
+        onCheckoutClick={() => setCheckoutOpen(true)}
+      />
 
       {/* Consolidated Gate Checkout Drawer */}
       <PoolCheckoutDrawer
