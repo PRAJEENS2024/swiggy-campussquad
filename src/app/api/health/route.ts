@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
+import { getServerEndpointUrl, getToolsForServer } from "@/lib/mcp/registry";
+import { resolveLiveAccessToken } from "@/lib/mcp/session";
 
 export async function GET() {
   const mode = process.env.SWIGGY_MCP_MODE === "live" ? "live" : "sandbox";
-  const foodUrl =
-    process.env.SWIGGY_MCP_FOOD_URL ?? "https://mcp.swiggy.com/food";
-  const dineoutUrl =
-    process.env.SWIGGY_MCP_DINEOUT_URL ?? "https://mcp.swiggy.com/dineout";
-  const hasAuthToken = Boolean(process.env.SWIGGY_MCP_AUTH_TOKEN?.trim());
+  const foodTools = getToolsForServer("food");
+  const dineoutTools = getToolsForServer("dineout");
+  const auth = await resolveLiveAccessToken();
 
   return NextResponse.json(
     {
@@ -16,9 +16,15 @@ export async function GET() {
       timestamp: new Date().toISOString(),
       mcp: {
         mode,
-        foodEndpoint: foodUrl,
-        dineoutEndpoint: dineoutUrl,
-        authConfigured: hasAuthToken,
+        foodEndpoint: getServerEndpointUrl("food"),
+        dineoutEndpoint: getServerEndpointUrl("dineout"),
+        authConfigured: Boolean(auth.token),
+        authSource: auth.source,
+        registry: {
+          foodToolsCount: foodTools.length,
+          dineoutToolsCount: dineoutTools.length,
+          totalToolsCount: foodTools.length + dineoutTools.length,
+        },
       },
     },
     { status: 200 }
