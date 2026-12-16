@@ -129,7 +129,7 @@ export function handleFoodCartTool(
           }>)
         : [];
 
-      let nextItems: SandboxCartLine[] =
+      const nextItems: SandboxCartLine[] =
         mode === "replace" || store.cart.restaurantId !== restaurant.id
           ? []
           : [...store.cart.items];
