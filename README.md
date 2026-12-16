@@ -32,16 +32,33 @@ Swiggy CampusSquad unifies two campus-native workflows inside a single Swiggy co
 
 ---
 
-## 3. Swiggy MCP Integration Plan
+## 3. Swiggy MCP Integration & Tool Matrix
 
-Swiggy CampusSquad is architected around Swiggy's Model Context Protocol (MCP) endpoints with a deterministic **Sandbox Mode** and **Live MCP Mode** toggle:
+Swiggy CampusSquad implements a full **Streamable HTTP JSON-RPC 2.0** client and **OAuth 2.1 PKCE** bridge for Swiggy's two official MCP servers, backed by a **100% schema-authentic Sandbox Execution Engine** with automatic Live → Sandbox failover.
 
-| Surface | Endpoint | Core MCP Tools |
-| :--- | :--- | :--- |
-| **Swiggy Food MCP** | `https://mcp.swiggy.com/food` | `get_addresses`, `search_restaurants`, `get_restaurant_menu`, `fetch_food_coupons`, `update_food_cart`, `apply_food_coupon` |
-| **Swiggy Dineout MCP** | `https://mcp.swiggy.com/dineout` | `search_dineout_restaurants`, `get_dineout_availability`, `book_dineout_table` |
+| Surface | Endpoint | Protocol | Registered Tools (17 Total) |
+| :--- | :--- | :--- | :--- |
+| **Swiggy Food MCP** | `https://mcp.swiggy.com/food` | Streamable HTTP · JSON-RPC 2.0 · OAuth 2.1 PKCE | `get_addresses`, `search_restaurants`, `search_menu`, `get_restaurant_menu`, `update_food_cart`, `get_food_cart`, `flush_food_cart`, `fetch_food_coupons`, `apply_food_coupon`, `get_payment_options`, `place_food_order`, `track_food_order` |
+| **Swiggy Dineout MCP** | `https://mcp.swiggy.com/dineout` | Streamable HTTP · JSON-RPC 2.0 · OAuth 2.1 PKCE | `search_restaurants_dineout`, `get_restaurant_details`, `get_available_slots`, `book_table`, `get_booking_status` |
 
-Every MCP invocation emits structured JSON-RPC telemetry into the **MCP Trace Drawer**, giving judges and engineers full observability into tool latency, request payloads, coupon optimizations, and sandbox vs. live mode status.
+### Running in Sandbox Mode (Default — Zero Credentials Needed)
+By default (`SWIGGY_MCP_MODE=sandbox`), all 17 tools execute against a stateful in-memory campus store (`src/lib/mcp/sandbox-store.ts`) mirroring Swiggy's real MCP contracts (`vegFilter: 1`, `STORE_99` / `BOLT` collections, `offers.coupon_discount`, evening Dineout slots, and order/booking tracking).
+
+### Connecting a Real Swiggy Account over Localhost (OAuth 2.1 PKCE)
+1. Set `NEXT_PUBLIC_APP_URL=http://localhost:3000` and a 32+ character `SWIGGY_MCP_SESSION_SECRET` in `.env.local`.
+2. Start the dev server (`npm run dev`) and visit [http://localhost:3000/mcp](http://localhost:3000/mcp) (or open the **MCP Trace** drawer).
+3. Click **Connect Swiggy Account (OAuth 2.1)**:
+   - `GET /api/mcp/auth/start` generates an RFC 7636 S256 PKCE verifier/challenge + HMAC-SHA256 CSRF state, discovers `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`, and attempts Dynamic Client Registration.
+   - `GET /api/mcp/auth/callback` exchanges the authorization code and seals the access token inside an AES-256-GCM encrypted **HttpOnly** cookie (`swiggy_mcp_session`).
+   - If upstream OAuth discovery is gated or the token expires, `/api/mcp/invoke` automatically fails over to Sandbox mode with a telemetry warning in the Trace Inspector.
+
+### MCP API Endpoints
+- `GET /api/mcp/status` — Active connection state, endpoints, and Food/Dineout tool counts
+- `GET /api/mcp/tools?server=food|dineout` — Full Zod-validated tool catalog and stage groupings
+- `POST /api/mcp/invoke` — Unified tool execution router returning raw JSON-RPC 2.0 envelopes + `latencyMs`
+- `GET /api/mcp/auth/start`, `GET /api/mcp/auth/callback`, `POST /api/mcp/auth/logout` — OAuth 2.1 PKCE lifecycle
+
+Every MCP invocation emits structured JSON-RPC telemetry into the **MCP Trace Inspector Drawer** and the interactive **`/mcp` Playground**, giving judges and engineers full observability into tool latency, request/response payloads, and sandbox vs. live mode status.
 
 ---
 
@@ -95,21 +112,27 @@ npm run build
 ```text
 src/
 ├── app/
-│   ├── api/health/route.ts   # App & Swiggy MCP config health endpoint
-│   ├── dineout/page.tsx      # Squad Dineout concierge route
-│   ├── impact/page.tsx       # Unit economics & sustainability impact route
-│   ├── pool/page.tsx         # Hostel Pool-Drop route
-│   ├── globals.css           # Swiggy CampusSquad design tokens & animations
-│   ├── layout.tsx            # Root layout with Google Fonts & CampusProvider
-│   └── page.tsx              # Mode-Selector Home & live campus pulse
+│   ├── api/
+│   │   ├── health/route.ts         # App & Swiggy MCP config + registry counts
+│   │   └── mcp/                    # status, tools, invoke, auth/{start,callback,logout}
+│   ├── dineout/page.tsx            # Squad Dineout concierge route
+│   ├── impact/page.tsx             # Unit economics & sustainability impact route
+│   ├── mcp/page.tsx                # Swiggy MCP Architecture & Live Playground
+│   ├── pool/page.tsx               # Hostel Pool-Drop route
+│   ├── globals.css                 # Swiggy CampusSquad design tokens & animations
+│   ├── layout.tsx                  # Root layout with Google Fonts, McpTraceProvider & CampusProvider
+│   └── page.tsx                    # Mode-Selector Home & live campus pulse
 ├── components/
-│   ├── campus/               # Campus Gate & Student ID Quick-Switch modal
-│   ├── home/                 # HeroBanner, ModeCards, LiveGateTicker, EcosystemStrip
-│   ├── layout/               # Navbar & mobile BottomTabBar
-│   ├── mcp/                  # Floating MCP Trace Drawer shell
-│   └── ui/                   # Button, Card, StatCard, Badge, Drawer, Modal
-├── context/                  # CampusContext (selected campus, gate, student badge, MCP mode)
-├── data/                     # Campuses, curated restaurants, and active mock pool windows
-├── lib/                      # Utilities & Zod validation schemas
-└── types/                    # Domain models (campus, pool, dineout, mcp)
+│   ├── campus/                     # Campus Gate & Student ID Quick-Switch modal
+│   ├── home/                       # HeroBanner, ModeCards, LiveGateTicker, EcosystemStrip
+│   ├── layout/                     # Navbar & mobile BottomTabBar
+│   ├── mcp/                        # McpTraceDrawer, McpTraceCard, McpJsonViewer, McpConnectionPanel, McpToolPlayground
+│   └── ui/                         # Button, Card, StatCard, Badge, Drawer, Modal
+├── context/                        # CampusContext & McpTraceContext (useSwiggyMcp)
+├── data/                           # Campuses, curated restaurants, and active mock pool windows
+├── lib/
+│   ├── mcp/                        # registry, tools-food, tools-dineout, pkce, oauth-discovery, session, live-client, sandbox-*, router
+│   ├── schemas/                    # Zod validation schemas
+│   └── utils.ts                    # Class merge & INR/countdown helpers
+└── types/                          # Domain models (campus, pool, dineout, mcp)
 ```
