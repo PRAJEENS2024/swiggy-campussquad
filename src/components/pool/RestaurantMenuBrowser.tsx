@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
   Clock,
   Leaf,
@@ -99,11 +100,11 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
     <Card className="p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-lg font-extrabold text-[#1B1E24]">
+          <h2 className="font-display text-lg font-extrabold text-[#0F1117]">
             Add Your Craving to Squad Crate
           </h2>
           <p className="text-xs text-[#535665]">
-            Adding as <strong className="text-[#1B1E24]">{student.name}</strong>{" "}
+            Adding as <strong className="text-[#0F1117]">{student.name}</strong>{" "}
             ({student.hostelBlock})
           </p>
         </div>
@@ -112,10 +113,10 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
           type="button"
           onClick={() => void handleSyncMenu()}
           disabled={isLoadingMenu}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#ECE7E2] bg-[#FFF7F2] px-3 py-1.5 text-xs font-semibold text-[#1B1E24] hover:border-[#FC8019]/50 cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#0F1117]/10 bg-[#FAF9F6] px-3 py-1.5 text-xs font-bold text-[#0F1117] hover:border-[#FF5200]/50 hover:bg-[#FFF1E8] cursor-pointer disabled:opacity-50"
         >
           <RefreshCw
-            className={cn("h-3.5 w-3.5 text-[#FC8019]", isLoadingMenu && "animate-spin")}
+            className={cn("h-3.5 w-3.5 text-[#FF5200]", isLoadingMenu && "animate-spin")}
           />
           <span>Sync Menu (MCP)</span>
         </button>
@@ -130,7 +131,7 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search dishes in this kitchen..."
-            className="w-full rounded-xl border border-[#ECE7E2] bg-[#FFFDFB] py-2 pl-8 pr-3 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none"
+            className="w-full rounded-xl border border-[#0F1117]/10 bg-[#FAF9F6] py-2 pl-8 pr-3 text-xs font-medium text-[#0F1117] focus:border-[#FF5200] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -141,11 +142,11 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer",
               pureVegOnly
-                ? "border-[#1BA672] bg-[#E8F8F1] text-[#147A53]"
-                : "border-[#ECE7E2] bg-white text-[#535665]"
+                ? "border-[#00A86B] bg-[#E5F8F0] text-[#008756]"
+                : "border-[#0F1117]/10 bg-white text-[#535665]"
             )}
           >
-            <Leaf className="h-3.5 w-3.5 text-[#1BA672]" />
+            <Leaf className="h-3.5 w-3.5 text-[#00A86B]" />
             Pure Veg
           </button>
 
@@ -155,11 +156,11 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer",
               under150Only
-                ? "border-[#FC8019] bg-[#FFF1E6] text-[#D86304]"
-                : "border-[#ECE7E2] bg-white text-[#535665]"
+                ? "border-[#FF5200] bg-[#FFF1E8] text-[#E64500]"
+                : "border-[#0F1117]/10 bg-white text-[#535665]"
             )}
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#FC8019]" />
+            <Sparkles className="h-3.5 w-3.5 text-[#FF5200]" />
             Under ₹150
           </button>
         </div>
@@ -168,7 +169,7 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
       {/* Dish List */}
       <div className="space-y-3">
         {filteredMenu.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#ECE7E2] bg-[#FFF7F2]/60 p-6 text-center text-xs text-[#535665]">
+          <div className="rounded-2xl border border-dashed border-[#0F1117]/15 bg-[#FAF9F6] p-6 text-center text-xs text-[#535665]">
             No dishes match your active filters. Toggle off Pure Veg or Under
             ₹150 to see full menu.
           </div>
@@ -179,7 +180,7 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
             return (
               <div
                 key={item.id}
-                className="flex items-start justify-between gap-4 rounded-2xl border border-[#ECE7E2] bg-[#FFFDFB] p-4 transition hover:border-[#FC8019]/40"
+                className="flex items-start justify-between gap-4 rounded-2xl border border-[#0F1117]/8 bg-[#FAF9F6] p-4 transition hover:border-[#FF5200]/35 hover:bg-white"
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -188,7 +189,7 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
                     </Badge>
                     {item.isStudentFavorite && (
                       <Badge variant="orange" className="px-2 py-0 text-[10px]">
-                        Student Favorite
+                        Bestseller
                       </Badge>
                     )}
                     <span className="inline-flex items-center gap-1 text-[11px] text-[#535665]">
@@ -197,7 +198,7 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
                     </span>
                   </div>
 
-                  <h3 className="font-display text-sm font-bold text-[#1B1E24]">
+                  <h3 className="font-display text-sm font-extrabold text-[#0F1117]">
                     {item.name}
                   </h3>
                   <p className="text-xs leading-relaxed text-[#535665]">
@@ -205,7 +206,7 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
                   </p>
 
                   <div className="flex items-center gap-2 pt-1">
-                    <span className="font-display text-sm font-extrabold text-[#1B1E24]">
+                    <span className="font-display text-sm font-extrabold text-[#0F1117]">
                       {formatINR(item.priceINR)}
                     </span>
                     {item.originalPriceINR && (
@@ -216,44 +217,47 @@ export function RestaurantMenuBrowser({ pool }: RestaurantMenuBrowserProps) {
                   </div>
                 </div>
 
-                {/* Swiggy-style ADD / Stepper */}
+                {/* Spring-Tactile Swiggy ADD / Stepper */}
                 <div className="shrink-0 pt-2">
                   {qty === 0 ? (
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.94 }}
                       disabled={isLocked}
                       onClick={() => void updateStudentItem(pool.id, item.id, 1)}
-                      className="rounded-xl border border-[#1BA672]/40 bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-[#1BA672] shadow-xs transition hover:bg-[#1BA672] hover:text-white disabled:opacity-40 cursor-pointer"
+                      className="rounded-xl border border-[#00A86B]/35 bg-white px-5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-[#00A86B] shadow-xs transition hover:bg-[#00A86B] hover:text-white disabled:opacity-40 cursor-pointer"
                     >
                       ADD
-                    </button>
+                    </motion.button>
                   ) : (
-                    <div className="inline-flex items-center rounded-xl border border-[#1BA672] bg-[#E8F8F1] text-[#147A53] shadow-xs">
-                      <button
+                    <div className="inline-flex items-center rounded-xl border border-[#00A86B] bg-[#E5F8F0] text-[#008756] shadow-xs">
+                      <motion.button
                         type="button"
+                        whileTap={{ scale: 0.9 }}
                         disabled={isLocked}
                         onClick={() =>
                           void updateStudentItem(pool.id, item.id, -1)
                         }
                         aria-label={`Remove one ${item.name}`}
-                        className="px-2.5 py-1.5 hover:bg-[#1BA672]/15 rounded-l-xl disabled:opacity-40 cursor-pointer"
+                        className="px-2.5 py-1.5 hover:bg-[#00A86B]/15 rounded-l-xl disabled:opacity-40 cursor-pointer"
                       >
                         <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="px-2 font-mono text-xs font-extrabold">
+                      </motion.button>
+                      <span className="px-2.5 font-mono text-xs font-extrabold">
                         {qty}
                       </span>
-                      <button
+                      <motion.button
                         type="button"
+                        whileTap={{ scale: 0.9 }}
                         disabled={isLocked}
                         onClick={() =>
                           void updateStudentItem(pool.id, item.id, 1)
                         }
                         aria-label={`Add one ${item.name}`}
-                        className="px-2.5 py-1.5 hover:bg-[#1BA672]/15 rounded-r-xl disabled:opacity-40 cursor-pointer"
+                        className="px-2.5 py-1.5 hover:bg-[#00A86B]/15 rounded-r-xl disabled:opacity-40 cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
-                      </button>
+                      </motion.button>
                     </div>
                   )}
                 </div>
