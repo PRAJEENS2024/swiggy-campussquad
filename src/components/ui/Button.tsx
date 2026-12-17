@@ -9,6 +9,7 @@ export type ButtonVariant =
   | "dineout"
   | "savings"
   | "secondary"
+  | "glass"
   | "outline"
   | "ghost";
 
@@ -31,6 +32,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "btn-shine bg-gradient-to-r from-[#00A86B] to-[#059669] text-white shadow-[0_10px_22px_-6px_rgba(0,168,107,0.35)] hover:brightness-[1.04]",
   secondary:
     "bg-[#0F1117] text-white border border-white/10 hover:bg-[#1A1E29] shadow-sm",
+  glass:
+    "border border-white/18 bg-white/10 text-white backdrop-blur-md hover:bg-white/18 hover:border-white/30 shadow-sm",
   outline:
     "border border-[#0F1117]/12 bg-white text-[#0F1117] hover:border-[#FF5200]/45 hover:bg-[#FFF7F2] shadow-[0_1px_2px_rgba(15,17,23,0.04)]",
   ghost:

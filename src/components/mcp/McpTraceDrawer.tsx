@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Activity,
   ExternalLink,
   Link2,
   LogOut,
