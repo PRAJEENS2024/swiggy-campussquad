@@ -11,6 +11,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { useCampus } from "@/context/CampusContext";
+import { useOutingStore } from "@/context/OutingContext";
 import { usePoolStore } from "@/context/PoolContext";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -19,7 +20,9 @@ import { Card } from "@/components/ui/Card";
 export function ModeCards() {
   const { selectedGate } = useCampus();
   const { pools } = usePoolStore();
+  const { outings } = useOutingStore();
   const activePoolCount = Math.max(selectedGate.activePoolsCount, pools.length);
+  const topOuting = outings[0];
 
   return (
     <section aria-labelledby="mode-launchpad-heading" className="space-y-4">
@@ -110,7 +113,7 @@ export function ModeCards() {
             </div>
             <Badge variant="dineout">
               <Sparkles className="h-3 w-3" />
-              AI Dietary Harmonizer
+              {outings.length} Active Squad Polls
             </Badge>
           </div>
 
@@ -143,10 +146,20 @@ export function ModeCards() {
             </li>
           </ul>
 
-          <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#ECE7E2] pt-4">
-            <span className="text-xs font-semibold text-[#535665]">
-              Powered by <code className="text-[#6C47FF]">mcp.swiggy.com/dineout</code>
-            </span>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#ECE7E2] pt-4">
+            {topOuting ? (
+              <Link
+                href={`/dineout/${topOuting.id}`}
+                className="text-xs font-bold text-[#6C47FF] hover:underline truncate max-w-[210px]"
+              >
+                Live Poll: {topOuting.title} →
+              </Link>
+            ) : (
+              <span className="text-xs font-semibold text-[#535665]">
+                Powered by{" "}
+                <code className="text-[#6C47FF]">mcp.swiggy.com/dineout</code>
+              </span>
+            )}
             <Link href="/dineout">
               <Button variant="dineout" size="md">
                 Launch Concierge

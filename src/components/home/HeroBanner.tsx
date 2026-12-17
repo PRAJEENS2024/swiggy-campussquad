@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { useCampus } from "@/context/CampusContext";
+import { useOutingStore } from "@/context/OutingContext";
 import { usePoolStore } from "@/context/PoolContext";
 import { formatINR } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
@@ -21,6 +22,7 @@ export function HeroBanner() {
   const { selectedCampus, selectedGate, student, setGateModalOpen } =
     useCampus();
   const { pools } = usePoolStore();
+  const { outings } = useOutingStore();
 
   const liveCampusPoolsCount = Math.max(
     selectedGate.activePoolsCount,
@@ -93,7 +95,7 @@ export function HeroBanner() {
             </Link>
             <Link href="/dineout">
               <Button variant="dineout" size="lg" className="w-full sm:w-auto">
-                Plan Squad Dineout
+                Plan Squad Dineout ({outings.length} Polls)
               </Button>
             </Link>
             <button
