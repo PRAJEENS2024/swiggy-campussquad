@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CampusProvider } from "@/context/CampusContext";
@@ -26,10 +26,32 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#FC8019",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Swiggy CampusSquad | Hostel Pool-Drop & Squad Dineout",
+  title: {
+    default: "Swiggy CampusSquad | Hostel Pool-Drop & AI Squad Dineout",
+    template: "%s | Swiggy CampusSquad",
+  },
   description:
-    "Hyperlocal Hostel Pool-Drop delivery batching and AI Squad Dineout concierge powered by Swiggy MCP — Food for Thought 2.0.",
+    "Hyperlocal Hostel Pool-Drop batching, AI Squad Dineout Concierge, and Stay-In Hostel Party Flip powered by Swiggy Food & Dineout MCP — Food for Thought 2.0.",
+  keywords: [
+    "Swiggy CampusSquad",
+    "Food for Thought 2.0",
+    "Hostel Pool-Drop",
+    "Swiggy Dineout",
+    "Swiggy MCP",
+  ],
+  openGraph: {
+    title: "Swiggy CampusSquad — Food for Thought 2.0",
+    description:
+      "Batch hostel cravings with ₹0 delivery fees, vote & book Squad Dineout tables, and inspect live Swiggy MCP JSON-RPC telemetry.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
