@@ -10,7 +10,8 @@ import {
   DEFAULT_ECONOMICS_INPUT,
 } from "@/lib/impact/scale-projector";
 import type { CampusEconomicsInput } from "@/types/impact";
-import { Badge } from "@/components/ui/Badge";
+import { SwiggyDineoutLockup } from "@/components/brand/SwiggyLogo";
+import { FadeInUp } from "@/components/motion/MotionPrimitives";
 import { Button } from "@/components/ui/Button";
 import { CampusAssumptionsPanel } from "@/components/impact/CampusAssumptionsPanel";
 import { CampusValidationInsightsCard } from "@/components/impact/CampusValidationInsightsCard";
@@ -38,37 +39,47 @@ export default function ImpactPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-7 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <Badge variant="savings">
-            <Activity className="h-3 w-3" />
-            Swiggy Business Impact &amp; Execution Simulator
-          </Badge>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-[#1B1E24]">
-            Campus Batching Unit Economics &amp; Rollout P&amp;L
-          </h1>
-          <p className="mt-1 text-sm text-[#535665]">
-            Model AOV lift, gate-wait compression, Dineout incremental covers,
-            and national 300-campus ROI in real time.
-          </p>
-        </div>
+      {/* Executive Obsidian Header */}
+      <FadeInUp>
+        <section className="surface-obsidian relative overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-8 text-white shadow-2xl">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#FF5200]/22 blur-3xl animate-aurora" />
+          <div className="pointer-events-none absolute -left-12 bottom-0 h-44 w-44 rounded-full bg-[#00A86B]/18 blur-3xl" />
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Link href="/mcp">
-            <Button variant="outline" size="sm">
-              <Sparkles className="h-3.5 w-3.5 text-[#FC8019]" />
-              Inspect MCP Bridge
-            </Button>
-          </Link>
-          <Link href="/">
-            <Button variant="outline" size="sm">
-              <ArrowLeft className="h-4 w-4" />
-              Home
-            </Button>
-          </Link>
-        </div>
-      </div>
+          <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-2.5 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-3">
+                <SwiggyDineoutLockup theme="dark" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399]/35 bg-[#00A86B]/20 px-3 py-1 text-[11px] font-bold text-[#6EE7B7]">
+                  <Activity className="h-3 w-3" />
+                  Business Impact &amp; P&amp;L Simulator
+                </span>
+              </div>
+              <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                Campus Batching Unit Economics &amp; Rollout P&amp;L
+              </h1>
+              <p className="text-sm text-white/75 leading-relaxed">
+                Model AOV lift, gate-wait compression, Dineout incremental
+                covers, and national 300-campus ROI in real time.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link href="/mcp">
+                <Button variant="glass" size="sm">
+                  <Sparkles className="h-3.5 w-3.5 text-[#FF7A1A]" />
+                  Inspect MCP Bridge
+                </Button>
+              </Link>
+              <Link href="/">
+                <Button variant="glass" size="sm">
+                  <ArrowLeft className="h-4 w-4" />
+                  Home
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </FadeInUp>
 
       {/* Interactive Assumptions & Scale Presets */}
       <CampusAssumptionsPanel value={input} onChange={setInput} />

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { BarChart3 } from "lucide-react";
 import { cn, formatINR } from "@/lib/utils";
 import type { ScaleProjectionPoint } from "@/types/impact";
@@ -39,20 +40,22 @@ export function MultiCampusScaleChart({
   return (
     <Card className="p-5 sm:p-6 space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-[#6C47FF]" />
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDE9FE] text-[#5B3DF5]">
+            <BarChart3 className="h-4.5 w-4.5" />
+          </div>
           <div>
-            <h2 className="font-display text-lg font-extrabold text-[#1B1E24]">
+            <h2 className="font-display text-lg font-extrabold text-[#0F1117]">
               Multi-Campus Scale Projection (Pilot → National)
             </h2>
-            <p className="text-xs text-[#535665]">
+            <p className="text-xs text-[#4B5563]">
               Linear scalability from 1 residential campus to 300 campuses
               nationwide.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 rounded-xl border border-[#ECE7E2] bg-[#FFF7F2] p-1 self-start">
+        <div className="flex items-center gap-1 rounded-xl border border-[#E5E7EB] bg-[#F7F6F2] p-1 self-start">
           {(
             [
               { key: "gmv", label: "Monthly GMV" },
@@ -65,10 +68,10 @@ export function MultiCampusScaleChart({
               type="button"
               onClick={() => setMetric(tab.key)}
               className={cn(
-                "rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer",
+                "rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer whitespace-nowrap",
                 metric === tab.key
-                  ? "bg-[#1B1E24] text-white"
-                  : "text-[#535665] hover:text-[#1B1E24]"
+                  ? "bg-[#0F1117] text-white shadow-xs"
+                  : "text-[#4B5563] hover:text-[#0F1117]"
               )}
             >
               {tab.label}
@@ -90,19 +93,19 @@ export function MultiCampusScaleChart({
 
           const barGradient =
             point.tierKey === "pilot"
-              ? "from-[#FC8019] to-[#FF9D47]"
+              ? "from-[#FF5200] to-[#FF7A1A]"
               : point.tierKey === "regional"
-              ? "from-[#6C47FF] to-[#8C6EFF]"
-              : "from-[#1BA672] to-[#2EC78E]";
+              ? "from-[#5B3DF5] to-[#7C3AED]"
+              : "from-[#00A86B] to-[#34D399]";
 
           return (
             <div
               key={point.tierKey}
-              className="rounded-2xl border border-[#ECE7E2] bg-[#FFFDFB] p-4 space-y-2.5"
+              className="rounded-2xl border border-[#E5E7EB] bg-[#F7F6F2]/60 p-4 space-y-2.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-display text-sm font-extrabold text-[#1B1E24]">
+                  <span className="font-display text-sm font-extrabold text-[#0F1117]">
                     {point.label}
                   </span>
                   <Badge variant="neutral" className="text-[10px]">
@@ -112,7 +115,7 @@ export function MultiCampusScaleChart({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="font-display text-base font-extrabold text-[#1B1E24]">
+                  <span className="font-display text-base font-extrabold text-[#0F1117]">
                     {formatScaleNumber(metric, val)}
                   </span>
                   <Badge variant="savings" className="text-[10px]">
@@ -121,13 +124,15 @@ export function MultiCampusScaleChart({
                 </div>
               </div>
 
-              <div className="h-3.5 w-full overflow-hidden rounded-full bg-[#ECE7E2]/65">
-                <div
+              <div className="h-3.5 w-full overflow-hidden rounded-full bg-[#E5E7EB]">
+                <motion.div
+                  initial={false}
+                  animate={{ width: `${visualPercent}%` }}
+                  transition={{ type: "spring", stiffness: 160, damping: 22 }}
                   className={cn(
-                    "h-full rounded-full bg-gradient-to-r transition-all duration-500",
+                    "h-full rounded-full bg-gradient-to-r",
                     barGradient
                   )}
-                  style={{ width: `${visualPercent}%` }}
                 />
               </div>
             </div>

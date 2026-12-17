@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { Bike, Clock, ShieldCheck } from "lucide-react";
 import type { FoodEconomicsResult } from "@/types/impact";
 import { Badge } from "@/components/ui/Badge";
@@ -136,12 +137,12 @@ export function RiderGateBatchingVisual({
         </div>
 
         {/* After: 1 Batched Swiggy Rider */}
-        <div className="rounded-2xl border border-[#1BA672]/35 bg-[#E8F8F1]/65 p-4 space-y-3">
+        <div className="rounded-2xl border border-[#00A86B]/35 bg-[#ECFDF5]/75 p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#147A53]">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#047857]">
               After: 1 Batched Pool-Drop
             </span>
-            <span className="rounded-full bg-[#1BA672] px-2 py-0.5 text-[11px] font-bold text-white">
+            <span className="rounded-full bg-[#00A86B] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-xs">
               3 mins single handoff
             </span>
           </div>
@@ -160,7 +161,7 @@ export function RiderGateBatchingVisual({
               height="86"
               rx="14"
               fill="#FFFFFF"
-              stroke="#FC8019"
+              stroke="#FF5200"
               strokeWidth="2"
             />
             <text
@@ -169,7 +170,7 @@ export function RiderGateBatchingVisual({
               textAnchor="middle"
               fontSize="10"
               fontWeight="800"
-              fill="#1B1E24"
+              fill="#0F1117"
             >
               1 Squad Crate
             </text>
@@ -179,7 +180,7 @@ export function RiderGateBatchingVisual({
               textAnchor="middle"
               fontSize="9"
               fontWeight="700"
-              fill="#FC8019"
+              fill="#FF5200"
             >
               5 Labeled Room Bags
             </text>
@@ -189,20 +190,28 @@ export function RiderGateBatchingVisual({
               textAnchor="middle"
               fontSize="9"
               fontWeight="600"
-              fill="#535665"
+              fill="#4B5563"
             >
               +₹12 Crate Bonus
             </text>
 
-            {/* Express Line */}
+            {/* Express Line + Animated Flow Pulse */}
             <path
               d="M 124 75 L 226 75"
               fill="none"
-              stroke="#1BA672"
+              stroke="#00A86B"
               strokeWidth="4"
               strokeLinecap="round"
             />
-            <circle cx="175" cy="75" r="14" fill="#FC8019" />
+            <motion.circle
+              cx="124"
+              cy="75"
+              r="4.5"
+              fill="#FF5200"
+              animate={{ cx: [130, 220], opacity: [0.3, 1, 0.3] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <circle cx="175" cy="75" r="14" fill="#FF5200" />
             <text
               x="175"
               y="79"
@@ -221,8 +230,8 @@ export function RiderGateBatchingVisual({
               width="120"
               height="86"
               rx="14"
-              fill="#1B1E24"
-              stroke="#1BA672"
+              fill="#0F1117"
+              stroke="#00A86B"
               strokeWidth="2"
             />
             <text
@@ -241,7 +250,7 @@ export function RiderGateBatchingVisual({
               textAnchor="middle"
               fontSize="10"
               fontWeight="700"
-              fill="#1BA672"
+              fill="#34D399"
             >
               3m Express Drop
             </text>
@@ -251,7 +260,7 @@ export function RiderGateBatchingVisual({
               textAnchor="middle"
               fontSize="9"
               fontWeight="600"
-              fill="#FFF7F2"
+              fill="#E5E7EB"
             >
               4 Rider Trips Freed
             </text>
@@ -259,13 +268,13 @@ export function RiderGateBatchingVisual({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ECE7E2] bg-[#FFF7F2] px-4 py-2.5 text-xs text-[#535665]">
-        <span className="inline-flex items-center gap-1.5 font-semibold text-[#1B1E24]">
-          <ShieldCheck className="h-4 w-4 text-[#1BA672]" />
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F7F6F2] px-4 py-2.5 text-xs text-[#4B5563]">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F1117]">
+          <ShieldCheck className="h-4 w-4 text-[#00A86B]" />
           Every batched drop frees {Math.max(1, avgPoolSize - 1)} extra delivery
           slots during 8–11 PM peak hours.
         </span>
-        <span className="font-bold text-[#FC8019]">
+        <span className="font-bold text-[#FF5200]">
           {food.monthlyRiderTripsSaved.toLocaleString("en-IN")} trips saved / mo
         </span>
       </div>
