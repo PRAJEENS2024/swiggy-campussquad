@@ -6,11 +6,12 @@ import {
   Cpu,
   MapPin,
   Plus,
-  Star,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ScoredDineoutVenue } from "@/types/dineout";
+import { CulinaryBanner } from "@/components/brand/CulinaryBanner";
+import { Tilt3DCard } from "@/components/motion/Tilt3DCard";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { DineoutDealBadge, PerHeadSavingsPill } from "./DineoutDealBadge";
@@ -29,124 +30,128 @@ export function VenueMatchCard({
   onInspectMcp,
 }: VenueMatchCardProps) {
   return (
-    <Card
-      hoverable
-      className={cn(
-        "flex flex-col justify-between p-5 space-y-4 transition-all",
-        isShortlisted
-          ? "border-[#6C47FF] bg-gradient-to-br from-white via-white to-[#F1EDFF]/70 ring-2 ring-[#6C47FF]/20"
-          : "border-[#ECE7E2] bg-white"
-      )}
-    >
-      <div className="space-y-3.5">
-        {/* Top Row: AI Match Score + Rating & Capacity */}
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#6C47FF] text-white shadow-sm">
-              <span className="font-display text-base font-extrabold leading-none">
-                {venue.matchScore}
+    <Tilt3DCard depth="subtle" glareOpacity={0.12} className="h-full">
+      <Card
+        className={cn(
+          "h-full overflow-hidden flex flex-col justify-between transition-all p-0",
+          isShortlisted
+            ? "border-[#5B3DF5] bg-gradient-to-br from-white via-white to-[#F3F0FF] ring-2 ring-[#5B3DF5]/20 shadow-lg"
+            : "border-[#E5E7EB] bg-white shadow-sm hover:shadow-md"
+        )}
+      >
+        <div>
+          <CulinaryBanner
+            restaurantName={venue.name}
+            rating={venue.rating}
+            mode="dineout"
+            topLeftSlot={
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#5B3DF5] to-[#7C3AED] px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm">
+                <span>{venue.matchScore}%</span>
+                <span className="font-semibold text-white/85">AI Match</span>
+              </div>
+            }
+            bottomRightSlot={
+              <span className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                <MapPin className="h-3 w-3 text-[#FF7A1A]" />
+                {venue.distanceKm} km
               </span>
-              <span className="text-[9px] font-bold uppercase tracking-wider opacity-85">
-                Match
-              </span>
-            </div>
+            }
+          />
+
+          <div className="p-5 space-y-3.5">
             <div>
-              <h3 className="font-display text-base font-extrabold text-[#1B1E24] leading-snug">
+              <h3 className="font-display text-base font-extrabold text-[#0F1117] leading-snug">
                 {venue.name}
               </h3>
-              <p className="text-xs text-[#535665]">
+              <p className="text-xs text-[#4B5563]">
                 {venue.cuisines.join(" • ")}
               </p>
             </div>
-          </div>
 
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F8F1] px-2 py-0.5 text-xs font-bold text-[#147A53]">
-            <Star className="h-3 w-3 fill-[#1BA672] text-[#1BA672]" />
-            {venue.rating}
-          </span>
+            {/* Deal & Per-Head Pill */}
+            <div className="space-y-2">
+              <DineoutDealBadge
+                discountPercent={venue.dineoutDiscountPercent}
+                dineCashCreditINR={
+                  venue.costBreakdown.studentDineCashCreditINR
+                }
+              />
+              <PerHeadSavingsPill breakdown={venue.costBreakdown} />
+            </div>
+
+            {/* Veg / Non-Veg Balance Meter & Capacity */}
+            <div className="rounded-xl border border-[#E5E7EB] bg-[#F7F6F2]/75 p-3 space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-semibold">
+                <span className="text-[#047857]">
+                  Dietary Harmony: {venue.vegHarmonyPercent}%
+                </span>
+                <span className="inline-flex items-center gap-1 text-[#4B5563]">
+                  <Users className="h-3 w-3 text-[#5B3DF5]" />
+                  Up to {venue.maxGroupCapacity} seats
+                </span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EDE9FE]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#00A86B] to-[#5B3DF5]"
+                  style={{ width: `${venue.vegHarmonyPercent}%` }}
+                />
+              </div>
+              <div className="flex items-center justify-between text-[11px] text-[#4B5563]">
+                <span>
+                  {venue.vegDishCount} Veg • {venue.nonVegDishCount} Non-Veg hits
+                </span>
+                <span className="font-semibold text-[#5B3DF5]">
+                  Dineout Partner
+                </span>
+              </div>
+            </div>
+
+            {/* AI Rationale Bullets */}
+            <ul className="space-y-1.5 text-xs text-[#4B5563]">
+              {venue.aiRationale.map((reason) => (
+                <li key={reason} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5B3DF5]" />
+                  <span>{reason}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Deal & Per-Head Pill */}
-        <div className="space-y-2">
-          <DineoutDealBadge
-            discountPercent={venue.dineoutDiscountPercent}
-            dineCashCreditINR={venue.costBreakdown.studentDineCashCreditINR}
-          />
-          <PerHeadSavingsPill breakdown={venue.costBreakdown} />
+        {/* Actions */}
+        <div className="flex items-center gap-2 border-t border-[#E5E7EB] px-5 py-3.5">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => onInspectMcp(venue)}
+            className="shrink-0"
+          >
+            <Cpu className="h-3.5 w-3.5 text-[#5B3DF5]" />
+            Inspect via MCP
+          </Button>
+
+          <Button
+            type="button"
+            variant={isShortlisted ? "savings" : "dineout"}
+            size="sm"
+            onClick={() => onToggleShortlist(venue.restaurantId)}
+            className="flex-1"
+          >
+            {isShortlisted ? (
+              <>
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Shortlisted
+              </>
+            ) : (
+              <>
+                <Plus className="h-3.5 w-3.5" />
+                Shortlist for Poll
+              </>
+            )}
+          </Button>
         </div>
-
-        {/* Veg / Non-Veg Balance Meter & Capacity */}
-        <div className="rounded-xl border border-[#ECE7E2] bg-[#FFFDFB] p-3 space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-semibold">
-            <span className="text-[#147A53]">
-              Dietary Harmony: {venue.vegHarmonyPercent}%
-            </span>
-            <span className="inline-flex items-center gap-1 text-[#535665]">
-              <Users className="h-3 w-3 text-[#6C47FF]" />
-              Up to {venue.maxGroupCapacity} seats
-            </span>
-          </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1EDFF]">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-[#1BA672] to-[#6C47FF]"
-              style={{ width: `${venue.vegHarmonyPercent}%` }}
-            />
-          </div>
-          <div className="flex items-center justify-between text-[11px] text-[#535665]">
-            <span>
-              {venue.vegDishCount} Veg • {venue.nonVegDishCount} Non-Veg hits
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3 w-3 text-[#FC8019]" />
-              {venue.distanceKm} km
-            </span>
-          </div>
-        </div>
-
-        {/* AI Rationale Bullets */}
-        <ul className="space-y-1.5 text-xs text-[#535665]">
-          {venue.aiRationale.map((reason) => (
-            <li key={reason} className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6C47FF]" />
-              <span>{reason}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Actions */}
-      <div className="flex items-center gap-2 border-t border-[#ECE7E2] pt-3">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => onInspectMcp(venue)}
-          className="shrink-0"
-        >
-          <Cpu className="h-3.5 w-3.5 text-[#6C47FF]" />
-          Inspect via MCP
-        </Button>
-
-        <Button
-          type="button"
-          variant={isShortlisted ? "savings" : "dineout"}
-          size="sm"
-          onClick={() => onToggleShortlist(venue.restaurantId)}
-          className="flex-1"
-        >
-          {isShortlisted ? (
-            <>
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              Shortlisted
-            </>
-          ) : (
-            <>
-              <Plus className="h-3.5 w-3.5" />
-              Shortlist for Poll
-            </>
-          )}
-        </Button>
-      </div>
-    </Card>
+      </Card>
+    </Tilt3DCard>
   );
 }

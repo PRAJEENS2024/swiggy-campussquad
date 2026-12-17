@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { CheckCircle2, MessageSquareQuote, UserPlus, Vote } from "lucide-react";
 import { useCampus } from "@/context/CampusContext";
 import { useOutingStore } from "@/context/OutingContext";
@@ -45,16 +46,16 @@ export function SquadVotePollCard({ outing }: SquadVotePollCardProps) {
   const recentQuips = outing.votes.filter((v) => v.quip).slice(-4).reverse();
 
   return (
-    <Card className="p-5 space-y-4 border-[#6C47FF]/25 bg-white">
+    <Card className="p-5 space-y-4 border-[#5B3DF5]/20 bg-white shadow-sm">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Vote className="h-4 w-4 text-[#6C47FF]" />
-            <h2 className="font-display text-lg font-extrabold text-[#1B1E24]">
+            <Vote className="h-4 w-4 text-[#5B3DF5]" />
+            <h2 className="font-display text-lg font-extrabold text-[#0F1117]">
               Live Squad Poll ({totalVotes}/{outing.partySize} Voted)
             </h2>
           </div>
-          <p className="mt-0.5 text-xs text-[#535665]">
+          <p className="mt-0.5 text-xs text-[#4B5563]">
             Tap any shortlisted spot to cast or switch your vote.
           </p>
         </div>
@@ -93,8 +94,8 @@ export function SquadVotePollCard({ outing }: SquadVotePollCardProps) {
               className={cn(
                 "w-full rounded-2xl border p-4 text-left transition cursor-pointer disabled:cursor-default",
                 isLeader
-                  ? "border-[#6C47FF] bg-[#F1EDFF]/55"
-                  : "border-[#ECE7E2] bg-[#FFFDFB] hover:border-[#6C47FF]/45"
+                  ? "border-[#5B3DF5] bg-[#F3F0FF]/70 shadow-xs"
+                  : "border-[#E5E7EB] bg-[#FAFAFA] hover:border-[#5B3DF5]/45"
               )}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -125,13 +126,17 @@ export function SquadVotePollCard({ outing }: SquadVotePollCardProps) {
                 </div>
               </div>
 
-              <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#ECE7E2]">
-                <div
+              <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#E5E7EB]">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${pct}%` }}
+                  transition={{ type: "spring", stiffness: 180, damping: 24 }}
                   className={cn(
-                    "h-full rounded-full transition-all duration-500",
-                    isLeader ? "bg-[#6C47FF]" : "bg-[#6C47FF]/55"
+                    "h-full rounded-full",
+                    isLeader
+                      ? "bg-gradient-to-r from-[#5B3DF5] to-[#7C3AED]"
+                      : "bg-[#5B3DF5]/45"
                   )}
-                  style={{ width: `${pct}%` }}
                 />
               </div>
 
