@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   Activity,
   Cpu,
@@ -13,22 +14,22 @@ import {
 import { cn } from "@/lib/utils";
 
 const MOBILE_TABS = [
-  { href: "/", label: "Home", icon: Home, accent: "text-[#FC8019]" },
-  { href: "/pool", label: "Pool", icon: PackageCheck, accent: "text-[#FC8019]" },
-  { href: "/dineout", label: "Dineout", icon: UtensilsCrossed, accent: "text-[#6C47FF]" },
-  { href: "/impact", label: "Impact", icon: Activity, accent: "text-[#1BA672]" },
-  { href: "/mcp", label: "MCP", icon: Cpu, accent: "text-[#FC8019]" },
+  { href: "/", label: "Home", icon: Home, accent: "text-[#FF5200]", pill: "bg-[#FFF1E8]" },
+  { href: "/pool", label: "Pool", icon: PackageCheck, accent: "text-[#FF5200]", pill: "bg-[#FFF1E8]" },
+  { href: "/dineout", label: "Dineout", icon: UtensilsCrossed, accent: "text-[#5B3DF5]", pill: "bg-[#EFEBFD]" },
+  { href: "/impact", label: "Impact", icon: Activity, accent: "text-[#008756]", pill: "bg-[#E5F8F0]" },
+  { href: "/mcp", label: "MCP", icon: Cpu, accent: "text-[#FF5200]", pill: "bg-[#FFF1E8]" },
 ];
 
 export function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <nav
-      aria-label="Mobile Bottom Navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ECE7E2] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
-    >
-      <div className="mx-auto grid max-w-lg grid-cols-5 px-1.5 py-1.5">
+    <div className="pointer-events-none fixed inset-x-0 bottom-2.5 z-40 px-3 pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <nav
+        aria-label="Mobile Bottom Navigation"
+        className="pointer-events-auto mx-auto grid max-w-md grid-cols-5 rounded-2xl border border-[#0F1117]/10 bg-white/90 px-1.5 py-1.5 shadow-[0_12px_32px_-6px_rgba(15,17,23,0.18)] backdrop-blur-xl"
+      >
         {MOBILE_TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive =
@@ -42,41 +43,23 @@ export function MobileNav() {
               href={tab.href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019]",
-                isActive ? tab.accent : "text-[#535665] hover:text-[#1B1E24]"
+                "relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200]",
+                isActive ? tab.accent : "text-[#535665] hover:text-[#0F1117]"
               )}
             >
               {isActive && (
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute -top-1.5 h-0.5 w-7 rounded-full",
-                    tab.href === "/dineout"
-                      ? "bg-[#6C47FF]"
-                      : tab.href === "/impact"
-                      ? "bg-[#1BA672]"
-                      : "bg-[#FC8019]"
-                  )}
+                <motion.span
+                  layoutId="mobileNavDockPill"
+                  transition={{ type: "spring", stiffness: 400, damping: 28 }}
+                  className={cn("absolute inset-0.5 rounded-xl", tab.pill)}
                 />
               )}
-              <div
-                className={cn(
-                  "flex h-7 w-10 items-center justify-center rounded-full transition",
-                  isActive && tab.href === "/dineout" && "bg-[#F1EDFF]",
-                  isActive && tab.href === "/impact" && "bg-[#E8F8F1]",
-                  isActive &&
-                    tab.href !== "/dineout" &&
-                    tab.href !== "/impact" &&
-                    "bg-[#FFF1E6]"
-                )}
-              >
-                <Icon className="h-4 w-4" />
-              </div>
-              <span>{tab.label}</span>
+              <Icon className="relative z-10 h-4 w-4" />
+              <span className="relative z-10">{tab.label}</span>
             </Link>
           );
         })}
-      </div>
-    </nav>
+      </nav>
+    </div>
   );
 }
