@@ -4,22 +4,25 @@ import { cn } from "@/lib/utils";
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   hoverable?: boolean;
   warm?: boolean;
+  darkGlass?: boolean;
 }
 
 export function Card({
   className,
   hoverable = false,
   warm = false,
+  darkGlass = false,
   children,
   ...props
 }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[#ECE7E2] bg-white shadow-[0_2px_12px_-2px_rgba(27,30,36,0.06),0_1px_3px_0_rgba(27,30,36,0.04)]",
+        "rounded-2xl border border-[#0F1117]/8 bg-white shadow-[0_2px_12px_-2px_rgba(15,17,23,0.06),0_1px_3px_0_rgba(15,17,23,0.04)]",
         warm && "surface-warm-card",
+        darkGlass && "glass-dark text-white border-white/12 shadow-xl",
         hoverable &&
-          "transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-8px_rgba(27,30,36,0.12),0_4px_10px_-2px_rgba(27,30,36,0.05)]",
+          "transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-10px_rgba(15,17,23,0.14),0_4px_12px_-2px_rgba(15,17,23,0.06)]",
         className
       )}
       {...props}
@@ -56,10 +59,10 @@ export function CardContent({
 export type StatAccent = "orange" | "violet" | "green" | "slate";
 
 const ACCENT_ICON_BG: Record<StatAccent, string> = {
-  orange: "bg-[#FFF1E6] text-[#FC8019]",
-  violet: "bg-[#F1EDFF] text-[#6C47FF]",
-  green: "bg-[#E8F8F1] text-[#1BA672]",
-  slate: "bg-[#1B1E24]/8 text-[#1B1E24]",
+  orange: "bg-[#FFF1E8] text-[#FF5200]",
+  violet: "bg-[#EFEBFD] text-[#5B3DF5]",
+  green: "bg-[#E5F8F0] text-[#00A86B]",
+  slate: "bg-[#0F1117]/8 text-[#0F1117]",
 };
 
 export interface StatCardProps {
@@ -88,7 +91,7 @@ export function StatCard({
           <p className="text-xs font-semibold uppercase tracking-wider text-[#535665]">
             {label}
           </p>
-          <p className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-[#1B1E24]">
+          <p className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-[#0F1117]">
             {value}
           </p>
         </div>
@@ -107,7 +110,7 @@ export function StatCard({
         <div className="mt-3 flex items-center justify-between gap-2 text-xs">
           {helperText && <span className="text-[#535665]">{helperText}</span>}
           {trendLabel && (
-            <span className="inline-flex items-center rounded-full bg-[#E8F8F1] px-2 py-0.5 font-semibold text-[#1BA672]">
+            <span className="inline-flex items-center rounded-full bg-[#E5F8F0] px-2.5 py-0.5 font-bold text-[#008756]">
               {trendLabel}
             </span>
           )}
