@@ -1,69 +1,240 @@
-import Link from "next/link";
-import { ArrowLeft, Sparkles, UtensilsCrossed } from "lucide-react";
-import { RESTAURANTS } from "@/data/restaurants";
-import { formatINR } from "@/lib/utils";
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { UtensilsCrossed, Vote } from "lucide-react";
+import { useCampus } from "@/context/CampusContext";
+import { useOutingStore } from "@/context/OutingContext";
+import {
+  CAMPUS_OUTING_PRESETS,
+  parseSquadOutingPrompt,
+} from "@/lib/dineout/prompt-parser";
+import { rankDineoutVenues } from "@/lib/dineout/venue-scorer";
+import type { ScoredDineoutVenue } from "@/types/dineout";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { ActiveOutingCard } from "@/components/dineout/ActiveOutingCard";
+import { DietaryAndBudgetBar } from "@/components/dineout/DietaryAndBudgetBar";
+import { LiveDineoutResultsGrid } from "@/components/dineout/LiveDineoutResultsGrid";
+import { SquadPromptComposer } from "@/components/dineout/SquadPromptComposer";
+import { VenueDetailsModal } from "@/components/dineout/VenueDetailsModal";
 
 export default function SquadDineoutPage() {
-  const dineoutVenues = RESTAURANTS.filter((r) => r.isDineoutPartner);
+  const router = useRouter();
+  const { selectedCampus, selectedGate, student } = useCampus();
+  const {
+    outings,
+    isBusyMcp,
+    searchDineoutVenuesViaMcp,
+    createNewOuting,
+  } = useOutingStore();
+
+  const [promptText, setPromptText] = useState(CAMPUS_OUTING_PRESETS[0].prompt);
+  const parsedFromPrompt = useMemo(
+    () => parseSquadOutingPrompt(promptText),
+    [promptText]
+  );
+
+  const [overridePartySize, setOverridePartySize] = useState<number | null>(
+    null
+  );
+  const [overrideVegCount, setOverrideVegCount] = useState<number | null>(null);
+  const [overrideBudget, setOverrideBudget] = useState<number | null>(null);
+
+  const partySize = overridePartySize ?? parsedFromPrompt.partySize;
+  const vegCount = Math.min(
+    partySize,
+    overrideVegCount ?? parsedFromPrompt.vegCount
+  );
+  const nonVegCount = Math.max(0, partySize - vegCount);
+  const budgetPerHeadINR = overrideBudget ?? parsedFromPrompt.budgetPerHeadINR;
+
+  const effectiveParsed = useMemo(
+    () => ({
+      ...parsedFromPrompt,
+      partySize,
+      vegCount,
+      nonVegCount,
+      budgetPerHeadINR,
+    }),
+    [budgetPerHeadINR, nonVegCount, parsedFromPrompt, partySize, vegCount]
+  );
+
+  const rankedVenues = useMemo(
+    () =>
+      rankDineoutVenues({
+        campusId: selectedCampus.id,
+        partySize,
+        budgetPerHeadINR,
+        vegCount,
+        nonVegCount,
+        vibe: parsedFromPrompt.vibe,
+        hasStudentRewards: student.hasSwiggyStudentRewards,
+      }),
+    [
+      budgetPerHeadINR,
+      nonVegCount,
+      parsedFromPrompt.vibe,
+      partySize,
+      selectedCampus.id,
+      student.hasSwiggyStudentRewards,
+      vegCount,
+    ]
+  );
+
+  const [mcpResults, setMcpResults] = useState<ScoredDineoutVenue[] | null>(
+    null
+  );
+  const displayedVenues = mcpResults ?? rankedVenues;
+
+  const [shortlistedIds, setShortlistedIds] = useState<string[]>(() =>
+    rankedVenues.slice(0, 3).map((v) => v.restaurantId)
+  );
+  const [inspectVenue, setInspectVenue] = useState<ScoredDineoutVenue | null>(
+    null
+  );
+  const [isLaunchingPoll, setIsLaunchingPoll] = useState(false);
+
+  const handlePromptChange = (next: string) => {
+    setPromptText(next);
+    setOverridePartySize(null);
+    setOverrideVegCount(null);
+    setOverrideBudget(null);
+    setMcpResults(null);
+  };
+
+  const handleMcpSearch = async () => {
+    const scored = await searchDineoutVenuesViaMcp({
+      campusId: selectedCampus.id,
+      partySize,
+      budgetPerHeadINR,
+      vegCount,
+      nonVegCount,
+      vibe: parsedFromPrompt.vibe,
+    });
+    setMcpResults(scored);
+    setShortlistedIds(scored.slice(0, 3).map((v) => v.restaurantId));
+  };
+
+  const handleToggleShortlist = (restaurantId: string) => {
+    setShortlistedIds((prev) => {
+      if (prev.includes(restaurantId)) {
+        return prev.filter((id) => id !== restaurantId);
+      }
+      if (prev.length >= 4) {
+        return [...prev.slice(1), restaurantId];
+      }
+      return [...prev, restaurantId];
+    });
+  };
+
+  const handleLaunchPoll = async () => {
+    if (shortlistedIds.length === 0) return;
+    setIsLaunchingPoll(true);
+    try {
+      const created = await createNewOuting({
+        title: `${parsedFromPrompt.occasion} (${partySize} Friends)`,
+        campusId: selectedCampus.id,
+        gateId: selectedGate.id,
+        occasion: parsedFromPrompt.occasion,
+        vibe: parsedFromPrompt.vibe,
+        rawPrompt: promptText,
+        partySize,
+        budgetPerHeadINR,
+        vegCount,
+        nonVegCount,
+        timePreference: parsedFromPrompt.timePreference,
+        preferredDate: parsedFromPrompt.preferredDate,
+        shortlistedVenueIds: shortlistedIds,
+      });
+
+      if (created) {
+        router.push(`/dineout/${created.id}`);
+      }
+    } finally {
+      setIsLaunchingPoll(false);
+    }
+  };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <Badge variant="dineout">
-            <UtensilsCrossed className="h-3 w-3" />
-            AI Squad Dineout Concierge
-          </Badge>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-[#1B1E24]">
-            Squad Dineout & Dietary Harmonizer
-          </h1>
-          <p className="mt-1 text-sm text-[#535665]">
-            Balance mixed dietary preferences and book group-ready campus
-            venues via Swiggy Dineout MCP.
-          </p>
-        </div>
-        <Link href="/">
-          <Button variant="outline" size="sm">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Mode Selector
-          </Button>
-        </Link>
+    <div className="mx-auto max-w-7xl space-y-7 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      {/* Header */}
+      <div>
+        <Badge variant="dineout">
+          <UtensilsCrossed className="h-3 w-3" />
+          AI Squad Outing Concierge
+        </Badge>
+        <h1 className="mt-2 font-display text-3xl font-extrabold text-[#1B1E24]">
+          Squad Dineout Planner &amp; Dietary Harmonizer
+        </h1>
+        <p className="mt-1 text-sm text-[#535665]">
+          Turn messy hostel group chats into ranked Swiggy Dineout matches,
+          1-click squad polls, and instant table passes.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {dineoutVenues.map((venue) => (
-          <Card key={venue.id} warm hoverable className="p-5 space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h2 className="font-display text-lg font-bold text-[#1B1E24]">
-                  {venue.name}
-                </h2>
-                <p className="text-xs text-[#535665]">
-                  {venue.cuisine.join(" • ")}
-                </p>
-              </div>
-              <Badge variant="dineout">
-                <Sparkles className="h-3 w-3" />
-                Up to {venue.groupSeatingMax ?? 12} seats
-              </Badge>
-            </div>
-            <p className="text-xs font-semibold text-[#6C47FF]">
-              {venue.dineoutOfferText}
-            </p>
-            <div className="flex items-center justify-between border-t border-[#ECE7E2] pt-3 text-xs text-[#535665]">
-              <span>
-                Est. {formatINR(Math.round(venue.priceForTwoINR / 2))} / head
-              </span>
-              <span className="font-bold text-[#1B1E24]">
-                ★ {venue.rating} • {venue.distanceKm} km
-              </span>
-            </div>
-          </Card>
-        ))}
-      </div>
+      {/* Natural Language Prompt Composer */}
+      <SquadPromptComposer
+        promptText={promptText}
+        onPromptChange={handlePromptChange}
+        parsed={effectiveParsed}
+        onSubmitSearch={() => void handleMcpSearch()}
+        isSearching={isBusyMcp}
+      />
+
+      {/* Interactive Dietary & Budget Bar */}
+      <DietaryAndBudgetBar
+        partySize={partySize}
+        vegCount={vegCount}
+        nonVegCount={nonVegCount}
+        budgetPerHeadINR={budgetPerHeadINR}
+        onPartySizeChange={(n) => {
+          setOverridePartySize(n);
+          setMcpResults(null);
+        }}
+        onVegCountChange={(v) => {
+          setOverrideVegCount(v);
+          setMcpResults(null);
+        }}
+        onBudgetChange={(b) => {
+          setOverrideBudget(b);
+          setMcpResults(null);
+        }}
+      />
+
+      {/* Ranked Dineout Venues + Shortlist Tray */}
+      <LiveDineoutResultsGrid
+        venues={displayedVenues}
+        shortlistedIds={shortlistedIds}
+        onToggleShortlist={handleToggleShortlist}
+        onInspectMcp={(venue) => setInspectVenue(venue)}
+        onLaunchPoll={() => void handleLaunchPoll()}
+        isLaunchingPoll={isLaunchingPoll}
+      />
+
+      {/* Active Campus Squad Outings Feed */}
+      <section className="space-y-4 border-t border-[#ECE7E2] pt-6">
+        <div className="flex items-center gap-2">
+          <Vote className="h-4 w-4 text-[#6C47FF]" />
+          <h2 className="font-display text-xl font-extrabold text-[#1B1E24]">
+            Active Campus Squad Outings ({outings.length})
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {outings.map((outing) => (
+            <ActiveOutingCard key={outing.id} outing={outing} />
+          ))}
+        </div>
+      </section>
+
+      {/* Venue Details & Slots Modal */}
+      <VenueDetailsModal
+        venue={inspectVenue}
+        partySize={partySize}
+        isOpen={Boolean(inspectVenue)}
+        onClose={() => setInspectVenue(null)}
+        onShortlist={handleToggleShortlist}
+      />
     </div>
   );
 }
