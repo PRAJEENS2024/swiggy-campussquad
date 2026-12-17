@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Drawer";
+import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
 
 export function CampusGateModal() {
   const {
@@ -111,6 +112,25 @@ export function CampusGateModal() {
       subtitle="Switch your college drop point and verify your academic email for Student Rewards."
     >
       <form onSubmit={handleSave} className="space-y-5">
+        {/* Official Swiggy Student Rewards Banner */}
+        <div className="surface-obsidian flex items-center justify-between gap-3 rounded-2xl p-3.5 text-white">
+          <div className="flex items-center gap-2.5">
+            <SwiggyPinMark size={30} />
+            <div>
+              <p className="font-display text-xs font-extrabold tracking-tight">
+                Swiggy Student Rewards Active
+              </p>
+              <p className="text-[11px] text-white/70">
+                {student.rewardTier} • Zero-fee Pool-Drops &amp; DineCash
+              </p>
+            </div>
+          </div>
+          <Badge variant="savings" className="text-[10px]">
+            <ShieldCheck className="h-3 w-3" />
+            Verified .ac.in
+          </Badge>
+        </div>
+
         {/* Campus Picker */}
         <div>
           <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#535665]">
@@ -123,23 +143,26 @@ export function CampusGateModal() {
                 <button
                   key={campus.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => handleCampusPick(campus.id)}
                   className={cn(
-                    "rounded-xl border p-3 text-left transition cursor-pointer",
+                    "rounded-2xl border p-3 text-left transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200]",
                     selected
-                      ? "border-[#FC8019] bg-[#FFF1E6]/80 shadow-xs"
-                      : "border-[#ECE7E2] bg-white hover:border-[#FC8019]/40"
+                      ? "border-[#FF5200] bg-[#FFF1E8] shadow-xs"
+                      : "border-[#0F1117]/10 bg-white hover:border-[#FF5200]/45"
                   )}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-display text-sm font-bold text-[#1B1E24]">
+                    <span className="font-display text-sm font-extrabold text-[#0F1117]">
                       {campus.shortName}
                     </span>
                     {selected && (
-                      <CheckCircle2 className="h-4 w-4 text-[#FC8019]" />
+                      <CheckCircle2 className="h-4 w-4 text-[#FF5200]" />
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs text-[#535665]">{campus.city}</p>
+                  <p className="mt-0.5 text-[11px] text-[#535665]">
+                    {campus.city} • {campus.activeStudentCount.toLocaleString("en-IN")} students
+                  </p>
                 </button>
               );
             })}
@@ -158,12 +181,13 @@ export function CampusGateModal() {
                 <button
                   key={gate.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => handleGatePick(gate.id)}
                   className={cn(
-                    "flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-left transition cursor-pointer",
+                    "flex w-full items-center justify-between gap-3 rounded-2xl border p-3 text-left transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200]",
                     selected
-                      ? "border-[#FC8019] bg-[#FFF7F2]"
-                      : "border-[#ECE7E2] bg-white hover:border-[#FC8019]/40"
+                      ? "border-[#FF5200] bg-[#FFF1E8]/70 shadow-xs"
+                      : "border-[#0F1117]/10 bg-white hover:border-[#FF5200]/45"
                   )}
                 >
                   <div className="min-w-0">
