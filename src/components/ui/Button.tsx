@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion, type HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant =
@@ -12,29 +15,30 @@ export type ButtonVariant =
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  extends Omit<HTMLMotionProps<"button">, "ref" | "children"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
+  children?: React.ReactNode;
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#FC8019] text-white hover:bg-[#E56F0C] shadow-[0_10px_26px_-6px_rgba(252,128,25,0.36)] active:scale-[0.98]",
+    "btn-shine bg-gradient-to-r from-[#FF5200] via-[#FF681A] to-[#FF7A1A] text-white shadow-[0_12px_28px_-6px_rgba(255,82,0,0.42)] hover:brightness-[1.04]",
   dineout:
-    "bg-[#6C47FF] text-white hover:bg-[#5835E8] shadow-[0_10px_26px_-6px_rgba(108,71,255,0.34)] active:scale-[0.98]",
+    "btn-shine bg-gradient-to-r from-[#5B3DF5] to-[#7C3AED] text-white shadow-[0_12px_28px_-6px_rgba(91,61,245,0.38)] hover:brightness-[1.06]",
   savings:
-    "bg-[#1BA672] text-white hover:bg-[#169162] shadow-sm active:scale-[0.98]",
+    "btn-shine bg-gradient-to-r from-[#00A86B] to-[#059669] text-white shadow-[0_10px_22px_-6px_rgba(0,168,107,0.35)] hover:brightness-[1.04]",
   secondary:
-    "bg-[#1B1E24] text-white hover:bg-[#2A2E37] shadow-sm active:scale-[0.98]",
+    "bg-[#0F1117] text-white border border-white/10 hover:bg-[#1A1E29] shadow-sm",
   outline:
-    "border border-[#ECE7E2] bg-white text-[#1B1E24] hover:border-[#FC8019]/50 hover:bg-[#FFF7F2]",
+    "border border-[#0F1117]/12 bg-white text-[#0F1117] hover:border-[#FF5200]/45 hover:bg-[#FFF7F2] shadow-[0_1px_2px_rgba(15,17,23,0.04)]",
   ghost:
-    "bg-transparent text-[#535665] hover:bg-[#1B1E24]/5 hover:text-[#1B1E24]",
+    "bg-transparent text-[#535665] hover:bg-[#0F1117]/5 hover:text-[#0F1117]",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs rounded-lg gap-1.5",
+  sm: "h-8 px-3.5 text-xs rounded-xl gap-1.5",
   md: "h-10 px-4 text-sm rounded-xl gap-2",
   lg: "h-12 px-6 text-base rounded-2xl gap-2.5",
 };
@@ -52,12 +56,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
+    const isDisabled = Boolean(disabled || isLoading);
+
     return (
-      <button
+      <motion.button
         ref={ref}
-        disabled={disabled || isLoading}
+        disabled={isDisabled}
+        whileTap={isDisabled ? undefined : { scale: 0.97 }}
+        whileHover={isDisabled ? undefined : { y: -1 }}
+        transition={{ type: "spring", stiffness: 420, damping: 24 }}
         className={cn(
-          "inline-flex items-center justify-center font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019]/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+          "inline-flex items-center justify-center font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200]/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer whitespace-nowrap",
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
           className
@@ -68,7 +77,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
         )}
         {children}
-      </button>
+      </motion.button>
     );
   }
 );
