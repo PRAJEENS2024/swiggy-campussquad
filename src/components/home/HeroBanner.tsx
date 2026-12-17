@@ -7,7 +7,6 @@ import {
   Bike,
   GraduationCap,
   MapPin,
-  Sparkles,
   TrendingDown,
   Users,
 } from "lucide-react";
@@ -15,8 +14,9 @@ import { useCampus } from "@/context/CampusContext";
 import { useOutingStore } from "@/context/OutingContext";
 import { usePoolStore } from "@/context/PoolContext";
 import { formatINR } from "@/lib/utils";
-import { Badge } from "@/components/ui/Badge";
+import { SwiggyDineoutLockup } from "@/components/brand/SwiggyLogo";
 import { Button } from "@/components/ui/Button";
+import { HeroVisualStage } from "./HeroVisualStage";
 
 export function HeroBanner() {
   const { selectedCampus, selectedGate, student, setGateModalOpen } =
@@ -44,48 +44,52 @@ export function HeroBanner() {
   );
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-[#ECE7E2] bg-white p-6 shadow-[0_2px_12px_-2px_rgba(27,30,36,0.06)] sm:p-8 lg:p-10">
-      {/* Subtle Brand Ambient Glow */}
+    <section className="surface-obsidian relative overflow-hidden rounded-[32px] p-6 text-white shadow-[0_24px_60px_-15px_rgba(15,17,23,0.45)] sm:p-9 lg:p-11">
+      {/* Animated Flame Aurora Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#FC8019]/12 blur-3xl"
+        className="animate-aurora pointer-events-none absolute -top-28 -right-20 h-96 w-96 rounded-full bg-[#FF5200]/20 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#6C47FF]/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 -left-16 h-80 w-80 rounded-full bg-[#5B3DF5]/18 blur-3xl"
       />
 
       <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
-        {/* Left Copy */}
-        <div className="space-y-5 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="orange">
-              <Sparkles className="h-3 w-3" />
-              Swiggy Food for Thought 2.0
-            </Badge>
-            <Badge variant="savings">
-              <GraduationCap className="h-3 w-3" />
+        {/* Left Editorial Column */}
+        <div className="space-y-6 lg:col-span-7">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 backdrop-blur-md">
+              <SwiggyDineoutLockup theme="dark" />
+              <span className="rounded-full bg-[#FF5200]/25 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#FF7A1A]">
+                Food for Thought 2.0
+              </span>
+            </div>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00A86B]/35 bg-[#00A86B]/15 px-3 py-1 text-xs font-bold text-[#34D399]">
+              <GraduationCap className="h-3.5 w-3.5" />
               {student.rewardTier} • {student.hostelBlock}
-            </Badge>
+            </span>
           </div>
 
-          <h1 className="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#1B1E24] sm:text-4xl lg:text-[42px]">
-            Batch Your Hostel Cravings.{" "}
-            <span className="text-[#FC8019]">Zero Gate Chaos.</span>
+          <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+            Batch Hostel Cravings.{" "}
+            <span className="bg-gradient-to-r from-[#FF7A1A] via-[#FF5200] to-[#FFB020] bg-clip-text text-transparent">
+              Zero Gate Chaos.
+            </span>
           </h1>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-[#535665] sm:text-base">
-            Join timed <strong className="text-[#1B1E24]">Hostel Pool-Drops</strong>{" "}
-            at{" "}
-            <span className="font-semibold text-[#1B1E24]">
+          <p className="max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+            Merge solo midnight orders into timed{" "}
+            <strong className="text-white">Hostel Pool-Drops</strong> at{" "}
+            <span className="font-semibold text-[#FF7A1A]">
               {selectedGate.name}
             </span>{" "}
-            to unlock ₹0 delivery and bulk coupons, or plan group outings in
-            seconds with the{" "}
-            <strong className="text-[#6C47FF]">AI Squad Dineout Concierge</strong>.
+            for ₹0 delivery and bulk coupons, or plan group outings with the{" "}
+            <strong className="text-white">AI Squad Dineout Concierge</strong>.
           </p>
 
-          {/* Interactive Gate Bar + Primary Actions */}
+          {/* Clean CTA Hierarchy: Glossy Flame Primary + Translucent Obsidian Glass Secondary */}
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link href="/pool">
               <Button variant="primary" size="lg" className="w-full sm:w-auto">
@@ -93,80 +97,64 @@ export function HeroBanner() {
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
+
             <Link href="/dineout">
-              <Button variant="dineout" size="lg" className="w-full sm:w-auto">
+              <Button
+                variant="secondary"
+                size="lg"
+                className="w-full sm:w-auto border-white/20 bg-white/10 text-white hover:bg-white/18 backdrop-blur-md"
+              >
                 Plan Squad Dineout ({outings.length} Polls)
               </Button>
             </Link>
+
             <button
               type="button"
               onClick={() => setGateModalOpen(true)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#ECE7E2] bg-[#FFF7F2] px-4 py-3 text-sm font-semibold text-[#1B1E24] transition hover:border-[#FC8019]/50 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white/85 transition hover:border-[#FF5200]/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer"
             >
-              <MapPin className="h-4 w-4 text-[#FC8019]" />
-              Switch Gate ({selectedCampus.shortName})
+              <MapPin className="h-4 w-4 text-[#FF7A1A]" />
+              {selectedCampus.shortName}
             </button>
+          </div>
+
+          {/* Bottom Pulse Metrics Strip */}
+          <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+              <div className="flex items-center gap-2 text-[11px] font-semibold text-white/65">
+                <Users className="h-3.5 w-3.5 text-[#FF7A1A]" />
+                <span>Active at Gate</span>
+              </div>
+              <p className="mt-1 font-display text-lg font-extrabold text-white">
+                {liveCampusPoolsCount} Live Pools
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+              <div className="flex items-center gap-2 text-[11px] font-semibold text-white/65">
+                <TrendingDown className="h-3.5 w-3.5 text-[#34D399]" />
+                <span>Avg Student Saved</span>
+              </div>
+              <p className="mt-1 font-display text-lg font-extrabold text-[#34D399]">
+                {formatINR(liveAvgSavings)} / order
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+              <div className="flex items-center gap-2 text-[11px] font-semibold text-white/65">
+                <Bike className="h-3.5 w-3.5 text-[#C4B5FD]" />
+                <span>Riders Batched</span>
+              </div>
+              <p className="mt-1 font-display text-lg font-extrabold text-white">
+                {dailyRidersBatched} Trips / day
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Right: Live Campus Pulse Metrics */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
-          <div className="surface-warm-card flex items-center justify-between gap-4 rounded-2xl p-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF1E6] text-[#FC8019]">
-                <Users className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#535665]">
-                  Active Pools at Gate
-                </p>
-                <p className="font-display text-xl font-extrabold text-[#1B1E24]">
-                  {liveCampusPoolsCount} Live Windows
-                </p>
-              </div>
-            </div>
-            <Badge variant="orange" className="shrink-0">
-              {selectedGate.batchedWaitMinutes}m drop
-            </Badge>
-          </div>
-
-          <div className="surface-warm-card flex items-center justify-between gap-4 rounded-2xl p-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F8F1] text-[#1BA672]">
-                <TrendingDown className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#535665]">
-                  Avg Student Savings Today
-                </p>
-                <p className="font-display text-xl font-extrabold text-[#1B1E24]">
-                  {formatINR(liveAvgSavings)} / order
-                </p>
-              </div>
-            </div>
-            <Badge variant="savings" className="shrink-0">
-              +Student Rewards
-            </Badge>
-          </div>
-
-          <div className="surface-warm-card flex items-center justify-between gap-4 rounded-2xl p-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F1EDFF] text-[#6C47FF]">
-                <Bike className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#535665]">
-                  Rider Trips Batched Today
-                </p>
-                <p className="font-display text-xl font-extrabold text-[#1B1E24]">
-                  {dailyRidersBatched} Trips Saved
-                </p>
-              </div>
-            </div>
-            <Badge variant="dineout" className="shrink-0">
-              -{selectedGate.avgWaitMinutes - selectedGate.batchedWaitMinutes}m wait
-            </Badge>
-          </div>
+        {/* Right Interactive 3D Stage */}
+        <div className="lg:col-span-5">
+          <HeroVisualStage />
         </div>
       </div>
     </section>
