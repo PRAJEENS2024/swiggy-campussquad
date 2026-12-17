@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CampusProvider } from "@/context/CampusContext";
 import { McpTraceProvider } from "@/context/McpTraceContext";
+import { OutingProvider } from "@/context/OutingContext";
 import { PoolProvider } from "@/context/PoolContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -40,13 +41,15 @@ export default function RootLayout({
         <McpTraceProvider>
           <CampusProvider>
             <PoolProvider>
-              <div className="flex min-h-screen flex-col">
-                <Navbar />
-                <main className="flex-1 pb-24 lg:pb-12">{children}</main>
-                <MobileNav />
-              </div>
-              <CampusGateModal />
-              <McpTraceDrawer />
+              <OutingProvider>
+                <div className="flex min-h-screen flex-col">
+                  <Navbar />
+                  <main className="flex-1 pb-24 lg:pb-12">{children}</main>
+                  <MobileNav />
+                </div>
+                <CampusGateModal />
+                <McpTraceDrawer />
+              </OutingProvider>
             </PoolProvider>
           </CampusProvider>
         </McpTraceProvider>
