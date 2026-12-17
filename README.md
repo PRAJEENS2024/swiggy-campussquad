@@ -128,38 +128,68 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ### Verification Commands
 
 ```bash
+npm run verify
+npx tsc --noEmit
 npm run lint
 npm run build
 ```
 
 ---
 
-## 6. Project Structure (Foundation)
+## 6. 2-Minute Judge Demo Walkthrough (6-Beat Tour)
+
+Click **Demo Tour** in the top Navbar (or **Launch Guided Demo** on the Home page) to step through all 6 beats, or click **Reset Demo** (`POST /api/demo/reset`) between takes:
+
+1. **Campus Hub & Gate Selector (`/`)** — Switch between IIT Bombay, VIT Vellore, BITS Pilani, and NIT Trichy gates, inspect Student Rewards status, and view live gate pulse (`get_addresses`, `fetch_food_coupons`).
+2. **Hostel Pool-Drop & Roommate Join (`/pool/pool-late-night-study`)** — Add a student craving (`get_restaurant_menu`) and click **Simulate Roommate Join (+1 Peer)** to push MOV past ₹499+/₹799+ in real time.
+3. **Live Swiggy Food MCP Optimizer & Checkout (`/pool/pool-late-night-study`)** — Run **Sync & Optimize via MCP** (`flush_food_cart` → `update_food_cart` → `fetch_food_coupons` → `apply_food_coupon`) and **Lock Pool & Checkout** (`get_payment_options` → `place_food_order` → `track_food_order`) to unlock the Gate Pickup OTP & roommate checklist.
+4. **Squad Dineout AI Planner & Voting (`/dineout`)** — Use the NL prompt bar (`search_restaurants_dineout`), shortlist 2–3 spots, launch a Squad Poll, and click **Simulate Squad Votes (+4 Peers)** before reserving (`get_available_slots` → `book_table` → `get_booking_status`).
+5. **Stay-In Hostel Party Flip (`/dineout/outing-block-b-bday`)** — Convert an entire Dineout squad directly into a batched Swiggy Food Hostel Party Pool-Drop (`POST /api/pools`) in 1 click.
+6. **Unit-Economics Impact & Live MCP Inspector (`/impact` & Drawer)** — Adjust campus sliders (1 to 300 campuses), inspect the 5→1 Rider Gate-Batching SVG diagram, copy Slide 4 & 5 pitch metrics, and review live JSON-RPC payloads in the MCP Trace Inspector.
+
+---
+
+## 7. Project Structure
 
 ```text
+scripts/
+└── verify-prototype.mjs            # Zero-dependency structure, MCP tool & TypeScript verifier
 src/
 ├── app/
 │   ├── api/
+│   │   ├── demo/reset/route.ts     # Restores seeded pools, outings & sandbox MCP state
 │   │   ├── health/route.ts         # App & Swiggy MCP config + registry counts
-│   │   └── mcp/                    # status, tools, invoke, auth/{start,callback,logout}
-│   ├── dineout/page.tsx            # Squad Dineout concierge route
-│   ├── impact/page.tsx             # Unit economics & sustainability impact route
+│   │   ├── impact/summary/route.ts # Live session & baseline economics API
+│   │   ├── mcp/                    # status, tools, invoke, auth/{start,callback,logout}
+│   │   ├── outings/                # GET/POST /api/outings & GET/PATCH /api/outings/[id]
+│   │   └── pools/                  # GET/POST /api/pools & GET/PATCH /api/pools/[id]
+│   ├── dineout/                    # Squad Concierge Hub (/dineout) & Voting/Booking Room (/dineout/[id])
+│   ├── impact/page.tsx             # Business Impact Simulator, SVG diagrams & Rollout Roadmap
 │   ├── mcp/page.tsx                # Swiggy MCP Architecture & Live Playground
-│   ├── pool/page.tsx               # Hostel Pool-Drop route
+│   ├── pool/                       # Pool-Drop Hub (/pool) & Interactive Pool Room (/pool/[id])
+│   ├── error.tsx / loading.tsx / not-found.tsx / icon.svg
 │   ├── globals.css                 # Swiggy CampusSquad design tokens & animations
-│   ├── layout.tsx                  # Root layout with Google Fonts, McpTraceProvider & CampusProvider
+│   ├── layout.tsx                  # Root layout with Fonts, Toast, MCP, Campus, Pool, Outing & DemoTour providers
 │   └── page.tsx                    # Mode-Selector Home & live campus pulse
 ├── components/
-│   ├── campus/                     # Campus Gate & Student ID Quick-Switch modal
+│   ├── campus/                     # CampusGateModal
+│   ├── demo/                       # DemoResetButton, JudgeDemoTourBar
+│   ├── dineout/                    # SquadPromptComposer, VenueMatchCard, SquadVotePollCard, ConfirmedBookingPass, StayInFlipCard, etc.
 │   ├── home/                       # HeroBanner, ModeCards, LiveGateTicker, EcosystemStrip
-│   ├── layout/                     # Navbar & mobile BottomTabBar
+│   ├── impact/                     # CampusAssumptionsPanel, ExecutiveKpiStrip, SoloVsPoolEconomicsTable, RiderGateBatchingVisual, MultiCampusScaleChart, ExportCaseSnapshotCard, etc.
+│   ├── layout/                     # Navbar & MobileNav
 │   ├── mcp/                        # McpTraceDrawer, McpTraceCard, McpJsonViewer, McpConnectionPanel, McpToolPlayground
-│   └── ui/                         # Button, Card, StatCard, Badge, Drawer, Modal
-├── context/                        # CampusContext & McpTraceContext (useSwiggyMcp)
-├── data/                           # Campuses, curated restaurants, and active mock pool windows
-├── lib/
-│   ├── mcp/                        # registry, tools-food, tools-dineout, pkce, oauth-discovery, session, live-client, sandbox-*, router
-│   ├── schemas/                    # Zod validation schemas
-│   └── utils.ts                    # Class merge & INR/countdown helpers
-└── types/                          # Domain models (campus, pool, dineout, mcp)
+│   ├── pool/                       # MovProgressMeter, RestaurantMenuBrowser, SharedPoolCartList, AiCouponOptimizerCard, TransparentBillSplitTable, LiveGateDropTracker, etc.
+│   └── ui/                         # Button, Card, StatCard, Badge, Drawer, Modal, ToastContainer
+├── context/                        # Campus, McpTrace, Pool, Outing, Toast & DemoTour providers
+├── data/                           # campuses, restaurants, mock-pools, mock-outings, impact-data
+├── lib/                            # mcp/, pool/, dineout/, impact/, schemas/, utils.ts
+└── types/                          # campus, pool, dineout, mcp, impact
 ```
+
+---
+
+## 8. Competition & Privacy Notice
+
+- Keep this repository **private** in accordance with Swiggy **Food for Thought 2.0** competition guidelines.
+- Never commit `.env.local` or live OAuth tokens (`SWIGGY_MCP_AUTH_TOKEN`, `SWIGGY_MCP_SESSION_SECRET`). Live Swiggy MCP OAuth tokens are stored exclusively in AES-256-GCM encrypted `HttpOnly` server cookies.
