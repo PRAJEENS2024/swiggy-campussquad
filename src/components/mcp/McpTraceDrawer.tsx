@@ -16,6 +16,7 @@ import { useCampus } from "@/context/CampusContext";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
 import { cn } from "@/lib/utils";
 import type { McpServerKey } from "@/types/mcp";
+import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SlideOver } from "@/components/ui/Drawer";
@@ -69,26 +70,26 @@ export function McpTraceDrawer() {
       subtitle="Streamable HTTP • JSON-RPC 2.0 • OAuth 2.1 PKCE"
     >
       <div className="space-y-4">
-        {/* Live Metrics Header */}
-        <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[#ECE7E2] bg-white p-3 shadow-xs">
+        {/* Live Obsidian Metrics Header */}
+        <div className="surface-obsidian grid grid-cols-3 gap-2 rounded-2xl border border-white/10 p-3.5 text-white shadow-md">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#535665]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
               Calls
             </p>
-            <p className="mt-0.5 font-display text-lg font-extrabold text-[#1B1E24]">
+            <p className="mt-0.5 font-display text-lg font-extrabold text-white">
               {traces.length}
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#535665]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
               Avg Latency
             </p>
-            <p className="mt-0.5 font-display text-lg font-extrabold text-[#1BA672]">
+            <p className="mt-0.5 font-display text-lg font-extrabold text-[#34D399]">
               {avgLatencyMs}ms
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#535665]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
               Mode
             </p>
             <div className="mt-1">
@@ -103,11 +104,11 @@ export function McpTraceDrawer() {
         </div>
 
         {/* Mode Toggle & OAuth Connection Actions */}
-        <div className="rounded-2xl border border-[#ECE7E2] bg-white p-3.5 space-y-3 shadow-xs">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-3.5 space-y-3 shadow-xs">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Activity className="h-4 w-4 text-[#FC8019]" />
-              <span className="text-xs font-bold text-[#1B1E24]">
+              <SwiggyPinMark size={20} />
+              <span className="text-xs font-bold text-[#0F1117]">
                 {authStatus.connected
                   ? "Swiggy OAuth 2.1 Connected"
                   : "Schema-Authentic Sandbox Active"}
@@ -116,9 +117,9 @@ export function McpTraceDrawer() {
             <button
               type="button"
               onClick={toggleMode}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7E2] bg-[#FFF7F2] px-2.5 py-1 text-[11px] font-semibold text-[#1B1E24] hover:border-[#FC8019]/50 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-[#F7F6F2] px-2.5 py-1 text-[11px] font-semibold text-[#0F1117] hover:border-[#FF5200]/50 cursor-pointer"
             >
-              <RefreshCw className="h-3 w-3 text-[#FC8019]" />
+              <RefreshCw className="h-3 w-3 text-[#FF5200]" />
               {mode === "sandbox" ? "Switch to Live" : "Use Sandbox"}
             </button>
           </div>
@@ -137,9 +138,9 @@ export function McpTraceDrawer() {
             ) : (
               <a
                 href="/api/mcp/auth/start?server=food&format=redirect"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1B1E24] px-3 text-xs font-semibold text-white transition hover:bg-[#2C313C]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-[#0F1117] px-3 text-xs font-semibold text-white transition hover:bg-[#1E2230]"
               >
-                <Link2 className="h-3.5 w-3.5 text-[#FC8019]" />
+                <Link2 className="h-3.5 w-3.5 text-[#FF7A1A]" />
                 Connect Swiggy Account
               </a>
             )}
@@ -159,7 +160,7 @@ export function McpTraceDrawer() {
 
         {/* Server Filter & Playground Link */}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 rounded-xl border border-[#ECE7E2] bg-white p-1">
+          <div className="flex items-center gap-1 rounded-xl border border-[#E5E7EB] bg-white p-1">
             {(["all", "food", "dineout"] as const).map((filterKey) => (
               <button
                 key={filterKey}
@@ -167,12 +168,12 @@ export function McpTraceDrawer() {
                 aria-pressed={serverFilter === filterKey}
                 onClick={() => setServerFilter(filterKey)}
                 className={cn(
-                  "rounded-lg px-2.5 py-1 text-xs font-semibold capitalize transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer",
+                  "rounded-lg px-2.5 py-1 text-xs font-semibold capitalize transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer",
                   serverFilter === filterKey
                     ? filterKey === "dineout"
-                      ? "bg-[#6C47FF] text-white"
-                      : "bg-[#FC8019] text-white"
-                    : "text-[#535665] hover:text-[#1B1E24]"
+                      ? "bg-[#5B3DF5] text-white"
+                      : "bg-[#FF5200] text-white"
+                    : "text-[#4B5563] hover:text-[#0F1117]"
                 )}
               >
                 {filterKey}
@@ -184,10 +185,10 @@ export function McpTraceDrawer() {
             <Link
               href="/mcp"
               onClick={() => setDrawerOpen(false)}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#ECE7E2] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1B1E24] hover:border-[#FC8019]/50"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F1117] hover:border-[#FF5200]/50"
             >
               <span>Playground</span>
-              <ExternalLink className="h-3 w-3 text-[#FC8019]" />
+              <ExternalLink className="h-3 w-3 text-[#FF5200]" />
             </Link>
             {traces.length > 0 && (
               <button

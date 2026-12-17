@@ -13,6 +13,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
+import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -44,15 +45,15 @@ export function McpConnectionPanel({
         {/* Left: Protocol & Connection Overview */}
         <Card warm className="p-5 sm:p-6 lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1B1E24] text-[#FC8019]">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F1117] text-[#FF5200] shadow-xs">
                 <Cpu className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-display text-lg font-extrabold text-[#1B1E24]">
-                  Swiggy MCP Bridge & OAuth 2.1 PKCE
+                <h2 className="font-display text-lg font-extrabold text-[#0F1117]">
+                  Swiggy MCP Bridge &amp; OAuth 2.1 PKCE
                 </h2>
-                <p className="text-xs text-[#535665]">
+                <p className="text-xs text-[#4B5563]">
                   Streamable HTTP · JSON-RPC 2.0 · HttpOnly Encrypted Cookies
                 </p>
               </div>
@@ -72,39 +73,41 @@ export function McpConnectionPanel({
 
           {/* Two MCP Server Cards */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-[#FC8019]/25 bg-[#FFF7F2] p-4">
+            <div className="rounded-2xl border border-[#FF5200]/25 bg-[#FFF5EF] p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#FC8019]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF5200]">
+                  <SwiggyPinMark size={16} />
                   Swiggy Food MCP
                 </span>
                 <Badge variant="orange" className="text-[10px]">
                   12 Tools
                 </Badge>
               </div>
-              <p className="mt-1.5 font-mono text-xs font-semibold text-[#1B1E24]">
+              <p className="mt-1.5 font-mono text-xs font-semibold text-[#0F1117]">
                 {authStatus.foodEndpoint}
               </p>
-              <p className="mt-1 text-[11px] text-[#535665]">
+              <p className="mt-1 text-[11px] text-[#4B5563]">
                 Addresses, restaurant search, menus, stateful cart, student
-                coupons, UPI checkout & order tracking.
+                coupons, UPI checkout &amp; order tracking.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#6C47FF]/25 bg-[#F1EDFF]/60 p-4">
+            <div className="rounded-2xl border border-[#5B3DF5]/25 bg-[#F3F0FF] p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#6C47FF]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5B3DF5]">
+                  <SwiggyPinMark size={16} tone="violet" />
                   Swiggy Dineout MCP
                 </span>
                 <Badge variant="dineout" className="text-[10px]">
                   5 Tools
                 </Badge>
               </div>
-              <p className="mt-1.5 font-mono text-xs font-semibold text-[#1B1E24]">
+              <p className="mt-1.5 font-mono text-xs font-semibold text-[#0F1117]">
                 {authStatus.dineoutEndpoint}
               </p>
-              <p className="mt-1 text-[11px] text-[#535665]">
+              <p className="mt-1 text-[11px] text-[#4B5563]">
                 Group venue search, seating capacity, evening table slots,
-                bookings & status tracking.
+                bookings &amp; status tracking.
               </p>
             </div>
           </div>
@@ -124,9 +127,9 @@ export function McpConnectionPanel({
             ) : (
               <a
                 href="/api/mcp/auth/start?server=food&format=redirect"
-                className="inline-flex h-9 items-center gap-2 rounded-xl bg-[#1B1E24] px-4 text-xs font-semibold text-white transition hover:bg-[#2C313C]"
+                className="inline-flex h-9 items-center gap-2 rounded-xl bg-[#0F1117] px-4 text-xs font-semibold text-white transition hover:bg-[#1E2230]"
               >
-                <Link2 className="h-3.5 w-3.5 text-[#FC8019]" />
+                <Link2 className="h-3.5 w-3.5 text-[#FF7A1A]" />
                 Connect Swiggy Account (OAuth 2.1)
               </a>
             )}
@@ -137,7 +140,7 @@ export function McpConnectionPanel({
               variant="outline"
               onClick={toggleMode}
             >
-              <RefreshCw className="h-3.5 w-3.5 text-[#FC8019]" />
+              <RefreshCw className="h-3.5 w-3.5 text-[#FF5200]" />
               Toggle Mode ({mode === "sandbox" ? "Sandbox" : "Live"})
             </Button>
 

@@ -8,9 +8,10 @@ import {
   ShoppingBag,
   UtensilsCrossed,
 } from "lucide-react";
+import { SwiggyDineoutLockup } from "@/components/brand/SwiggyLogo";
+import { FadeInUp } from "@/components/motion/MotionPrimitives";
 import { McpConnectionPanel } from "@/components/mcp/McpConnectionPanel";
 import { McpToolPlayground } from "@/components/mcp/McpToolPlayground";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
@@ -42,29 +43,39 @@ export default async function McpPlaygroundPage({
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* Page Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <Badge variant="orange">
-            <Cpu className="h-3 w-3" />
-            Swiggy MCP Protocol Bridge
-          </Badge>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-[#1B1E24]">
-            Swiggy MCP Architecture &amp; Live Playground
-          </h1>
-          <p className="mt-1 text-sm text-[#535665]">
-            Inspect, test, and trace all 17 Swiggy Food &amp; Dineout MCP tools
-            over Streamable HTTP JSON-RPC 2.0.
-          </p>
-        </div>
+      {/* Obsidian MCP Protocol Hero Header */}
+      <FadeInUp>
+        <section className="surface-obsidian relative overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-8 text-white shadow-2xl">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full bg-[#FF5200]/22 blur-3xl animate-aurora" />
+          <div className="pointer-events-none absolute -left-12 bottom-0 h-44 w-44 rounded-full bg-[#5B3DF5]/20 blur-3xl" />
 
-        <Link href="/">
-          <Button variant="outline" size="sm">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Home
-          </Button>
-        </Link>
-      </div>
+          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-3">
+                <SwiggyDineoutLockup theme="dark" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF7A1A]/35 bg-[#FF5200]/20 px-3 py-1 text-[11px] font-bold text-[#FED7AA]">
+                  <Cpu className="h-3 w-3" />
+                  17 MCP Tools • JSON-RPC 2.0
+                </span>
+              </div>
+              <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                Swiggy MCP Architecture &amp; Live Playground
+              </h1>
+              <p className="text-sm text-white/75 max-w-2xl">
+                Inspect, test, and trace all 17 Swiggy Food &amp; Dineout MCP
+                tools over Streamable HTTP JSON-RPC 2.0.
+              </p>
+            </div>
+
+            <Link href="/" className="shrink-0">
+              <Button variant="glass" size="sm">
+                <ArrowLeft className="h-4 w-4" />
+                Back to Home
+              </Button>
+            </Link>
+          </div>
+        </section>
+      </FadeInUp>
 
       {/* Server Status & OAuth Panel */}
       <McpConnectionPanel oauthNotice={oauthNotice} />
