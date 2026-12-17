@@ -1,17 +1,12 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import {
-  Cpu,
-  PackageCheck,
-  Plus,
-  RefreshCw,
-  Sparkles,
-} from "lucide-react";
+import { Cpu, Plus, RefreshCw, Sparkles } from "lucide-react";
 import { useCampus } from "@/context/CampusContext";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
 import { usePoolStore } from "@/context/PoolContext";
-import { Badge } from "@/components/ui/Badge";
+import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
+import { StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 import { Button } from "@/components/ui/Button";
 import { CreatePoolModal } from "@/components/pool/CreatePoolModal";
 import { PoolDropCard } from "@/components/pool/PoolDropCard";
@@ -85,47 +80,56 @@ export default function PoolDropPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <Badge variant="orange">
-            <PackageCheck className="h-3 w-3" />
-            Hostel Pool-Drop Engine
-          </Badge>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-[#1B1E24]">
-            Live Hostel Gate Drop Windows
-          </h1>
-          <p className="mt-1 text-sm text-[#535665]">
-            Join an active hostel batch to unlock ₹0 delivery + bulk Swiggy
-            coupons, or launch a new gate drop.
-          </p>
-        </div>
+      {/* Obsidian Flame Hub Hero Banner */}
+      <section className="surface-obsidian relative overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[#FF5200]/22 blur-3xl"
+        />
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Button
-            type="button"
-            variant="outline"
-            size="md"
-            isLoading={isSyncingNearby}
-            onClick={() => void handleSyncNearbyViaMcp()}
-          >
-            <RefreshCw className="h-4 w-4 text-[#FC8019]" />
-            Sync Nearby via Swiggy MCP
-          </Button>
-          <Button
-            type="button"
-            variant="primary"
-            size="md"
-            onClick={() => setCreateOpen(true)}
-          >
-            <Plus className="h-4 w-4" />
-            Create New Pool-Drop
-          </Button>
+        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+              <SwiggyPinMark size={18} />
+              <span>Swiggy Hostel Pool-Drop Engine</span>
+            </div>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Live Hostel Gate Drop Windows
+            </h1>
+            <p className="max-w-2xl text-sm text-white/75">
+              Join an active hostel batch to unlock ₹0 delivery + bulk Swiggy
+              coupons, or launch a new gate drop powered by{" "}
+              <code className="text-[#FF7A1A]">mcp.swiggy.com/food</code>.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              className="border-white/20 bg-white/10 text-white hover:bg-white/18"
+              isLoading={isSyncingNearby}
+              onClick={() => void handleSyncNearbyViaMcp()}
+            >
+              <RefreshCw className="h-4 w-4 text-[#FF7A1A]" />
+              Sync Nearby via MCP
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              onClick={() => setCreateOpen(true)}
+            >
+              <Plus className="h-4 w-4" />
+              Create New Pool-Drop
+            </Button>
+          </div>
         </div>
-      </div>
+      </section>
 
       {syncMessage && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[#1BA672]/35 bg-[#E8F8F1] px-4 py-2.5 text-xs font-semibold text-[#147A53]">
+        <div className="flex items-center gap-2 rounded-2xl border border-[#00A86B]/35 bg-[#E5F8F0] px-4 py-2.5 text-xs font-semibold text-[#008756]">
           <Cpu className="h-4 w-4 shrink-0" />
           <span>{syncMessage}</span>
         </div>
@@ -144,9 +148,9 @@ export default function PoolDropPage() {
 
       {/* Active Pool Grid */}
       {filteredPools.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-[#ECE7E2] bg-white p-10 text-center space-y-3">
-          <Sparkles className="mx-auto h-7 w-7 text-[#FC8019]" />
-          <h2 className="font-display text-lg font-bold text-[#1B1E24]">
+        <div className="rounded-3xl border border-dashed border-[#0F1117]/15 bg-white p-10 text-center space-y-3">
+          <Sparkles className="mx-auto h-7 w-7 text-[#FF5200]" />
+          <h2 className="font-display text-lg font-bold text-[#0F1117]">
             No pools match these filters yet
           </h2>
           <p className="text-xs text-[#535665]">
@@ -177,11 +181,13 @@ export default function PoolDropPage() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredPools.map((pool) => (
-            <PoolDropCard key={pool.id} pool={pool} />
+            <StaggerItem key={pool.id} className="h-full">
+              <PoolDropCard pool={pool} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       )}
 
       <CreatePoolModal

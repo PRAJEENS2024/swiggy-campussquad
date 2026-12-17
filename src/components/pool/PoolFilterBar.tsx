@@ -5,6 +5,7 @@ import { Bike, Filter, MapPin, TrendingDown, Users } from "lucide-react";
 import { useCampus } from "@/context/CampusContext";
 import { cn, formatINR } from "@/lib/utils";
 import type { PoolDropWindow } from "@/types/pool";
+import { AnimatedCounter } from "@/components/motion/MotionPrimitives";
 
 export type PoolStatusFilter = "all" | "open" | "dispatched";
 
@@ -56,66 +57,66 @@ export function PoolFilterBar({
     <div className="space-y-4">
       {/* Live Campus Batching Stats Strip */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="surface-warm-card flex items-center gap-3 rounded-2xl p-3.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1E6] text-[#FC8019]">
+        <div className="surface-warm-card flex items-center gap-3 rounded-2xl p-4 shadow-xs">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1E8] text-[#FF5200]">
             <Users className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535665]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#535665]">
               Hostellers Pooling Now
             </p>
-            <p className="font-display text-lg font-extrabold text-[#1B1E24]">
-              {totalStudentsInPools} Students across {pools.length} Drops
+            <p className="font-display text-lg font-extrabold text-[#0F1117]">
+              <AnimatedCounter value={totalStudentsInPools} /> Students across{" "}
+              {pools.length} Drops
             </p>
           </div>
         </div>
 
-        <div className="surface-warm-card flex items-center gap-3 rounded-2xl p-3.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F8F1] text-[#1BA672]">
+        <div className="surface-warm-card flex items-center gap-3 rounded-2xl p-4 shadow-xs">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5F8F0] text-[#00A86B]">
             <TrendingDown className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535665]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#535665]">
               Avg Student Savings
             </p>
-            <p className="font-display text-lg font-extrabold text-[#1BA672]">
+            <p className="font-display text-lg font-extrabold text-[#00A86B]">
               {formatINR(avgSavings)} / student
             </p>
           </div>
         </div>
 
-        <div className="surface-warm-card flex items-center gap-3 rounded-2xl p-3.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1EDFF] text-[#6C47FF]">
+        <div className="surface-warm-card flex items-center gap-3 rounded-2xl p-4 shadow-xs">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFEBFD] text-[#5B3DF5]">
             <Bike className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535665]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#535665]">
               Solo Trips Consolidated
             </p>
-            <p className="font-display text-lg font-extrabold text-[#1B1E24]">
-              {totalRidersSaved} Rider Trips Saved
+            <p className="font-display text-lg font-extrabold text-[#0F1117]">
+              <AnimatedCounter value={totalRidersSaved} /> Rider Trips Saved
             </p>
           </div>
         </div>
       </div>
 
-      {/* Filter Controls */}
-      <div className="rounded-2xl border border-[#ECE7E2] bg-white p-4 shadow-xs space-y-3">
+      {/* Sleek Single-Line Filter Chips */}
+      <div className="rounded-2xl border border-[#0F1117]/8 bg-white p-4 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {/* Gate Chips */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#535665] mr-1">
-              <MapPin className="h-3.5 w-3.5 text-[#FC8019]" />
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#535665] mr-1 whitespace-nowrap shrink-0">
+              <MapPin className="h-3.5 w-3.5 text-[#FF5200]" />
               Gate:
             </span>
             <button
               type="button"
               onClick={() => onGateFilterChange("all")}
               className={cn(
-                "rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer",
+                "rounded-full border px-3 py-1 text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer",
                 selectedGateFilter === "all"
-                  ? "border-[#1B1E24] bg-[#1B1E24] text-white"
-                  : "border-[#ECE7E2] bg-[#FFF7F2] text-[#535665] hover:border-[#FC8019]/50"
+                  ? "border-[#0F1117] bg-[#0F1117] text-white"
+                  : "border-[#0F1117]/10 bg-[#FAF9F6] text-[#535665] hover:border-[#FF5200]/50"
               )}
             >
               All Campuses &amp; Gates
@@ -126,10 +127,10 @@ export function PoolFilterBar({
                 type="button"
                 onClick={() => onGateFilterChange(gate.id)}
                 className={cn(
-                  "rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer",
+                  "rounded-full border px-3 py-1 text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer",
                   selectedGateFilter === gate.id
-                    ? "border-[#FC8019] bg-[#FFF1E6] text-[#D86304]"
-                    : "border-[#ECE7E2] bg-white text-[#535665] hover:border-[#FC8019]/50"
+                    ? "border-[#FF5200] bg-[#FFF1E8] text-[#E64500]"
+                    : "border-[#0F1117]/10 bg-white text-[#535665] hover:border-[#FF5200]/50"
                 )}
               >
                 {gate.name}
@@ -137,8 +138,7 @@ export function PoolFilterBar({
             ))}
           </div>
 
-          {/* Open / Dispatched Status Toggle */}
-          <div className="flex items-center gap-1 rounded-xl border border-[#ECE7E2] bg-[#FFF7F2] p-0.5">
+          <div className="flex items-center gap-1 rounded-xl border border-[#0F1117]/8 bg-[#FAF9F6] p-0.5 shrink-0">
             {(
               [
                 { key: "all", label: "All" },
@@ -151,10 +151,10 @@ export function PoolFilterBar({
                 type="button"
                 onClick={() => onStatusFilterChange(opt.key)}
                 className={cn(
-                  "rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer",
+                  "rounded-lg px-2.5 py-1 text-xs font-bold whitespace-nowrap transition cursor-pointer",
                   statusFilter === opt.key
-                    ? "bg-[#FC8019] text-white"
-                    : "text-[#535665] hover:text-[#1B1E24]"
+                    ? "bg-[#FF5200] text-white shadow-xs"
+                    : "text-[#535665] hover:text-[#0F1117]"
                 )}
               >
                 {opt.label}
@@ -163,10 +163,9 @@ export function PoolFilterBar({
           </div>
         </div>
 
-        {/* Vibe Tag Filters */}
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-[#ECE7E2] pt-3">
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#535665] mr-1">
-            <Filter className="h-3.5 w-3.5 text-[#FC8019]" />
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-[#0F1117]/8 pt-3">
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#535665] mr-1 whitespace-nowrap">
+            <Filter className="h-3.5 w-3.5 text-[#FF5200]" />
             Vibe:
           </span>
           {VIBE_OPTIONS.map((vibe) => (
@@ -175,10 +174,10 @@ export function PoolFilterBar({
               type="button"
               onClick={() => onVibeFilterChange(vibe)}
               className={cn(
-                "rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer",
+                "rounded-full border px-3 py-1 text-xs font-bold whitespace-nowrap transition cursor-pointer",
                 selectedVibeFilter === vibe
-                  ? "border-[#FC8019] bg-[#FC8019] text-white"
-                  : "border-[#ECE7E2] bg-white text-[#535665] hover:border-[#FC8019]/50"
+                  ? "border-[#FF5200] bg-[#FF5200] text-white"
+                  : "border-[#0F1117]/10 bg-white text-[#535665] hover:border-[#FF5200]/50"
               )}
             >
               {vibe === "all" ? "All Vibes" : vibe}
