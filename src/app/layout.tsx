@@ -8,7 +8,9 @@ import { OutingProvider } from "@/context/OutingContext";
 import { PoolProvider } from "@/context/PoolContext";
 import { ToastProvider } from "@/context/ToastContext";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { PageTransitionWrapper } from "@/components/motion/PageTransitionWrapper";
 import { CampusGateModal } from "@/components/campus/CampusGateModal";
 import { McpTraceDrawer } from "@/components/mcp/McpTraceDrawer";
 import { JudgeDemoTourBar } from "@/components/demo/JudgeDemoTourBar";
@@ -27,7 +29,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FC8019",
+  themeColor: "#FF5200",
   width: "device-width",
   initialScale: 1,
 };
@@ -62,7 +64,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${plusJakartaSans.variable} min-h-screen bg-[#FFF7F2] font-sans text-[#1B1E24] antialiased`}
+        className={`${inter.variable} ${plusJakartaSans.variable} min-h-screen bg-[#F7F6F2] font-sans text-[#0F1117] antialiased overflow-x-hidden`}
       >
         <ToastProvider>
           <McpTraceProvider>
@@ -72,7 +74,10 @@ export default function RootLayout({
                   <DemoTourProvider>
                     <div className="flex min-h-screen flex-col">
                       <Navbar />
-                      <main className="flex-1 pb-24 lg:pb-12">{children}</main>
+                      <main className="flex-1 pb-24 lg:pb-10">
+                        <PageTransitionWrapper>{children}</PageTransitionWrapper>
+                      </main>
+                      <Footer />
                       <MobileNav />
                     </div>
                     <CampusGateModal />
