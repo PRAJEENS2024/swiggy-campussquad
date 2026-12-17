@@ -28,20 +28,20 @@ export function DietaryAndBudgetBar({
     partySize > 0 ? Math.round((vegCount / partySize) * 100) : 50;
 
   return (
-    <Card className="p-4 sm:p-5">
-      <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#535665]">
-        <SlidersHorizontal className="h-3.5 w-3.5 text-[#6C47FF]" />
+    <Card className="p-4 sm:p-5 border-[#5B3DF5]/15 bg-white">
+      <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4B5563]">
+        <SlidersHorizontal className="h-3.5 w-3.5 text-[#5B3DF5]" />
         <span>Fine-Tune Squad Constraints</span>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:items-center">
         {/* Party Size Stepper */}
-        <div className="flex items-center justify-between rounded-2xl border border-[#ECE7E2] bg-[#FFFDFB] px-3.5 py-2.5">
+        <div className="flex items-center justify-between rounded-2xl border border-[#E5E7EB] bg-[#F7F6F2]/75 px-3.5 py-2.5">
           <div>
-            <p className="text-[11px] font-bold uppercase text-[#535665]">
+            <p className="text-[11px] font-bold uppercase text-[#4B5563]">
               Squad Headcount
             </p>
-            <p className="font-display text-base font-extrabold text-[#1B1E24]">
+            <p className="font-display text-base font-extrabold text-[#0F1117]">
               {partySize} Friends
             </p>
           </div>
@@ -50,7 +50,7 @@ export function DietaryAndBudgetBar({
               type="button"
               onClick={() => onPartySizeChange(Math.max(2, partySize - 1))}
               aria-label="Decrease squad size"
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#ECE7E2] bg-white text-[#1B1E24] hover:border-[#6C47FF] cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#0F1117] hover:border-[#5B3DF5] transition cursor-pointer"
             >
               <Minus className="h-3.5 w-3.5" />
             </button>
@@ -58,7 +58,7 @@ export function DietaryAndBudgetBar({
               type="button"
               onClick={() => onPartySizeChange(Math.min(24, partySize + 1))}
               aria-label="Increase squad size"
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#ECE7E2] bg-white text-[#1B1E24] hover:border-[#6C47FF] cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#0F1117] hover:border-[#5B3DF5] transition cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
@@ -66,15 +66,15 @@ export function DietaryAndBudgetBar({
         </div>
 
         {/* Veg / Non-Veg Split Bar */}
-        <div className="rounded-2xl border border-[#ECE7E2] bg-[#FFFDFB] px-3.5 py-2.5 space-y-2">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-[#F7F6F2]/75 px-3.5 py-2.5 space-y-2">
           <div className="flex items-center justify-between text-xs font-bold">
-            <span className="text-[#147A53]">{vegCount} Veg</span>
-            <span className="text-[#535665]">Dietary Split</span>
-            <span className="text-[#C8372D]">{nonVegCount} Non-Veg</span>
+            <span className="text-[#047857]">{vegCount} Veg</span>
+            <span className="text-[#4B5563]">Dietary Split</span>
+            <span className="text-[#DC2626]">{nonVegCount} Non-Veg</span>
           </div>
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#FFF0EE]">
+          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#FEE2E2]">
             <div
-              className="h-full bg-[#1BA672] transition-all duration-200"
+              className="h-full bg-gradient-to-r from-[#00A86B] to-[#34D399] transition-all duration-200"
               style={{ width: `${vegPercent}%` }}
             />
           </div>
@@ -85,15 +85,15 @@ export function DietaryAndBudgetBar({
             value={vegCount}
             onChange={(e) => onVegCountChange(Number(e.target.value))}
             aria-label="Adjust vegetarian headcount"
-            className="w-full accent-[#1BA672] cursor-pointer"
+            className="w-full accent-[#00A86B] cursor-pointer"
           />
         </div>
 
         {/* Max Budget Per Head Slider */}
-        <div className="rounded-2xl border border-[#ECE7E2] bg-[#FFFDFB] px-3.5 py-2.5 space-y-1.5">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-[#F7F6F2]/75 px-3.5 py-2.5 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-bold">
-            <span className="text-[#535665]">Max Budget / Head</span>
-            <span className="font-display text-sm font-extrabold text-[#6C47FF]">
+            <span className="text-[#4B5563]">Max Budget / Head</span>
+            <span className="font-display text-sm font-extrabold text-[#5B3DF5]">
               {formatINR(budgetPerHeadINR)}
             </span>
           </div>
@@ -105,9 +105,9 @@ export function DietaryAndBudgetBar({
             value={budgetPerHeadINR}
             onChange={(e) => onBudgetChange(Number(e.target.value))}
             aria-label="Max budget per head"
-            className="w-full accent-[#6C47FF] cursor-pointer"
+            className="w-full accent-[#5B3DF5] cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-[#535665]">
+          <div className="flex justify-between text-[10px] text-[#6B7280]">
             <span>₹200</span>
             <span>₹500</span>
             <span>₹1,000</span>
