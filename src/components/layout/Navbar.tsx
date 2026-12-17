@@ -3,12 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   Activity,
   ChevronDown,
   Cpu,
-  Flame,
-  GraduationCap,
   Home,
   MapPin,
   PackageCheck,
@@ -20,7 +19,7 @@ import { useCampus } from "@/context/CampusContext";
 import { useDemoTour } from "@/context/DemoTourContext";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/Badge";
+import { SwiggyBrandLockup } from "@/components/brand/SwiggyLogo";
 import { DemoResetButton } from "@/components/demo/DemoResetButton";
 
 const NAV_LINKS = [
@@ -33,8 +32,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const { selectedCampus, selectedGate, student, setGateModalOpen } =
-    useCampus();
+  const { selectedCampus, selectedGate, setGateModalOpen } = useCampus();
   const { startTour } = useDemoTour();
   const {
     traces,
@@ -46,57 +44,44 @@ export function Navbar() {
   } = useSwiggyMcp();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#ECE7E2] bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#0F1117]/8 bg-white/88 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Left: Brand + Campus Gate Selector */}
+        {/* Left: Official Swiggy Lockup + Compact Campus Gate Selector */}
         <div className="flex items-center gap-3 min-w-0">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FC8019] text-white shadow-[0_6px_16px_-4px_rgba(252,128,25,0.45)] transition-transform group-hover:scale-105">
-              <Flame className="h-5 w-5 fill-current" />
-            </div>
-            <div className="hidden sm:block">
-              <div className="flex items-center gap-1.5">
-                <span className="font-display text-base font-extrabold tracking-tight text-[#1B1E24]">
-                  Swiggy
-                </span>
-                <span className="rounded-md bg-[#FFF1E6] px-1.5 py-0.5 text-[11px] font-bold text-[#FC8019]">
-                  CampusSquad
-                </span>
-              </div>
-              <p className="text-[11px] font-medium text-[#535665]">
-                Food for Thought 2.0
-              </p>
-            </div>
+          <Link
+            href="/"
+            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] rounded-xl"
+          >
+            <SwiggyBrandLockup />
           </Link>
 
-          <div className="hidden h-6 w-px bg-[#ECE7E2] md:block" />
+          <div className="hidden h-6 w-px bg-[#0F1117]/10 md:block shrink-0" />
 
-          {/* Campus Gate Selector Button */}
           <button
             type="button"
             onClick={() => setGateModalOpen(true)}
             aria-label={`Switch campus gate, current: ${selectedCampus.shortName} ${selectedGate.name}`}
-            className="flex items-center gap-2 rounded-xl border border-[#ECE7E2] bg-[#FFF7F2] px-2.5 py-1.5 text-left transition hover:border-[#FC8019]/50 hover:bg-[#FFF1E6]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] min-w-0 cursor-pointer"
+            className="flex items-center gap-2 rounded-xl border border-[#0F1117]/10 bg-[#FAF9F6] px-2.5 py-1.5 text-left transition hover:border-[#FF5200]/45 hover:bg-[#FFF1E8]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] min-w-0 cursor-pointer"
           >
-            <MapPin className="h-4 w-4 shrink-0 text-[#FC8019]" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FF5200]" />
             <div className="min-w-0">
-              <div className="flex items-center gap-1">
-                <span className="truncate text-xs font-bold text-[#1B1E24] max-w-[115px] sm:max-w-[155px]">
+              <div className="flex items-center gap-1 whitespace-nowrap">
+                <span className="truncate text-xs font-bold text-[#0F1117] max-w-[100px] sm:max-w-[130px]">
                   {selectedCampus.shortName}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#535665]" />
+                <ChevronDown className="h-3 w-3 shrink-0 text-[#535665]" />
               </div>
-              <p className="truncate text-[11px] text-[#535665] max-w-[130px] sm:max-w-[175px]">
+              <p className="hidden sm:block truncate text-[10px] font-medium text-[#535665] max-w-[155px]">
                 {selectedGate.name}
               </p>
             </div>
           </button>
         </div>
 
-        {/* Center: Desktop Navigation */}
+        {/* Center: Strictly Single-Line Navigation with Framer Motion Sliding Pill */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-1 rounded-2xl border border-[#0F1117]/8 bg-[#FAF9F6] p-1 shrink-0"
         >
           {NAV_LINKS.map((item) => {
             const Icon = item.icon;
@@ -104,90 +89,80 @@ export function Navbar() {
               item.href === "/"
                 ? pathname === "/"
                 : pathname.startsWith(item.href);
+
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019]",
+                  "relative flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200]",
                   isActive
                     ? item.href === "/dineout"
-                      ? "bg-[#F1EDFF] text-[#6C47FF]"
-                      : "bg-[#FFF1E6] text-[#FC8019]"
-                    : "text-[#535665] hover:bg-[#1B1E24]/5 hover:text-[#1B1E24]"
+                      ? "text-[#5B3DF5]"
+                      : item.href === "/impact"
+                      ? "text-[#008756]"
+                      : "text-[#FF5200]"
+                    : "text-[#535665] hover:text-[#0F1117]"
                 )}
               >
-                <Icon className="h-4 w-4" />
-                <span>{item.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-xl bg-white shadow-[0_2px_8px_rgba(15,17,23,0.08)] border border-[#0F1117]/6"
+                  />
+                )}
+                <Icon className="relative z-10 h-3.5 w-3.5 shrink-0" />
+                <span className="relative z-10">{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Right: Demo Tour, Reset, Student Rewards & Live MCP Trace Toggle */}
+        {/* Right: Demo Tour, Reset & Sleek Obsidian MCP Trace Pill */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={startTour}
-            className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-[#FC8019]/30 bg-[#FFF1E6] px-2.5 py-1.5 text-xs font-bold text-[#D86304] transition hover:bg-[#ffe4cf] cursor-pointer"
+            className="hidden xl:inline-flex items-center gap-1.5 rounded-xl border border-[#FF5200]/25 bg-[#FFF1E8] px-3 py-1.5 text-xs font-bold text-[#E64500] whitespace-nowrap shrink-0 transition hover:bg-[#ffe3d1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer"
             title="Start 6-beat Judge Demo Tour"
           >
             <Play className="h-3 w-3 fill-current" />
             <span>Demo Tour</span>
           </button>
 
-          <DemoResetButton compact className="hidden sm:inline-flex" />
-
-          <button
-            type="button"
-            onClick={() => setGateModalOpen(true)}
-            className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full border border-[#1BA672]/25 bg-[#E8F8F1] px-3 py-1.5 text-xs font-bold text-[#147A53] transition hover:bg-[#d8f3e7] cursor-pointer"
-            title="Manage Student Rewards & Campus Verification"
-          >
-            <GraduationCap className="h-3.5 w-3.5 text-[#1BA672]" />
-            <span>
-              {student.isVerified ? "Student Rewards" : "Verify ID"}
-            </span>
-          </button>
-
-          <Link
-            href="/mcp"
-            className="hidden sm:inline-flex lg:hidden items-center gap-1 rounded-xl border border-[#ECE7E2] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1B1E24] hover:border-[#FC8019]/50"
-          >
-            <Cpu className="h-3.5 w-3.5 text-[#FC8019]" />
-            <span>MCP</span>
-          </Link>
+          <DemoResetButton compact className="hidden sm:inline-flex shrink-0" />
 
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label={`Open Swiggy MCP Protocol Inspector (${traces.length} traces)`}
-            className="relative inline-flex items-center gap-2 rounded-xl border border-[#ECE7E2] bg-[#1B1E24] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#2B303A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0F1117] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 shadow-sm transition hover:bg-[#1B1F2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer"
           >
             <Terminal
               className={cn(
-                "h-3.5 w-3.5 text-[#FC8019]",
+                "h-3.5 w-3.5 text-[#FF7A1A] shrink-0",
                 isInvoking && "animate-spin"
               )}
             />
             <span className="hidden sm:inline">MCP Trace</span>
-            <Badge
-              variant={
-                mode === "live" && authStatus.connected
-                  ? "mcp-live"
-                  : "mcp-sandbox"
-              }
-              className="border-0 px-1.5 py-0 text-[10px]"
-            >
-              {mode === "live" && authStatus.connected ? "LIVE" : "SANDBOX"}
-            </Badge>
             <span
               className={cn(
-                "rounded-md px-1.5 py-0.5 text-[10px] font-bold transition",
+                "rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider",
+                mode === "live" && authStatus.connected
+                  ? "bg-[#00A86B]/20 text-[#34D399]"
+                  : "bg-[#5B3DF5]/30 text-[#C4B5FD]"
+              )}
+            >
+              {mode === "live" && authStatus.connected ? "LIVE" : "SANDBOX"}
+            </span>
+            <span
+              className={cn(
+                "rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold transition",
                 unreadCount > 0
-                  ? "bg-[#FC8019] text-white animate-pulse-soft"
-                  : "bg-white/15 text-white"
+                  ? "bg-[#FF5200] text-white animate-pulse-soft"
+                  : "bg-white/12 text-white"
               )}
             >
               {traces.length}
