@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import {
   CheckCircle2,
   Cpu,
@@ -36,12 +37,12 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
     pool.appliedCouponDiscountINR ?? pool.orders[0]?.couponDiscountINR ?? 0;
 
   return (
-    <Card className="p-5 space-y-4 border-[#FC8019]/25 bg-gradient-to-br from-white via-white to-[#FFF7F2]">
+    <Card className="p-5 space-y-4 border-[#FF5200]/20 bg-gradient-to-br from-white via-white to-[#FFF1E8]/60">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#FC8019]" />
-            <h2 className="font-display text-lg font-extrabold text-[#1B1E24]">
+            <Sparkles className="h-4 w-4 text-[#FF5200]" />
+            <h2 className="font-display text-lg font-extrabold text-[#0F1117]">
               AI Coupon Optimizer &amp; MCP Cart Sync
             </h2>
           </div>
@@ -65,15 +66,15 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
       </div>
 
       {/* Currently Applied Coupon Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#1BA672]/30 bg-[#E8F8F1]/80 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#00A86B]/30 bg-[#E5F8F0]/85 px-4 py-3">
         <div className="flex items-center gap-2">
-          <Tag className="h-4 w-4 text-[#1BA672]" />
+          <Tag className="h-4 w-4 text-[#00A86B]" />
           <div>
-            <p className="text-xs font-bold text-[#147A53]">
+            <p className="text-xs font-extrabold text-[#008756]">
               Active Pool Coupon:{" "}
               <code className="font-mono">{pool.couponCode}</code>
             </p>
-            <p className="text-[11px] text-[#147A53]/85">
+            <p className="text-[11px] text-[#008756]/85">
               {appliedDiscount > 0
                 ? `Saving ${formatINR(appliedDiscount)} across the hostel squad`
                 : "Click Sync & Optimize via MCP to evaluate live coupons"}
@@ -85,7 +86,7 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
 
       {/* Step-by-step Swiggy Food MCP Execution Checklist */}
       {steps.length > 0 && (
-        <div className="space-y-2 rounded-2xl border border-[#ECE7E2] bg-white p-3.5">
+        <div className="space-y-2 rounded-2xl border border-[#0F1117]/8 bg-white p-3.5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#535665]">
               Live Swiggy Food MCP Pipeline
@@ -93,7 +94,7 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FC8019] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#FF5200] hover:underline cursor-pointer"
             >
               <Terminal className="h-3 w-3" />
               View JSON-RPC Trace
@@ -102,27 +103,34 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {steps.map((step) => (
-              <div
+              <motion.div
                 key={step.id}
+                layout
+                animate={
+                  step.status === "running"
+                    ? { scale: [1, 1.015, 1] }
+                    : undefined
+                }
+                transition={{ duration: 0.5, repeat: step.status === "running" ? Infinity : 0 }}
                 className={cn(
                   "flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs",
                   step.status === "done"
-                    ? "border-[#1BA672]/30 bg-[#E8F8F1]/50"
+                    ? "border-[#00A86B]/35 bg-[#E5F8F0]/60 shadow-[0_4px_12px_-6px_rgba(0,168,107,0.3)]"
                     : step.status === "running"
-                    ? "border-[#FC8019]/50 bg-[#FFF1E6]/70"
-                    : "border-[#ECE7E2] bg-[#FFFDFB]"
+                    ? "border-[#FF5200]/55 bg-[#FFF1E8]"
+                    : "border-[#0F1117]/8 bg-[#FAF9F6]"
                 )}
               >
                 <div className="flex items-center gap-2 min-w-0">
                   {step.status === "done" ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#1BA672]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#00A86B]" />
                   ) : step.status === "running" ? (
-                    <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#FC8019]" />
+                    <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#FF5200]" />
                   ) : (
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#ECE7E2]" />
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0F1117]/15" />
                   )}
                   <div className="min-w-0">
-                    <code className="block truncate font-mono text-[11px] font-bold text-[#1B1E24]">
+                    <code className="block truncate font-mono text-[11px] font-bold text-[#0F1117]">
                       {step.toolName}
                     </code>
                     {step.detail && (
@@ -137,7 +145,7 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
                     {step.latencyMs}ms
                   </span>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -146,7 +154,7 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
       {/* Ranked Coupon Comparison */}
       {report && (
         <div className="space-y-2.5">
-          <p className="text-xs font-semibold text-[#1B1E24]">
+          <p className="text-xs font-bold text-[#0F1117]">
             {report.reasoning}
           </p>
 
@@ -163,13 +171,13 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
                 className={cn(
                   "flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs",
                   c.isWinner
-                    ? "border-[#1BA672] bg-[#E8F8F1]/60"
-                    : "border-[#ECE7E2] bg-white"
+                    ? "border-[#00A86B] bg-[#E5F8F0]/60"
+                    : "border-[#0F1117]/8 bg-white"
                 )}
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <code className="font-mono font-bold text-[#1B1E24]">
+                    <code className="font-mono font-bold text-[#0F1117]">
                       {c.code}
                     </code>
                     {c.isWinner && (
@@ -191,8 +199,8 @@ export function AiCouponOptimizerCard({ pool }: AiCouponOptimizerCardProps) {
                     className={cn(
                       "shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer",
                       pool.couponCode === c.code
-                        ? "bg-[#1BA672] text-white"
-                        : "border border-[#ECE7E2] bg-[#FFF7F2] text-[#1B1E24] hover:border-[#FC8019]"
+                        ? "bg-[#00A86B] text-white"
+                        : "border border-[#0F1117]/12 bg-[#FAF9F6] text-[#0F1117] hover:border-[#FF5200]"
                     )}
                   >
                     {pool.couponCode === c.code
