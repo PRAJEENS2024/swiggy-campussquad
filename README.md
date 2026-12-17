@@ -75,6 +75,18 @@ Every MCP invocation emits structured JSON-RPC telemetry into the **MCP Trace In
 4. **Consolidated Gate Checkout & Live Tracker**:
    - Click **Lock Pool & Checkout via Swiggy MCP** to run `get_payment_options` → `place_food_order` → `track_food_order`, revealing the **Live Gate Drop Tracker**, **Gate Pickup OTP**, and roommate handoff checklist.
 
+### Squad Outing Concierge & Stay-In Hostel Party Flip (`/dineout` & `/dineout/[id]`)
+
+1. **AI Natural-Language Outing Planner (`/dineout`)**:
+   - Type or pick a campus prompt (e.g., *"8 friends, ₹400/head max, 3 veg + 5 non-veg, birthday treat tonight 8 PM"*).
+   - Click **Find Squad Venues via Swiggy Dineout MCP** (`search_restaurants_dineout`), inspect venue details & slots (`get_restaurant_details` + `get_available_slots`), shortlist 2–3 spots, and click **Launch Squad Vote Poll**.
+2. **Squad Voting & Per-Head Budget Split (`/dineout/[id]`)**:
+   - Click **Simulate Squad Votes (+4 Peers)** to watch consensus lock onto the top venue alongside live peer quips and a **Regular Walk-In vs. Swiggy Dineout + Student DineCash** per-head estimator.
+3. **Live Slot Reservation & Confirmed Table Pass**:
+   - Select an evening slot (`get_available_slots`) and reserve via `book_table` → `get_booking_status` to issue a **Confirmed Table Pass** with check-in code and WhatsApp share text.
+4. **Cross-Ecosystem "Stay-In Hostel Party Flip" (Dineout → Food Pool-Drop)**:
+   - If it rains or plans shift indoors, click **Stay-In Hostel Party Flip → Launch Pool-Drop** to automatically convert the squad's headcount, dietary split, and occasion into a live **Swiggy Food Hostel Party Pool-Drop** (`POST /api/pools`) and redirect straight to `/pool/[newPoolId]`.
+
 ---
 
 ## 4. Tech Stack
