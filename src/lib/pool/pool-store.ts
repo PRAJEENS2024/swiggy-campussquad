@@ -383,3 +383,8 @@ export function markPoolOrdered(
 
   return pool;
 }
+
+export function resetPoolStore(): PoolDropWindow[] {
+  globalForPools.__swiggyCampusPoolRepo = hydrateInitialPools();
+  return Array.from(globalForPools.__swiggyCampusPoolRepo.pools.values());
+}

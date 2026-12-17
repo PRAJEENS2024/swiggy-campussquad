@@ -222,3 +222,10 @@ export function recordStayInFlip(
   outing.status = "flipped_to_pool";
   return outing;
 }
+
+export function resetOutingStore(): SquadOutingSession[] {
+  globalForOutings.__swiggyCampusOutingRepo = hydrateInitialOutings();
+  return Array.from(
+    globalForOutings.__swiggyCampusOutingRepo.outings.values()
+  );
+}
