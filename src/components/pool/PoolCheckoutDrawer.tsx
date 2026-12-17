@@ -14,6 +14,7 @@ import { usePoolStore } from "@/context/PoolContext";
 import { computePoolBillSplit } from "@/lib/pool/bill-splitter";
 import { cn, formatINR } from "@/lib/utils";
 import type { PoolDropWindow } from "@/types/pool";
+import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SlideOver } from "@/components/ui/Drawer";
@@ -121,34 +122,36 @@ export function PoolCheckoutDrawer({
       subtitle="Executes Swiggy Food MCP get_payment_options → place_food_order → track_food_order"
     >
       <div className="space-y-5">
-        {/* Summary Card */}
-        <div className="rounded-2xl border border-[#ECE7E2] bg-white p-4 space-y-2.5 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#535665]">
+        {/* Obsidian Swiggy Summary Card */}
+        <div className="surface-obsidian relative overflow-hidden rounded-2xl border border-white/10 p-4 text-white space-y-2.5 shadow-lg">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#FF5200]/25 blur-2xl" />
+          <div className="relative flex items-center justify-between">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/75">
+              <SwiggyPinMark size={20} />
               Squad Crate Summary
             </span>
             <Badge variant="savings">
               Saving {formatINR(split.totalSquadSavingsINR)}
             </Badge>
           </div>
-          <p className="font-display text-base font-extrabold text-[#1B1E24]">
+          <p className="relative font-display text-base font-extrabold text-white">
             {pool.restaurantName}
           </p>
-          <div className="flex items-center gap-1.5 text-xs text-[#535665]">
-            <MapPin className="h-3.5 w-3.5 text-[#FC8019]" />
+          <div className="relative flex items-center gap-1.5 text-xs text-white/75">
+            <MapPin className="h-3.5 w-3.5 text-[#FF7A1A]" />
             <span>{pool.gateName}</span>
           </div>
 
-          <div className="space-y-1 border-t border-[#ECE7E2] pt-2.5 text-xs">
+          <div className="relative space-y-1 border-t border-white/10 pt-2.5 text-xs">
             <div className="flex justify-between">
-              <span className="text-[#535665]">Squad Food Subtotal</span>
-              <span className="font-semibold text-[#1B1E24]">
+              <span className="text-white/70">Squad Food Subtotal</span>
+              <span className="font-semibold text-white">
                 {formatINR(split.totalPoolFoodINR)}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#535665]">GST + Shared Platform Fee</span>
-              <span className="font-semibold text-[#1B1E24]">
+              <span className="text-white/70">GST + Shared Platform Fee</span>
+              <span className="font-semibold text-white">
                 {formatINR(
                   split.totalPoolGstINR +
                     split.totalPoolPlatformFeeINR +
@@ -156,15 +159,17 @@ export function PoolCheckoutDrawer({
                 )}
               </span>
             </div>
-            <div className="flex justify-between text-[#1BA672]">
+            <div className="flex justify-between text-[#34D399]">
               <span>Coupon ({pool.couponCode})</span>
               <span className="font-bold">
                 -{formatINR(split.totalCouponDiscountINR)}
               </span>
             </div>
-            <div className="flex justify-between border-t border-[#ECE7E2] pt-2 text-sm font-extrabold text-[#1B1E24]">
+            <div className="flex justify-between border-t border-white/10 pt-2 text-sm font-extrabold text-white">
               <span>Consolidated Payable</span>
-              <span>{formatINR(split.totalPoolPayableINR)}</span>
+              <span className="text-[#FF7A1A]">
+                {formatINR(split.totalPoolPayableINR)}
+              </span>
             </div>
           </div>
         </div>
@@ -172,12 +177,12 @@ export function PoolCheckoutDrawer({
         {/* Payment Methods from MCP */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#535665]">
-              <Wallet className="h-3.5 w-3.5 text-[#FC8019]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#4B5563]">
+              <Wallet className="h-3.5 w-3.5 text-[#FF5200]" />
               Select Payment Rail
             </span>
             {loadingRails && (
-              <span className="text-[11px] font-semibold text-[#FC8019]">
+              <span className="text-[11px] font-semibold text-[#FF5200]">
                 Syncing MCP rails...
               </span>
             )}
@@ -194,18 +199,18 @@ export function PoolCheckoutDrawer({
                   className={cn(
                     "flex w-full items-start justify-between gap-3 rounded-2xl border p-3.5 text-left transition cursor-pointer",
                     selected
-                      ? "border-[#FC8019] bg-[#FFF7F2] shadow-xs"
-                      : "border-[#ECE7E2] bg-white hover:border-[#FC8019]/40"
+                      ? "border-[#FF5200] bg-[#FFF5EF] shadow-xs"
+                      : "border-[#E5E7EB] bg-white hover:border-[#FF5200]/40"
                   )}
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-1.5">
-                      <CreditCard className="h-3.5 w-3.5 text-[#FC8019]" />
-                      <span className="text-xs font-bold text-[#1B1E24]">
+                      <CreditCard className="h-3.5 w-3.5 text-[#FF5200]" />
+                      <span className="text-xs font-bold text-[#0F1117]">
                         {rail.label}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#535665]">
+                    <p className="text-[11px] text-[#4B5563]">
                       {rail.description}
                     </p>
                   </div>
@@ -216,7 +221,7 @@ export function PoolCheckoutDrawer({
                       </Badge>
                     )}
                     {selected && (
-                      <CheckCircle2 className="h-4 w-4 text-[#FC8019]" />
+                      <CheckCircle2 className="h-4 w-4 text-[#FF5200]" />
                     )}
                   </div>
                 </button>
@@ -227,18 +232,18 @@ export function PoolCheckoutDrawer({
 
         {/* Delivery Instructions */}
         <div>
-          <label className="mb-1.5 block text-xs font-bold text-[#1B1E24]">
+          <label className="mb-1.5 block text-xs font-bold text-[#0F1117]">
             Hostel Gate Drop Instructions
           </label>
           <input
             type="text"
             value={instructions}
             onChange={(e) => setInstructions(e.target.value)}
-            className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none"
+            className="w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-medium text-[#0F1117] focus:border-[#FF5200] focus:outline-none"
           />
         </div>
 
-        <div className="rounded-xl border border-[#1BA672]/25 bg-[#E8F8F1]/60 p-3 flex items-start gap-2 text-[11px] text-[#147A53]">
+        <div className="rounded-xl border border-[#00A86B]/25 bg-[#ECFDF5]/70 p-3 flex items-start gap-2 text-[11px] text-[#047857]">
           <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" />
           <span>
             Confirming invokes Swiggy Food MCP <code>place_food_order</code> +{" "}
