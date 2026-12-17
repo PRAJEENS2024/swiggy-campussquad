@@ -11,6 +11,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { CampusGateModal } from "@/components/campus/CampusGateModal";
 import { McpTraceDrawer } from "@/components/mcp/McpTraceDrawer";
+import { JudgeDemoTourBar } from "@/components/demo/JudgeDemoTourBar";
 import { ToastContainer } from "@/components/ui/ToastContainer";
 
 const inter = Inter({
@@ -54,6 +55,7 @@ export default function RootLayout({
                     </div>
                     <CampusGateModal />
                     <McpTraceDrawer />
+                    <JudgeDemoTourBar />
                     <ToastContainer />
                   </DemoTourProvider>
                 </OutingProvider>

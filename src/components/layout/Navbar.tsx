@@ -12,13 +12,16 @@ import {
   Home,
   MapPin,
   PackageCheck,
+  Play,
   Terminal,
   UtensilsCrossed,
 } from "lucide-react";
 import { useCampus } from "@/context/CampusContext";
+import { useDemoTour } from "@/context/DemoTourContext";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
+import { DemoResetButton } from "@/components/demo/DemoResetButton";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: Home },
@@ -32,6 +35,7 @@ export function Navbar() {
   const pathname = usePathname();
   const { selectedCampus, selectedGate, student, setGateModalOpen } =
     useCampus();
+  const { startTour } = useDemoTour();
   const {
     traces,
     unreadCount,
@@ -116,12 +120,24 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Student Rewards Pill & Live MCP Trace Toggle */}
+        {/* Right: Demo Tour, Reset, Student Rewards & Live MCP Trace Toggle */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
+            onClick={startTour}
+            className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-[#FC8019]/30 bg-[#FFF1E6] px-2.5 py-1.5 text-xs font-bold text-[#D86304] transition hover:bg-[#ffe4cf] cursor-pointer"
+            title="Start 6-beat Judge Demo Tour"
+          >
+            <Play className="h-3 w-3 fill-current" />
+            <span>Demo Tour</span>
+          </button>
+
+          <DemoResetButton compact className="hidden sm:inline-flex" />
+
+          <button
+            type="button"
             onClick={() => setGateModalOpen(true)}
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-[#1BA672]/25 bg-[#E8F8F1] px-3 py-1.5 text-xs font-bold text-[#147A53] transition hover:bg-[#d8f3e7] cursor-pointer"
+            className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full border border-[#1BA672]/25 bg-[#E8F8F1] px-3 py-1.5 text-xs font-bold text-[#147A53] transition hover:bg-[#d8f3e7] cursor-pointer"
             title="Manage Student Rewards & Campus Verification"
           >
             <GraduationCap className="h-3.5 w-3.5 text-[#1BA672]" />
