@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CampusProvider } from "@/context/CampusContext";
+import { DemoTourProvider } from "@/context/DemoTourContext";
 import { McpTraceProvider } from "@/context/McpTraceContext";
 import { OutingProvider } from "@/context/OutingContext";
 import { PoolProvider } from "@/context/PoolContext";
@@ -45,14 +46,16 @@ export default function RootLayout({
             <CampusProvider>
               <PoolProvider>
                 <OutingProvider>
-                  <div className="flex min-h-screen flex-col">
-                    <Navbar />
-                    <main className="flex-1 pb-24 lg:pb-12">{children}</main>
-                    <MobileNav />
-                  </div>
-                  <CampusGateModal />
-                  <McpTraceDrawer />
-                  <ToastContainer />
+                  <DemoTourProvider>
+                    <div className="flex min-h-screen flex-col">
+                      <Navbar />
+                      <main className="flex-1 pb-24 lg:pb-12">{children}</main>
+                      <MobileNav />
+                    </div>
+                    <CampusGateModal />
+                    <McpTraceDrawer />
+                    <ToastContainer />
+                  </DemoTourProvider>
                 </OutingProvider>
               </PoolProvider>
             </CampusProvider>
