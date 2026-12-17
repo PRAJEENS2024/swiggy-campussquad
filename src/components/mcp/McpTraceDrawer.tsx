@@ -164,9 +164,10 @@ export function McpTraceDrawer() {
               <button
                 key={filterKey}
                 type="button"
+                aria-pressed={serverFilter === filterKey}
                 onClick={() => setServerFilter(filterKey)}
                 className={cn(
-                  "rounded-lg px-2.5 py-1 text-xs font-semibold capitalize transition cursor-pointer",
+                  "rounded-lg px-2.5 py-1 text-xs font-semibold capitalize transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer",
                   serverFilter === filterKey
                     ? filterKey === "dineout"
                       ? "bg-[#6C47FF] text-white"

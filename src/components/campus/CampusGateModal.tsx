@@ -202,9 +202,10 @@ export function CampusGateModal() {
               <button
                 key={block}
                 type="button"
+                aria-pressed={draftHostelBlock === block}
                 onClick={() => setDraftHostelBlock(block)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer",
+                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer",
                   draftHostelBlock === block
                     ? "border-[#1B1E24] bg-[#1B1E24] text-white"
                     : "border-[#ECE7E2] bg-white text-[#535665] hover:border-[#1B1E24]/40"
@@ -234,40 +235,52 @@ export function CampusGateModal() {
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#535665]">
+              <label
+                htmlFor="student-name-input"
+                className="mb-1 block text-[11px] font-semibold text-[#535665]"
+              >
                 Student Name
               </label>
               <input
+                id="student-name-input"
                 type="text"
                 value={draftName}
                 onChange={(e) => setDraftName(e.target.value)}
-                className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none"
+                className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none focus:ring-2 focus:ring-[#FC8019]/25"
                 placeholder="Arjun Sharma"
               />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#535665]">
+              <label
+                htmlFor="student-roll-input"
+                className="mb-1 block text-[11px] font-semibold text-[#535665]"
+              >
                 Roll / Reg Number
               </label>
               <input
+                id="student-roll-input"
                 type="text"
                 value={draftRoll}
                 onChange={(e) => setDraftRoll(e.target.value)}
-                className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none"
+                className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none focus:ring-2 focus:ring-[#FC8019]/25"
                 placeholder="22B090412"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-[#535665]">
+            <label
+              htmlFor="student-email-input"
+              className="mb-1 block text-[11px] font-semibold text-[#535665]"
+            >
               College Email (.ac.in / .edu.in / .edu)
             </label>
             <input
+              id="student-email-input"
               type="email"
               value={draftEmail}
               onChange={(e) => setDraftEmail(e.target.value)}
-              className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none"
+              className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none focus:ring-2 focus:ring-[#FC8019]/25"
               placeholder={`student@${activeCampusObj.emailDomain}`}
             />
           </div>

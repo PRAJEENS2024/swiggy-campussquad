@@ -63,9 +63,10 @@ export function CampusAssumptionsPanel({
             <button
               key={key}
               type="button"
+              aria-pressed={active}
               onClick={() => applyPreset(key)}
               className={cn(
-                "rounded-2xl border p-3 text-left transition cursor-pointer",
+                "rounded-2xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer",
                 active
                   ? "border-[#FC8019] bg-[#FFF1E6] shadow-xs"
                   : "border-[#ECE7E2] bg-white hover:border-[#FC8019]/40"
@@ -100,13 +101,14 @@ export function CampusAssumptionsPanel({
             max={15000}
             step={300}
             value={value.activeHostelStudentsPerCampus}
+            aria-valuetext={`${value.activeHostelStudentsPerCampus} hostel students per campus`}
             onChange={(e) =>
               onChange({
                 ...value,
                 activeHostelStudentsPerCampus: Number(e.target.value),
               })
             }
-            className="w-full accent-[#FC8019] cursor-pointer"
+            className="w-full accent-[#FC8019] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer"
           />
         </div>
 
@@ -126,13 +128,14 @@ export function CampusAssumptionsPanel({
             max={45}
             step={1}
             value={value.weeklyPoolAdoptionPercent}
+            aria-valuetext={`${value.weeklyPoolAdoptionPercent} percent weekly pool adoption`}
             onChange={(e) =>
               onChange({
                 ...value,
                 weeklyPoolAdoptionPercent: Number(e.target.value),
               })
             }
-            className="w-full accent-[#FC8019] cursor-pointer"
+            className="w-full accent-[#FC8019] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer"
           />
         </div>
 
@@ -152,13 +155,14 @@ export function CampusAssumptionsPanel({
             max={6}
             step={1}
             value={value.avgPoolSize}
+            aria-valuetext={`${value.avgPoolSize} peers per pool`}
             onChange={(e) =>
               onChange({
                 ...value,
                 avgPoolSize: Number(e.target.value),
               })
             }
-            className="w-full accent-[#1BA672] cursor-pointer"
+            className="w-full accent-[#1BA672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1BA672] cursor-pointer"
           />
         </div>
 
@@ -178,13 +182,14 @@ export function CampusAssumptionsPanel({
             max={120}
             step={2}
             value={value.monthlySquadOutingsPerCampus}
+            aria-valuetext={`${value.monthlySquadOutingsPerCampus} squad outings per month per campus`}
             onChange={(e) =>
               onChange({
                 ...value,
                 monthlySquadOutingsPerCampus: Number(e.target.value),
               })
             }
-            className="w-full accent-[#6C47FF] cursor-pointer"
+            className="w-full accent-[#6C47FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C47FF] cursor-pointer"
           />
         </div>
       </div>

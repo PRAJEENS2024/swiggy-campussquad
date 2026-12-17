@@ -75,7 +75,8 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setGateModalOpen(true)}
-            className="flex items-center gap-2 rounded-xl border border-[#ECE7E2] bg-[#FFF7F2] px-2.5 py-1.5 text-left transition hover:border-[#FC8019]/50 hover:bg-[#FFF1E6]/70 min-w-0 cursor-pointer"
+            aria-label={`Switch campus gate, current: ${selectedCampus.shortName} ${selectedGate.name}`}
+            className="flex items-center gap-2 rounded-xl border border-[#ECE7E2] bg-[#FFF7F2] px-2.5 py-1.5 text-left transition hover:border-[#FC8019]/50 hover:bg-[#FFF1E6]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] min-w-0 cursor-pointer"
           >
             <MapPin className="h-4 w-4 shrink-0 text-[#FC8019]" />
             <div className="min-w-0">
@@ -99,13 +100,17 @@ export function Navbar() {
         >
           {NAV_LINKS.map((item) => {
             const Icon = item.icon;
-            const isActive = pathname === item.href;
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition-all",
+                  "flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019]",
                   isActive
                     ? item.href === "/dineout"
                       ? "bg-[#F1EDFF] text-[#6C47FF]"
@@ -157,7 +162,8 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="relative inline-flex items-center gap-2 rounded-xl border border-[#ECE7E2] bg-[#1B1E24] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#2B303A] cursor-pointer"
+            aria-label={`Open Swiggy MCP Protocol Inspector (${traces.length} traces)`}
+            className="relative inline-flex items-center gap-2 rounded-xl border border-[#ECE7E2] bg-[#1B1E24] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#2B303A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer"
           >
             <Terminal
               className={cn(
