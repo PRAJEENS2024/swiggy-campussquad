@@ -331,3 +331,20 @@ input[type="range"]::-moz-range-thumb {
   transform-style: preserve-3d;
   will-change: transform;
 }
+
+/* Glossy 3D Food Sticker Depth & Crisp Drop Shadow */
+.food-sticker-3d {
+  display: block;
+  filter: drop-shadow(0 10px 14px rgba(180, 60, 0, 0.28)) drop-shadow(0 2px 4px rgba(2, 6, 12, 0.14));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora,
+  .animate-ticker,
+  .animate-shimmer,
+  .animate-pulse-soft {
+    animation: none !important;
+  }
+}
