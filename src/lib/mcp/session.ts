@@ -1,16 +1,13 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { getMcpEncryptionKey } from "@/lib/security/secrets";
 import type { McpOAuthSession, McpServerKey } from "@/types/mcp";
 
 export const MCP_SESSION_COOKIE_NAME = "swiggy_mcp_session";
 export const MCP_PKCE_COOKIE_NAME = "swiggy_mcp_pkce";
 
-const DEFAULT_DEV_SECRET = "swiggy-campussquad-dev-only-secret-change-me";
-
 function deriveAesKey(): Buffer {
-  const secret =
-    process.env.SWIGGY_MCP_SESSION_SECRET?.trim() || DEFAULT_DEV_SECRET;
-  return crypto.createHash("sha256").update(secret).digest();
+  return getMcpEncryptionKey();
 }
 
 function sealPayload(value: unknown): string {
