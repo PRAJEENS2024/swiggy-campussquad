@@ -11,12 +11,13 @@
   --color-dineout-violet-soft: #EFEBFD;
   --color-savings-green: #00A86B;
   --color-savings-green-soft: #E5F8F0;
-  --color-deep-slate: #0F1117;
+  --color-dineout-mint: #58DBB6;
+  --color-deep-slate: #02060C;
   --color-obsidian: #0F1117;
   --color-obsidian-card: #161922;
-  --color-muted-slate: #535665;
-  --color-warm-cream: #F7F6F2;
-  --color-border-subtle: rgba(15, 17, 23, 0.08);
+  --color-muted-slate: #686B78;
+  --color-warm-cream: #FFFFFF;
+  --color-border-subtle: rgba(2, 6, 12, 0.1);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-jakarta);
@@ -48,8 +49,12 @@
   --surface-warm: #FAF9F6;
   --border-subtle: rgba(15, 17, 23, 0.08);
 
-  --background: #F7F6F2;
-  --foreground: #0F1117;
+  --background: #FFFFFF;
+  --foreground: #02060C;
+  --swiggy-ink: #02060C;
+  --swiggy-muted: #686B78;
+  --swiggy-mint: #58DBB6;
+  --swiggy-charcoal: #1B0D0B;
 
   --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --font-jakarta: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
@@ -106,10 +111,42 @@
 }
 
 .surface-obsidian-violet {
-  background: radial-gradient(110% 90% at 85% 15%, rgba(124, 58, 237, 0.28) 0%, rgba(15, 17, 23, 0) 58%),
-    radial-gradient(80% 80% at 12% 88%, rgba(255, 82, 0, 0.14) 0%, rgba(15, 17, 23, 0) 55%),
-    linear-gradient(145deg, #0F1117 0%, #161922 65%, #1A152B 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(110% 90% at 85% 15%, rgba(0, 168, 107, 0.25) 0%, rgba(2, 6, 12, 0) 58%),
+    radial-gradient(80% 80% at 12% 88%, rgba(255, 82, 0, 0.2) 0%, rgba(2, 6, 12, 0) 55%),
+    linear-gradient(145deg, #06281E 0%, #0A3A2B 58%, #02060C 100%);
+  border: 1px solid rgba(88, 219, 182, 0.2);
+}
+
+/* Authentic swiggy.com hero & bento surfaces */
+.swiggy-hero-canvas {
+  background:
+    radial-gradient(90% 70% at 50% 100%, #FF6B26 0%, rgba(255, 82, 0, 0) 65%),
+    linear-gradient(180deg, #FF5200 0%, #FF5200 78%, #FF6219 100%);
+}
+
+.swiggy-bento-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(2, 6, 12, 0.06);
+  box-shadow: 0 10px 30px -12px rgba(2, 6, 12, 0.16), 0 2px 8px -2px rgba(2, 6, 12, 0.06);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.swiggy-bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px -12px rgba(2, 6, 12, 0.22), 0 4px 12px -2px rgba(2, 6, 12, 0.08);
+}
+
+.swiggy-food-card-scrim {
+  background: linear-gradient(180deg, rgba(2, 6, 12, 0) 40%, rgba(2, 6, 12, 0.88) 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .glass-surface {
