@@ -12,6 +12,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { PageTransitionWrapper } from "@/components/motion/PageTransitionWrapper";
+import { AuthDrawer } from "@/components/auth/AuthDrawer";
 import { CampusGateModal } from "@/components/campus/CampusGateModal";
 import { McpTraceDrawer } from "@/components/mcp/McpTraceDrawer";
 import { JudgeDemoTourBar } from "@/components/demo/JudgeDemoTourBar";
@@ -82,6 +83,7 @@ export default function RootLayout({
                       <Footer />
                       <MobileNav />
                     </div>
+                    <AuthDrawer />
                     <CampusGateModal />
                     <McpTraceDrawer />
                     <JudgeDemoTourBar />
