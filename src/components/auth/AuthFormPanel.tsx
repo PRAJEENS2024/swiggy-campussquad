@@ -8,7 +8,6 @@ import {
   Lock,
   Mail,
   ShieldCheck,
-  Sparkles,
   User,
 } from "lucide-react";
 import { CAMPUSES } from "@/data/campuses";
@@ -17,36 +16,6 @@ import { useToast } from "@/context/ToastContext";
 import { cn } from "@/lib/utils";
 import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
 import { Button } from "@/components/ui/Button";
-
-const JUDGE_DEMO_ROLES = [
-  {
-    role: "student" as const,
-    label: "Demo Student",
-    badge: "student",
-    hint: "Join pools, add own items, vote",
-    email: "aarav.sharma@iitb.ac.in",
-    password: "Campus@2026!",
-    accent: "border-[#00A86B]/30 bg-[#ECFDF5] text-[#047857]",
-  },
-  {
-    role: "captain" as const,
-    label: "Hostel Squad Captain",
-    badge: "captain",
-    hint: "Checkout, coupons, Dineout book, reset",
-    email: "diya.nair@iitb.ac.in",
-    password: "Captain@2026!",
-    accent: "border-[#FF5200]/30 bg-[#FFF5EF] text-[#C2410C]",
-  },
-  {
-    role: "admin" as const,
-    label: "Swiggy Ops Admin",
-    badge: "admin",
-    hint: "Full RBAC & MCP ops privileges",
-    email: "ops.admin@swiggy.com",
-    password: "SwiggyOps@2026!",
-    accent: "border-[#02060C]/20 bg-[#F3F4F6] text-[#111827]",
-  },
-];
 
 interface AuthFormPanelProps {
   mode: "login" | "register";
@@ -71,13 +40,6 @@ export function AuthFormPanel({
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const handleQuickFill = (presetEmail: string, presetPassword: string) => {
-    onModeChange("login");
-    setEmail(presetEmail);
-    setPassword(presetPassword);
-    setErrorMsg(null);
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -321,47 +283,6 @@ export function AuthFormPanel({
           </span>
         </p>
       </form>
-
-      {/* Judge Demo Role Quick-Fill Section */}
-      <div className="rounded-2xl border border-[#02060C]/10 bg-[#F9F9FA] p-4 space-y-2.5">
-        <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#02060C]">
-            <Sparkles className="h-3.5 w-3.5 text-[#FF5200]" />
-            Competition Judge Quick-Fill
-          </span>
-          <span className="text-[10px] font-semibold text-[#686B78]">
-            1-click RBAC test
-          </span>
-        </div>
-
-        <div className="space-y-2">
-          {JUDGE_DEMO_ROLES.map((item) => (
-            <button
-              key={item.role}
-              type="button"
-              onClick={() => handleQuickFill(item.email, item.password)}
-              className="flex w-full items-center justify-between gap-2 rounded-xl border border-[#02060C]/10 bg-white px-3 py-2 text-left transition hover:border-[#FF5200]/50 hover:shadow-xs cursor-pointer"
-            >
-              <div className="min-w-0">
-                <p className="text-xs font-extrabold text-[#02060C]">
-                  {item.label}
-                </p>
-                <p className="truncate text-[10px] text-[#686B78]">
-                  {item.hint}
-                </p>
-              </div>
-              <span
-                className={cn(
-                  "shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold uppercase",
-                  item.accent
-                )}
-              >
-                {item.badge}
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
