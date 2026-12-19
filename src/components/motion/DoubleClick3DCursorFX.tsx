@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   FOOD_ITEMS_3D,
@@ -76,9 +76,11 @@ function buildFoodParticles(burstId: number): FoodParticle[] {
 export function DoubleClick3DCursorFX() {
   const prefersReduced = useReducedMotion();
   const [bursts, setBursts] = useState<FoodBurst[]>([]);
+  const timersRef = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     if (prefersReduced) return;
+    const activeTimers = timersRef.current;
 
     const handleDblClick = (event: MouseEvent) => {
       if (isInteractiveElement(event.target)) return;
@@ -91,16 +93,23 @@ export function DoubleClick3DCursorFX() {
         items: buildFoodParticles(id),
       };
 
+      // Cap concurrent bursts cleanly at 3 for locked 60fps on rapid double-clicks
       setBursts((prev) => [...prev.slice(-2), next]);
 
-      window.setTimeout(() => {
+      const timer = window.setTimeout(() => {
         setBursts((prev) => prev.filter((b) => b.id !== id));
+        activeTimers.delete(timer);
       }, 1050);
+      activeTimers.add(timer);
     };
 
     window.addEventListener("dblclick", handleDblClick, { passive: true });
     return () => {
       window.removeEventListener("dblclick", handleDblClick);
+      for (const timer of activeTimers) {
+        window.clearTimeout(timer);
+      }
+      activeTimers.clear();
     };
   }, [prefersReduced]);
 
@@ -124,6 +133,22 @@ export function DoubleClick3DCursorFX() {
             }}
             className="h-0 w-0"
           >
+            {/* Subtle Swiggy #FF5200 3D Ripple Ring */}
+            <motion.div
+              initial={{ opacity: 0.85, scale: 0.2, rotateX: 52 }}
+              animate={{ opacity: 0, scale: 2.2, rotateX: 52 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute -left-11 -top-11 h-22 w-22 rounded-full border-[3px] border-[#FF5200] shadow-[0_0_20px_rgba(255,82,0,0.45)]"
+            />
+            <motion.div
+              initial={{ opacity: 0.6, scale: 0.15, rotateX: 52 }}
+              animate={{ opacity: 0, scale: 1.5, rotateX: 52 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.52, ease: "easeOut" }}
+              className="absolute -left-8 -top-8 h-16 w-16 rounded-full border-2 border-[#FFB703]"
+            />
+
             {/* Scattered 3D Food Stickers with Spring Pop + 3D Spin + Gravity Arc */}
             {burst.items.map((item) => (
               <motion.div
