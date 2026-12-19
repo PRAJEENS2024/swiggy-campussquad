@@ -281,5 +281,53 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(83, 86, 101, 0.4);
+  background: rgba(255, 82, 0, 0.55);
+}
+
+/* Unified Swiggy Flame Orange Range Sliders (no purple/blue browser defaults) */
+input[type="range"] {
+  accent-color: #FF5200;
+  height: 6px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF7A1A 0%, #FF5200 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(255, 82, 0, 0.42);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF7A1A 0%, #FF5200 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(255, 82, 0, 0.42);
+  cursor: pointer;
+}
+
+/* Unified Swiggy Flame Orange Inner-Page Banner */
+.swiggy-page-banner {
+  background:
+    radial-gradient(85% 90% at 92% 10%, rgba(255, 190, 120, 0.25) 0%, rgba(255, 82, 0, 0) 60%),
+    linear-gradient(135deg, #FF5200 0%, #FF681A 55%, #E64500 100%);
+}
+
+/* 3D Motion Stage Helpers */
+.gpu-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
 }
