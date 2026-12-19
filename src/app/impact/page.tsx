@@ -38,18 +38,17 @@ export default function ImpactPage() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-7 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* Executive Obsidian Header */}
+    <div className="min-h-screen bg-[#FFF7F2]">
+      {/* Seamless Full-Bleed #FF5200 Swiggy Orange Executive Header */}
       <FadeInUp>
-        <section className="surface-obsidian relative overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-8 text-white shadow-2xl">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#FF5200]/22 blur-3xl animate-aurora" />
-          <div className="pointer-events-none absolute -left-12 bottom-0 h-44 w-44 rounded-full bg-[#00A86B]/18 blur-3xl" />
+        <section className="swiggy-hero-canvas relative overflow-hidden pt-6 pb-12 text-white sm:pt-8 sm:pb-14">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/15 blur-3xl" />
 
-          <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2.5 max-w-3xl">
               <div className="flex flex-wrap items-center gap-3">
                 <SwiggyDineoutLockup theme="dark" />
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399]/35 bg-[#00A86B]/20 px-3 py-1 text-[11px] font-bold text-[#6EE7B7]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[11px] font-bold text-white">
                   <Activity className="h-3 w-3" />
                   Business Impact &amp; P&amp;L Simulator
                 </span>
@@ -57,7 +56,7 @@ export default function ImpactPage() {
               <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
                 Campus Batching Unit Economics &amp; Rollout P&amp;L
               </h1>
-              <p className="text-sm text-white/75 leading-relaxed">
+              <p className="text-sm text-white/90 leading-relaxed">
                 Model AOV lift, gate-wait compression, Dineout incremental
                 covers, and national 300-campus ROI in real time.
               </p>
@@ -65,13 +64,21 @@ export default function ImpactPage() {
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Link href="/mcp">
-                <Button variant="glass" size="sm">
-                  <Sparkles className="h-3.5 w-3.5 text-[#FF7A1A]" />
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="bg-white text-[#FF5200] hover:bg-[#FFF5EF] border-transparent font-extrabold shadow-md"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
                   Inspect MCP Bridge
                 </Button>
               </Link>
               <Link href="/">
-                <Button variant="glass" size="sm">
+                <Button
+                  variant="glass"
+                  size="sm"
+                  className="border-white/30 bg-white/15 text-white hover:bg-white/25"
+                >
                   <ArrowLeft className="h-4 w-4" />
                   Home
                 </Button>
@@ -80,6 +87,8 @@ export default function ImpactPage() {
           </div>
         </section>
       </FadeInUp>
+
+      <div className="mx-auto -mt-6 max-w-7xl space-y-7 px-4 pb-12 sm:px-6 lg:px-8">
 
       {/* Interactive Assumptions & Scale Presets */}
       <CampusAssumptionsPanel value={input} onChange={setInput} />
@@ -123,6 +132,7 @@ export default function ImpactPage() {
         dineout={dineout}
         projections={projections}
       />
+      </div>
     </div>
   );
 }

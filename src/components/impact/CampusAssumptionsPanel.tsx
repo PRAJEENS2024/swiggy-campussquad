@@ -32,7 +32,7 @@ export function CampusAssumptionsPanel({
     <Card warm className="p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-[#FC8019]" />
+          <SlidersHorizontal className="h-4 w-4 text-[#FF5200]" />
           <div>
             <h2 className="font-display text-lg font-extrabold text-[#1B1E24]">
               Campus Scale &amp; Economics Simulator
@@ -108,7 +108,7 @@ export function CampusAssumptionsPanel({
                 activeHostelStudentsPerCampus: Number(e.target.value),
               })
             }
-            className="w-full accent-[#FC8019] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer"
+            className="w-full accent-[#FF5200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer"
           />
         </div>
 
@@ -117,7 +117,7 @@ export function CampusAssumptionsPanel({
             <label htmlFor="slider-adoption" className="text-[#535665]">
               Weekly Pool Adoption
             </label>
-            <span className="font-display text-sm font-extrabold text-[#FC8019]">
+            <span className="font-display text-sm font-extrabold text-[#FF5200]">
               {value.weeklyPoolAdoptionPercent}%
             </span>
           </div>
@@ -135,7 +135,7 @@ export function CampusAssumptionsPanel({
                 weeklyPoolAdoptionPercent: Number(e.target.value),
               })
             }
-            className="w-full accent-[#FC8019] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer"
+            className="w-full accent-[#FF5200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer"
           />
         </div>
 
@@ -144,7 +144,7 @@ export function CampusAssumptionsPanel({
             <label htmlFor="slider-pool-size" className="text-[#535665]">
               Avg Students / Pool
             </label>
-            <span className="font-display text-sm font-extrabold text-[#1BA672]">
+            <span className="font-display text-sm font-extrabold text-[#00A86B]">
               {value.avgPoolSize} Peers
             </span>
           </div>
@@ -162,7 +162,7 @@ export function CampusAssumptionsPanel({
                 avgPoolSize: Number(e.target.value),
               })
             }
-            className="w-full accent-[#1BA672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1BA672] cursor-pointer"
+            className="w-full accent-[#FF5200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer"
           />
         </div>
 
@@ -171,7 +171,7 @@ export function CampusAssumptionsPanel({
             <label htmlFor="slider-outings" className="text-[#535665]">
               Squad Outings / Mo / Campus
             </label>
-            <span className="font-display text-sm font-extrabold text-[#6C47FF]">
+            <span className="font-display text-sm font-extrabold text-[#FF5200]">
               {value.monthlySquadOutingsPerCampus}
             </span>
           </div>
@@ -189,7 +189,7 @@ export function CampusAssumptionsPanel({
                 monthlySquadOutingsPerCampus: Number(e.target.value),
               })
             }
-            className="w-full accent-[#6C47FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C47FF] cursor-pointer"
+            className="w-full accent-[#FF5200] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer"
           />
         </div>
       </div>
