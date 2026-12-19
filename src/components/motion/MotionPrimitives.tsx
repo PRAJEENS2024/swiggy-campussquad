@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export function FadeInUp({
@@ -13,19 +13,34 @@ export function FadeInUp({
   delay?: number;
   className?: string;
 }) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{
-        duration: 0.42,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      style={{ perspective: prefersReduced ? undefined : "1000px" }}
       className={className}
     >
-      {children}
+      <motion.div
+        initial={
+          prefersReduced
+            ? { opacity: 0 }
+            : { opacity: 0, y: 28, rotateX: 12, scale: 0.985 }
+        }
+        whileInView={
+          prefersReduced
+            ? { opacity: 1 }
+            : { opacity: 1, y: 0, rotateX: 0, scale: 1 }
+        }
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{
+          duration: 0.52,
+          delay,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        style={{ transformOrigin: "50% 100%" }}
+      >
+        {children}
+      </motion.div>
     </motion.div>
   );
 }
