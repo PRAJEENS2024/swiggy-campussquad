@@ -9,10 +9,11 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { Burger3D } from "./FoodIcons3D";
 
 /**
- * Glossy 3D-tilting Swiggy Orange Scroll-to-Top floating orb.
- * Positioned at bottom-left so it never overlaps JudgeDemoTourBar (bottom-right).
+ * Glossy 3D-tilting Swiggy Orange Scroll-to-Top floating orb
+ * with playful mini 3D burger bounce on hover and live SVG progress ring.
  */
 export function ScrollToTop3D() {
   const prefersReduced = useReducedMotion();
@@ -54,11 +55,11 @@ export function ScrollToTop3D() {
             whileHover={
               prefersReduced
                 ? undefined
-                : { y: -4, scale: 1.08, rotateX: 12, rotateY: -8 }
+                : { y: -5, scale: 1.09, rotateX: 12, rotateY: -8 }
             }
             whileTap={{ scale: 0.92, y: 1 }}
             transition={{ type: "spring", stiffness: 420, damping: 20 }}
-            className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#FF7A1A] via-[#FF5200] to-[#D93F00] text-white shadow-[0_14px_28px_-6px_rgba(255,82,0,0.58),inset_0_2px_4px_rgba(255,255,255,0.4)] ring-2 ring-white/80 cursor-pointer"
+            className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#FF7A1A] via-[#FF5200] to-[#D93F00] text-white shadow-[0_14px_28px_-6px_rgba(255,82,0,0.58),inset_0_2px_4px_rgba(255,255,255,0.4)] ring-2 ring-white/85 cursor-pointer"
           >
             {/* Dynamic SVG scroll progress ring */}
             <svg
@@ -85,6 +86,13 @@ export function ScrollToTop3D() {
                 style={{ pathLength: smoothProgress }}
               />
             </svg>
+
+            {/* Playful mini 3D burger peek on hover */}
+            {!prefersReduced && (
+              <span className="pointer-events-none absolute -top-7 opacity-0 scale-50 transition-all duration-200 group-hover:opacity-100 group-hover:scale-100 group-hover:-translate-y-1">
+                <Burger3D size={24} />
+              </span>
+            )}
 
             <ArrowUp className="relative h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" />
           </motion.button>
