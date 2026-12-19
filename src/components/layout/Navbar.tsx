@@ -36,7 +36,7 @@ export function Navbar() {
   const { traces, unreadCount, isInvoking, setDrawerOpen } = useSwiggyMcp();
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FF5200] border-b border-white/15 shadow-[0_6px_20px_-8px_rgba(255,82,0,0.45)]">
+    <header className="sticky top-0 z-50 bg-[#FF5200] border-b border-white/15 shadow-[0_6px_20px_-8px_rgba(255,82,0,0.45)]">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Left: Custom Uploaded Swiggy Lockup + Gate Switcher */}
         <div className="flex items-center gap-3 min-w-0">
