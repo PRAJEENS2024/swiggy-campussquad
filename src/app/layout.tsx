@@ -11,7 +11,10 @@ import { ToastProvider } from "@/context/ToastContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { DoubleClick3DCursorFX } from "@/components/motion/DoubleClick3DCursorFX";
 import { PageTransitionWrapper } from "@/components/motion/PageTransitionWrapper";
+import { ScrollToTop3D } from "@/components/motion/ScrollToTop3D";
+import { ScrollUp3DStage } from "@/components/motion/ScrollUp3DStage";
 import { AuthDrawer } from "@/components/auth/AuthDrawer";
 import { CampusGateModal } from "@/components/campus/CampusGateModal";
 import { McpTraceDrawer } from "@/components/mcp/McpTraceDrawer";
@@ -78,7 +81,9 @@ export default function RootLayout({
                     <div className="flex min-h-screen flex-col">
                       <Navbar />
                       <main className="flex-1 pb-24 lg:pb-10">
-                        <PageTransitionWrapper>{children}</PageTransitionWrapper>
+                        <ScrollUp3DStage>
+                          <PageTransitionWrapper>{children}</PageTransitionWrapper>
+                        </ScrollUp3DStage>
                       </main>
                       <Footer />
                       <MobileNav />
@@ -87,6 +92,8 @@ export default function RootLayout({
                     <CampusGateModal />
                     <McpTraceDrawer />
                     <JudgeDemoTourBar />
+                    <ScrollToTop3D />
+                    <DoubleClick3DCursorFX />
                     <ToastContainer />
                   </DemoTourProvider>
                 </OutingProvider>
