@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LogOut, ShieldCheck, UserCheck } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
+import { SwiggyBannerLogo } from "@/components/brand/SwiggyLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SlideOver } from "@/components/ui/Drawer";
@@ -38,6 +39,13 @@ export function AuthDrawer() {
       title={isAuthenticated ? "Campus Account & Security" : "Swiggy CampusSquad Auth"}
       subtitle="Verified RBAC roles · AES-256-GCM HttpOnly session"
     >
+      <div className="mb-4 flex items-center justify-between rounded-2xl bg-[#FF5200] px-4 py-3 text-white shadow-sm">
+        <SwiggyBannerLogo className="border-white/25 shadow-none" />
+        <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
+          Secure Auth
+        </span>
+      </div>
+
       {isAuthenticated && user ? (
         <div className="space-y-5">
           <div className="rounded-2xl border border-[#02060C]/10 bg-[#FFF5EF] p-4 space-y-3">
