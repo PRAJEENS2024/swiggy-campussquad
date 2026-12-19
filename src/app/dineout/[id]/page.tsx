@@ -69,7 +69,7 @@ export default function SquadOutingRoomPage() {
     ) ?? outing.shortlistedVenues[0];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="relative z-10 mx-auto max-w-7xl space-y-6 px-4 pt-6 md:pt-8 pb-12 sm:px-6 lg:px-8">
       <OutingRoomHeader outing={outing} />
 
       {outing.reservation && <ConfirmedBookingPass outing={outing} />}

@@ -158,7 +158,7 @@ export default function SquadDineoutPage() {
   return (
     <div className="min-h-screen bg-[#FFF7F2]">
       {/* Seamless Full-Bleed #FF5200 Swiggy Orange Hero Header */}
-      <section className="swiggy-hero-canvas pt-6 pb-12 text-white sm:pt-8 sm:pb-14">
+      <section className="swiggy-hero-canvas relative overflow-hidden pt-6 pb-8 md:pt-8 md:pb-10 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-2">
           <Badge className="border-white/30 bg-white/20 text-white">
             <UtensilsCrossed className="h-3 w-3" />
@@ -174,7 +174,7 @@ export default function SquadDineoutPage() {
         </div>
       </section>
 
-      <div className="mx-auto -mt-6 max-w-7xl space-y-7 px-4 pb-12 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl space-y-7 px-4 pt-6 md:pt-8 pb-12 sm:px-6 lg:px-8">
 
       {/* Natural Language Prompt Composer */}
       <SquadPromptComposer
