@@ -87,7 +87,7 @@ export function PoolFilterBar({
         </div>
 
         <div className="surface-warm-card flex items-center gap-3 rounded-2xl p-4 shadow-xs">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFEBFD] text-[#5B3DF5]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1E8] text-[#FF5200]">
             <Bike className="h-5 w-5" />
           </div>
           <div>
@@ -115,8 +115,8 @@ export function PoolFilterBar({
               className={cn(
                 "rounded-full border px-3 py-1 text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer",
                 selectedGateFilter === "all"
-                  ? "border-[#0F1117] bg-[#0F1117] text-white"
-                  : "border-[#0F1117]/10 bg-[#FAF9F6] text-[#535665] hover:border-[#FF5200]/50"
+                  ? "border-[#FF5200] bg-[#FF5200] text-white"
+                  : "border-[#02060C]/10 bg-[#FFF7F2] text-[#686B78] hover:border-[#FF5200]/50"
               )}
             >
               All Campuses &amp; Gates

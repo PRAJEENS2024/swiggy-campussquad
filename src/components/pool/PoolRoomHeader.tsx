@@ -39,16 +39,16 @@ export function PoolRoomHeader({ pool }: PoolRoomHeaderProps) {
   };
 
   return (
-    <section className="surface-obsidian relative overflow-hidden rounded-3xl p-5 text-white shadow-xl sm:p-6 space-y-4">
+    <section className="swiggy-page-banner relative overflow-hidden rounded-3xl p-5 text-white shadow-xl sm:p-6 space-y-4">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-[#FF5200]/22 blur-3xl"
+        className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-white/15 blur-3xl"
       />
 
       <div className="relative flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/pool"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-white/75 hover:text-[#FF7A1A] transition"
+          className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white hover:bg-white/25 transition"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Hostel Pool-Drops
@@ -58,9 +58,9 @@ export function PoolRoomHeader({ pool }: PoolRoomHeaderProps) {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white hover:border-[#FF5200]/60 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-semibold text-white hover:bg-white/25 cursor-pointer"
           >
-            <Terminal className="h-3 w-3 text-[#FF7A1A]" />
+            <Terminal className="h-3 w-3 text-white" />
             <span>
               Food MCP:{" "}
               {mode === "live" && authStatus.connected ? "LIVE" : "SANDBOX"}
@@ -75,20 +75,20 @@ export function PoolRoomHeader({ pool }: PoolRoomHeaderProps) {
 
       <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3.5">
-          <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10">
-            <SwiggyPinMark size={28} />
+          <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30">
+            <SwiggyPinMark size={30} tone="white" />
           </div>
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="orange" className="border-0 bg-[#FF5200]/25 text-[#FF7A1A]">
+              <Badge className="border-white/30 bg-white/20 text-white">
                 {pool.vibeTag ?? "Hostel Drop"}
               </Badge>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#00A86B]/20 px-2.5 py-0.5 text-xs font-bold text-[#34D399]">
-                <Star className="h-3 w-3 fill-[#34D399] text-[#34D399]" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#00A86B] px-2.5 py-0.5 text-xs font-bold text-white">
+                <Star className="h-3 w-3 fill-white text-white" />
                 {pool.restaurantRating}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/75">
-                <Users className="h-3.5 w-3.5 text-[#FF7A1A]" />
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/90">
+                <Users className="h-3.5 w-3.5 text-white" />
                 {pool.participants.length} hostellers joined
               </span>
             </div>
@@ -96,23 +96,28 @@ export function PoolRoomHeader({ pool }: PoolRoomHeaderProps) {
             <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               {pool.title}
             </h1>
-            <p className="text-sm font-bold text-[#FF7A1A]">
+            <p className="text-sm font-bold text-white">
               {pool.restaurantName}{" "}
-              <span className="font-normal text-white/70">• {pool.subtitle}</span>
+              <span className="font-normal text-white/85">• {pool.subtitle}</span>
             </p>
           </div>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center shrink-0">
-          <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm">
-            <MapPin className="h-4 w-4 shrink-0 text-[#FF7A1A]" />
+          <div className="flex items-center gap-2 rounded-xl border border-white/25 bg-white/15 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm">
+            <MapPin className="h-4 w-4 shrink-0 text-white" />
             <span>{pool.gateName}</span>
           </div>
 
           <Button
             type="button"
-            variant={copiedInvite ? "savings" : "primary"}
+            variant={copiedInvite ? "savings" : "secondary"}
             size="md"
+            className={
+              copiedInvite
+                ? undefined
+                : "bg-white text-[#FF5200] hover:bg-[#FFF5EF] border-transparent font-extrabold shadow-md"
+            }
             onClick={() => void handleCopyInvite()}
           >
             {copiedInvite ? (

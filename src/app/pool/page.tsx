@@ -79,15 +79,15 @@ export default function PoolDropPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* Authentic Swiggy Flame Orange Hub Hero Banner */}
-      <section className="swiggy-hero-canvas relative overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-8">
+    <div className="min-h-screen bg-[#FFF7F2]">
+      {/* Seamless full-bleed #FF5200 Swiggy Orange Hub Hero Banner */}
+      <section className="swiggy-hero-canvas relative overflow-hidden pt-6 pb-12 text-white sm:pt-8 sm:pb-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-white/15 blur-3xl"
         />
 
-        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2.5">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
               <SwiggyPinMark size={18} tone="white" />
@@ -132,6 +132,7 @@ export default function PoolDropPage() {
         </div>
       </section>
 
+      <div className="mx-auto -mt-6 max-w-7xl space-y-6 px-4 pb-12 sm:px-6 lg:px-8">
       {syncMessage && (
         <div className="flex items-center gap-2 rounded-2xl border border-[#00A86B]/35 bg-[#E5F8F0] px-4 py-2.5 text-xs font-semibold text-[#008756]">
           <Cpu className="h-4 w-4 shrink-0" />
@@ -198,6 +199,7 @@ export default function PoolDropPage() {
         isOpen={isCreateOpen}
         onClose={() => setCreateOpen(false)}
       />
+      </div>
     </div>
   );
 }
