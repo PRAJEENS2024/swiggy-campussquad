@@ -1,160 +1,330 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  Bike,
-  GraduationCap,
+  ChevronDown,
+  Cpu,
   MapPin,
-  TrendingDown,
-  Users,
+  PackageCheck,
+  Search,
+  Star,
+  UtensilsCrossed,
+  X,
 } from "lucide-react";
+import { RESTAURANTS } from "@/data/restaurants";
 import { useCampus } from "@/context/CampusContext";
 import { useOutingStore } from "@/context/OutingContext";
 import { usePoolStore } from "@/context/PoolContext";
-import { formatINR } from "@/lib/utils";
-import { SwiggyDineoutLockup } from "@/components/brand/SwiggyLogo";
-import { Button } from "@/components/ui/Button";
-import { HeroVisualStage } from "./HeroVisualStage";
+import {
+  SwiggyHeroLeftArt,
+  SwiggyHeroRightArt,
+} from "@/components/brand/SwiggyHeroArtwork";
 
 export function HeroBanner() {
-  const { selectedCampus, selectedGate, student, setGateModalOpen } =
-    useCampus();
+  const { selectedCampus, selectedGate, setGateModalOpen } = useCampus();
   const { pools } = usePoolStore();
   const { outings } = useOutingStore();
+  const [query, setQuery] = useState("");
 
-  const liveCampusPoolsCount = Math.max(
-    selectedGate.activePoolsCount,
-    pools.filter((p) => p.campusId === selectedCampus.id).length
-  );
-  const liveAvgSavings =
-    pools.length > 0
-      ? Math.max(
-          selectedCampus.avgSavingsPerStudentINR,
-          Math.round(
-            pools.reduce((s, p) => s + p.estimatedSavingsPerStudentINR, 0) /
-              pools.length
-          )
-        )
-      : selectedCampus.avgSavingsPerStudentINR;
+  const activePoolsCount = pools.filter((p) => p.status !== "delivered").length;
+  const activeOutingsCount = outings.length;
 
-  const dailyRidersBatched = Math.round(
-    selectedCampus.avgDailyBatchedOrders * 0.68
-  );
+  const trimmed = query.trim().toLowerCase();
+
+  const searchResults = useMemo(() => {
+    if (!trimmed) return null;
+
+    const matchedPools = pools
+      .filter(
+        (p) =>
+          p.title.toLowerCase().includes(trimmed) ||
+          p.restaurantName.toLowerCase().includes(trimmed) ||
+          p.gateName.toLowerCase().includes(trimmed)
+      )
+      .slice(0, 3);
+
+    const matchedOutings = outings
+      .filter(
+        (o) =>
+          o.title.toLowerCase().includes(trimmed) ||
+          o.occasion.toLowerCase().includes(trimmed) ||
+          o.rawPrompt.toLowerCase().includes(trimmed)
+      )
+      .slice(0, 2);
+
+    const matchedRestaurants = RESTAURANTS.filter(
+      (r) =>
+        r.name.toLowerCase().includes(trimmed) ||
+        r.cuisines.some((c) => c.toLowerCase().includes(trimmed)) ||
+        r.menu.some((m) => m.name.toLowerCase().includes(trimmed))
+    ).slice(0, 4);
+
+    return { matchedPools, matchedOutings, matchedRestaurants };
+  }, [trimmed, pools, outings]);
+
+  const totalMatches = searchResults
+    ? searchResults.matchedPools.length +
+      searchResults.matchedOutings.length +
+      searchResults.matchedRestaurants.length
+    : 0;
 
   return (
-    <section className="surface-obsidian relative overflow-hidden rounded-[32px] p-6 text-white shadow-[0_24px_60px_-15px_rgba(15,17,23,0.45)] sm:p-9 lg:p-11">
-      {/* Animated Flame Aurora Glow */}
-      <div
-        aria-hidden="true"
-        className="animate-aurora pointer-events-none absolute -top-28 -right-20 h-96 w-96 rounded-full bg-[#FF5200]/20 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -left-16 h-80 w-80 rounded-full bg-[#5B3DF5]/18 blur-3xl"
-      />
+    <section className="swiggy-hero-canvas relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16">
+      {/* Subtle flanking food graphics */}
+      <SwiggyHeroLeftArt />
+      <SwiggyHeroRightArt />
 
-      <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
-        {/* Left Editorial Column */}
-        <div className="space-y-6 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 backdrop-blur-md">
-              <SwiggyDineoutLockup theme="dark" />
-              <span className="rounded-full bg-[#FF5200]/25 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#FF7A1A]">
-                Food for Thought 2.0
-              </span>
-            </div>
-
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00A86B]/35 bg-[#00A86B]/15 px-3 py-1 text-xs font-bold text-[#34D399]">
-              <GraduationCap className="h-3.5 w-3.5" />
-              {student.rewardTier} • {student.hostelBlock}
-            </span>
-          </div>
-
-          <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
-            Batch Hostel Cravings.{" "}
-            <span className="bg-gradient-to-r from-[#FF7A1A] via-[#FF5200] to-[#FFB020] bg-clip-text text-transparent">
-              Zero Gate Chaos.
-            </span>
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Centered Bold Display Headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Order hostel cravings &amp; squad dineouts. Swiggy it!
           </h1>
-
-          <p className="max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Merge solo midnight orders into timed{" "}
-            <strong className="text-white">Hostel Pool-Drops</strong> at{" "}
-            <span className="font-semibold text-[#FF7A1A]">
-              {selectedGate.name}
-            </span>{" "}
-            for ₹0 delivery and bulk coupons, or plan group outings with the{" "}
-            <strong className="text-white">AI Squad Dineout Concierge</strong>.
+          <p className="mt-3 text-sm sm:text-base font-medium text-white/90">
+            Batch orders at {selectedGate.name} for ₹0 delivery • Split bills
+            automatically • {activePoolsCount} live drops &amp;{" "}
+            {activeOutingsCount} squad polls
           </p>
+        </motion.div>
 
-          {/* Clean CTA Hierarchy: Glossy Flame Primary + Translucent Obsidian Glass Secondary */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link href="/pool">
-              <Button variant="primary" size="lg" className="w-full sm:w-auto">
-                Join Hostel Pool-Drop
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-
-            <Link href="/dineout">
-              <Button
-                variant="secondary"
-                size="lg"
-                className="w-full sm:w-auto border-white/20 bg-white/10 text-white hover:bg-white/18 backdrop-blur-md"
-              >
-                Plan Squad Dineout ({outings.length} Polls)
-              </Button>
-            </Link>
-
+        {/* Iconic Swiggy Dual Search Bar */}
+        <div className="relative mx-auto mt-7 max-w-3xl">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+            {/* Left Pill: Hostel Gate Location Selector */}
             <button
               type="button"
               onClick={() => setGateModalOpen(true)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white/85 transition hover:border-[#FF5200]/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200] cursor-pointer"
+              className="flex h-14 items-center justify-between gap-2 rounded-2xl bg-white px-4 text-left shadow-lg transition hover:ring-2 hover:ring-white/60 sm:col-span-5 cursor-pointer"
             >
-              <MapPin className="h-4 w-4 text-[#FF7A1A]" />
-              {selectedCampus.shortName}
+              <div className="flex items-center gap-2.5 min-w-0">
+                <MapPin className="h-5 w-5 shrink-0 text-[#FF5200]" />
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-[#02060C]">
+                    {selectedCampus.shortName}
+                  </p>
+                  <p className="truncate text-[11px] font-medium text-[#686B78]">
+                    {selectedGate.name}
+                  </p>
+                </div>
+              </div>
+              <ChevronDown className="h-4 w-4 shrink-0 text-[#686B78]" />
             </button>
-          </div>
 
-          {/* Bottom Pulse Metrics Strip */}
-          <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-semibold text-white/65">
-                <Users className="h-3.5 w-3.5 text-[#FF7A1A]" />
-                <span>Active at Gate</span>
-              </div>
-              <p className="mt-1 font-display text-lg font-extrabold text-white">
-                {liveCampusPoolsCount} Live Pools
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-semibold text-white/65">
-                <TrendingDown className="h-3.5 w-3.5 text-[#34D399]" />
-                <span>Avg Student Saved</span>
-              </div>
-              <p className="mt-1 font-display text-lg font-extrabold text-[#34D399]">
-                {formatINR(liveAvgSavings)} / order
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-semibold text-white/65">
-                <Bike className="h-3.5 w-3.5 text-[#C4B5FD]" />
-                <span>Riders Batched</span>
-              </div>
-              <p className="mt-1 font-display text-lg font-extrabold text-white">
-                {dailyRidersBatched} Trips / day
-              </p>
+            {/* Right Pill: Live Instant Search */}
+            <div className="relative sm:col-span-7">
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search for Biryani, Momos, Maggi, or Squad Dineout"
+                placeholder="Search for Biryani, Momos, Maggi, or Squad Dineout..."
+                className="h-14 w-full rounded-2xl bg-white pl-4 pr-11 text-sm font-semibold text-[#02060C] placeholder:text-[#686B78] shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1B0D0B]/25"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#686B78] hover:bg-[#F4F4F6] cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              ) : (
+                <Search className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#686B78]" />
+              )}
             </div>
           </div>
+
+          {/* Live Search Results Dropdown */}
+          <AnimatePresence>
+            {searchResults && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                className="mt-2 rounded-2xl border border-[#02060C]/10 bg-white p-4 shadow-2xl space-y-3"
+              >
+                {totalMatches === 0 ? (
+                  <p className="text-xs font-semibold text-[#686B78] text-center py-2">
+                    No direct match for &ldquo;{query}&rdquo;. Try{" "}
+                    <button
+                      type="button"
+                      onClick={() => setQuery("biryani")}
+                      className="text-[#FF5200] font-bold underline cursor-pointer"
+                    >
+                      biryani
+                    </button>{" "}
+                    or{" "}
+                    <button
+                      type="button"
+                      onClick={() => setQuery("birthday")}
+                      className="text-[#00A86B] font-bold underline cursor-pointer"
+                    >
+                      birthday
+                    </button>
+                    .
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                    {searchResults.matchedPools.map((p) => (
+                      <Link
+                        key={p.id}
+                        href={`/pool/${p.id}`}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-[#02060C]/10 bg-[#FFF5EF] p-3 hover:border-[#FF5200] transition"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#FF5200]">
+                            Live Pool-Drop
+                          </p>
+                          <p className="truncate text-xs font-bold text-[#02060C]">
+                            {p.title}
+                          </p>
+                          <p className="truncate text-[11px] text-[#686B78]">
+                            {p.restaurantName} · {p.gateName}
+                          </p>
+                        </div>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[#FF5200]" />
+                      </Link>
+                    ))}
+
+                    {searchResults.matchedOutings.map((o) => (
+                      <Link
+                        key={o.id}
+                        href={`/dineout/${o.id}`}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-[#02060C]/10 bg-[#ECFDF5] p-3 hover:border-[#00A86B] transition"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#00A86B]">
+                            Squad Dineout
+                          </p>
+                          <p className="truncate text-xs font-bold text-[#02060C]">
+                            {o.title}
+                          </p>
+                          <p className="truncate text-[11px] text-[#686B78]">
+                            {o.partySize} friends · ₹{o.budgetPerHeadINR}/head
+                          </p>
+                        </div>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[#00A86B]" />
+                      </Link>
+                    ))}
+
+                    {searchResults.matchedRestaurants.map((r) => (
+                      <Link
+                        key={r.id}
+                        href="/pool"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-[#02060C]/10 bg-[#F9F9FA] p-3 hover:border-[#FF5200] transition"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-bold text-[#02060C]">
+                            {r.name}
+                          </p>
+                          <p className="truncate text-[11px] text-[#686B78]">
+                            {r.cuisines.slice(0, 2).join(" • ")} · {r.deliveryTimeMins} mins
+                          </p>
+                        </div>
+                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#00A86B] px-2 py-0.5 text-[10px] font-bold text-white">
+                          <Star className="h-2.5 w-2.5 fill-white" />
+                          {r.rating}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Right Interactive 3D Stage */}
-        <div className="lg:col-span-5">
-          <HeroVisualStage />
+        {/* 3 Iconic White Swiggy Bento Service Cards */}
+        <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {/* Card 1: Hostel Pool-Drop */}
+          <Link
+            href="/pool"
+            className="swiggy-bento-card group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-6"
+          >
+            <div>
+              <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#02060C]">
+                Hostel Pool-Drop
+              </h2>
+              <p className="mt-0.5 text-xs font-bold uppercase tracking-wider text-[#686B78]">
+                From Hostel Gates
+              </p>
+              <span className="mt-3 inline-flex rounded-full bg-[#FFF1E8] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-[#FF5200]">
+                Upto 60% Off · ₹0 Delivery
+              </span>
+            </div>
+
+            <div className="mt-5 flex items-end justify-between">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF5200] text-white shadow-md transition group-hover:scale-105">
+                <ArrowRight className="h-5 w-5" />
+              </span>
+              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFF1E8] to-[#FFD3B6] text-[#FF5200] shadow-inner transition group-hover:rotate-3">
+                <PackageCheck className="h-10 w-10" />
+              </div>
+            </div>
+          </Link>
+
+          {/* Card 2: Squad Dineout */}
+          <Link
+            href="/dineout"
+            className="swiggy-bento-card group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-6"
+          >
+            <div>
+              <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#02060C]">
+                Squad Dineout
+              </h2>
+              <p className="mt-0.5 text-xs font-bold uppercase tracking-wider text-[#686B78]">
+                Eat Out &amp; Save More
+              </p>
+              <span className="mt-3 inline-flex rounded-full bg-[#E5F8F0] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-[#00A86B]">
+                Flat 40% Off + DineCash
+              </span>
+            </div>
+
+            <div className="mt-5 flex items-end justify-between">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00A86B] text-white shadow-md transition group-hover:scale-105">
+                <ArrowRight className="h-5 w-5" />
+              </span>
+              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E5F8F0] to-[#A7F3D0] text-[#00A86B] shadow-inner transition group-hover:-rotate-3">
+                <UtensilsCrossed className="h-10 w-10" />
+              </div>
+            </div>
+          </Link>
+
+          {/* Card 3: Swiggy MCP & Impact */}
+          <Link
+            href="/impact"
+            className="swiggy-bento-card group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-6"
+          >
+            <div>
+              <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#02060C]">
+                MCP &amp; Impact
+              </h2>
+              <p className="mt-0.5 text-xs font-bold uppercase tracking-wider text-[#686B78]">
+                Live 17-Tool Engine
+              </p>
+              <span className="mt-3 inline-flex rounded-full bg-[#F3F4F6] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-[#1B0D0B]">
+                Live JSON-RPC + P&amp;L
+              </span>
+            </div>
+
+            <div className="mt-5 flex items-end justify-between">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1B0D0B] text-white shadow-md transition group-hover:scale-105">
+                <ArrowRight className="h-5 w-5" />
+              </span>
+              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F3F4F6] to-[#E5E7EB] text-[#1B0D0B] shadow-inner transition group-hover:rotate-3">
+                <Cpu className="h-10 w-10" />
+              </div>
+            </div>
+          </Link>
         </div>
       </div>
     </section>
