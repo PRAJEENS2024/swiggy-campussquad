@@ -13,6 +13,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { DoubleClick3DCursorFX } from "@/components/motion/DoubleClick3DCursorFX";
 import { PageTransitionWrapper } from "@/components/motion/PageTransitionWrapper";
+import { ScrollDownFoodFX } from "@/components/motion/ScrollDownFoodFX";
 import { ScrollToTop3D } from "@/components/motion/ScrollToTop3D";
 import { ScrollUp3DStage } from "@/components/motion/ScrollUp3DStage";
 import { AuthDrawer } from "@/components/auth/AuthDrawer";
@@ -91,6 +92,7 @@ export default function RootLayout({
                     <CampusGateModal />
                     <McpTraceDrawer />
                     <ScrollToTop3D />
+                    <ScrollDownFoodFX />
                     <DoubleClick3DCursorFX />
                     <ToastContainer />
                   </DemoTourProvider>
