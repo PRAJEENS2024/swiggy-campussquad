@@ -54,7 +54,7 @@ export function PoolFilterBar({
       : 0;
 
   return (
-    <div className="space-y-4">
+    <div className="relative z-10 space-y-4">
       {/* Live Campus Batching Stats Strip */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="surface-warm-card flex items-center gap-3 rounded-2xl p-4 shadow-xs">
