@@ -12,6 +12,7 @@ import { SwiggyDineoutLockup } from "@/components/brand/SwiggyLogo";
 import { FadeInUp } from "@/components/motion/MotionPrimitives";
 import { McpConnectionPanel } from "@/components/mcp/McpConnectionPanel";
 import { McpToolPlayground } from "@/components/mcp/McpToolPlayground";
+import { SecurityAuthStatusCard } from "@/components/security/SecurityAuthStatusCard";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
@@ -79,6 +80,9 @@ export default async function McpPlaygroundPage({
 
       {/* Server Status & OAuth Panel */}
       <McpConnectionPanel oauthNotice={oauthNotice} />
+
+      {/* Live Security, Auth & RBAC Posture */}
+      <SecurityAuthStatusCard />
 
       {/* Visual Food + Dineout MCP Flow Diagram */}
       <Card warm className="p-5 sm:p-6">
