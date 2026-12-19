@@ -92,13 +92,13 @@ export function McpConnectionPanel({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#5B3DF5]/25 bg-[#F3F0FF] p-4">
+            <div className="rounded-2xl border border-[#00A86B]/25 bg-[#ECFDF5] p-4">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5B3DF5]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#00A86B]">
                   <SwiggyPinMark size={16} tone="violet" />
                   Swiggy Dineout MCP
                 </span>
-                <Badge variant="dineout" className="text-[10px]">
+                <Badge variant="savings" className="text-[10px]">
                   5 Tools
                 </Badge>
               </div>

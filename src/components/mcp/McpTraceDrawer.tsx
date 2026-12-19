@@ -69,10 +69,10 @@ export function McpTraceDrawer() {
       subtitle="Streamable HTTP • JSON-RPC 2.0 • OAuth 2.1 PKCE"
     >
       <div className="space-y-4">
-        {/* Live Obsidian Metrics Header */}
-        <div className="surface-obsidian grid grid-cols-3 gap-2 rounded-2xl border border-white/10 p-3.5 text-white shadow-md">
+        {/* Live Swiggy Orange Metrics Header */}
+        <div className="swiggy-page-banner grid grid-cols-3 gap-2 rounded-2xl p-3.5 text-white shadow-md">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">
               Calls
             </p>
             <p className="mt-0.5 font-display text-lg font-extrabold text-white">
@@ -80,24 +80,21 @@ export function McpTraceDrawer() {
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">
               Avg Latency
             </p>
-            <p className="mt-0.5 font-display text-lg font-extrabold text-[#34D399]">
+            <p className="mt-0.5 font-display text-lg font-extrabold text-white">
               {avgLatencyMs}ms
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">
               Mode
             </p>
             <div className="mt-1">
-              <Badge
-                variant={mode === "live" ? "mcp-live" : "mcp-sandbox"}
-                className="text-[10px]"
-              >
+              <span className="inline-flex rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-extrabold text-white">
                 {mode === "live" ? "LIVE" : "SANDBOX"}
-              </Badge>
+              </span>
             </div>
           </div>
         </div>
