@@ -42,8 +42,8 @@ export default function SquadOutingRoomPage() {
   if (!outing) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 text-center space-y-4">
-        <UtensilsCrossed className="mx-auto h-10 w-10 text-[#6C47FF]" />
-        <h1 className="font-display text-2xl font-extrabold text-[#1B1E24]">
+        <UtensilsCrossed className="mx-auto h-10 w-10 text-[#FF5200]" />
+        <h1 className="font-display text-2xl font-extrabold text-[#02060C]">
           {hasCheckedServer
             ? "Squad Outing Poll Not Found"
             : "Loading Squad Outing Room..."}

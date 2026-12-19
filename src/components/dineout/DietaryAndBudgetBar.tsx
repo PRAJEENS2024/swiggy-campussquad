@@ -89,11 +89,11 @@ export function DietaryAndBudgetBar({
           />
         </div>
 
-        {/* Max Budget Per Head Slider */}
-        <div className="rounded-2xl border border-[#E5E7EB] bg-[#F7F6F2]/75 px-3.5 py-2.5 space-y-1.5">
+        {/* Max Budget Per Head Slider (Unified Swiggy Orange) */}
+        <div className="rounded-2xl border border-[#FF5200]/20 bg-[#FFF7F2] px-3.5 py-2.5 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-bold">
             <span className="text-[#4B5563]">Max Budget / Head</span>
-            <span className="font-display text-sm font-extrabold text-[#5B3DF5]">
+            <span className="font-display text-sm font-extrabold text-[#FF5200]">
               {formatINR(budgetPerHeadINR)}
             </span>
           </div>
@@ -105,7 +105,7 @@ export function DietaryAndBudgetBar({
             value={budgetPerHeadINR}
             onChange={(e) => onBudgetChange(Number(e.target.value))}
             aria-label="Max budget per head"
-            className="w-full accent-[#5B3DF5] cursor-pointer"
+            className="w-full accent-[#FF5200] cursor-pointer"
           />
           <div className="flex justify-between text-[10px] text-[#6B7280]">
             <span>₹200</span>

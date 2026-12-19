@@ -156,21 +156,25 @@ export default function SquadDineoutPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-7 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* Header */}
-      <div>
-        <Badge variant="dineout">
-          <UtensilsCrossed className="h-3 w-3" />
-          AI Squad Outing Concierge
-        </Badge>
-        <h1 className="mt-2 font-display text-3xl font-extrabold text-[#1B1E24]">
-          Squad Dineout Planner &amp; Dietary Harmonizer
-        </h1>
-        <p className="mt-1 text-sm text-[#535665]">
-          Turn messy hostel group chats into ranked Swiggy Dineout matches,
-          1-click squad polls, and instant table passes.
-        </p>
-      </div>
+    <div className="min-h-screen bg-[#FFF7F2]">
+      {/* Seamless Full-Bleed #FF5200 Swiggy Orange Hero Header */}
+      <section className="swiggy-hero-canvas pt-6 pb-12 text-white sm:pt-8 sm:pb-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-2">
+          <Badge className="border-white/30 bg-white/20 text-white">
+            <UtensilsCrossed className="h-3 w-3" />
+            AI Squad Outing Concierge
+          </Badge>
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Squad Dineout Planner &amp; Dietary Harmonizer
+          </h1>
+          <p className="max-w-2xl text-sm text-white/90">
+            Turn messy hostel group chats into ranked Swiggy Dineout matches,
+            1-click squad polls, and instant table passes.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto -mt-6 max-w-7xl space-y-7 px-4 pb-12 sm:px-6 lg:px-8">
 
       {/* Natural Language Prompt Composer */}
       <SquadPromptComposer
@@ -212,10 +216,10 @@ export default function SquadDineoutPage() {
       />
 
       {/* Active Campus Squad Outings Feed */}
-      <section className="space-y-4 border-t border-[#ECE7E2] pt-6">
+      <section className="space-y-4 border-t border-[#FF5200]/15 pt-6">
         <div className="flex items-center gap-2">
-          <Vote className="h-4 w-4 text-[#6C47FF]" />
-          <h2 className="font-display text-xl font-extrabold text-[#1B1E24]">
+          <Vote className="h-4 w-4 text-[#FF5200]" />
+          <h2 className="font-display text-xl font-extrabold text-[#02060C]">
             Active Campus Squad Outings ({outings.length})
           </h2>
         </div>
@@ -235,6 +239,7 @@ export default function SquadDineoutPage() {
         onClose={() => setInspectVenue(null)}
         onShortlist={handleToggleShortlist}
       />
+      </div>
     </div>
   );
 }
