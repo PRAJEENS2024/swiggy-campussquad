@@ -16,7 +16,6 @@ import { useSwiggyMcp } from "@/context/McpTraceContext";
 import { cn } from "@/lib/utils";
 import type { McpServerKey } from "@/types/mcp";
 import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SlideOver } from "@/components/ui/Drawer";
 import { McpTraceCard } from "./McpTraceCard";
