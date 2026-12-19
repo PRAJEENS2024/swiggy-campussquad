@@ -178,5 +178,7 @@ export interface SquadOutingSession {
   reservation?: DineoutReservation;
   flippedPoolId?: string;
   status: "voting" | "booked" | "flipped_to_pool";
+  creatorId?: string;
+  creatorName?: string;
   createdAtIso: string;
 }

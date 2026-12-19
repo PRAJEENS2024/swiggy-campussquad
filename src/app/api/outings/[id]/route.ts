@@ -7,6 +7,8 @@ import {
   simulateSquadVotes,
 } from "@/lib/dineout/outing-store";
 import { outingPatchActionSchema } from "@/lib/schemas/dineout-schemas";
+import { requireAuth } from "@/lib/security/auth-guard";
+import { sanitizeText } from "@/lib/security/sanitize";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -27,6 +29,13 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 }
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
+  const auth = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    rateLimitKey: "outings:patch",
+    rateLimitMax: 60,
+  });
+  if (!auth.ok) return auth.response;
+
   const { id } = await context.params;
   const existing = getOutingById(id);
 
@@ -42,7 +51,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     body = await request.json();
   } catch {
     return NextResponse.json(
-      { error: "Invalid JSON payload" },
+      { error: "Invalid JSON payload", code: "BAD_REQUEST" },
       { status: 400 }
     );
   }
@@ -58,20 +67,27 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     );
   }
 
+  const session = auth.session;
+  const isPrivileged = session.role === "captain" || session.role === "admin";
+  const isCreator =
+    Boolean(existing.creatorId) && existing.creatorId === session.userId;
+  const canFinalizeOuting = isPrivileged || isCreator;
+
   const action = parsed.data;
   let updated = existing;
 
   switch (action.action) {
     case "vote": {
+      // Strictly bind vote identity to authenticated server session (1 vote per user ID).
       updated =
         castSquadVote(id, {
-          studentId: action.studentId,
-          studentName: action.studentName,
-          hostelBlock: action.hostelBlock,
-          roomNumber: action.roomNumber,
+          studentId: session.userId,
+          studentName: session.name,
+          hostelBlock: session.hostelBlock,
+          roomNumber: session.roomNumber,
           dietaryTag: action.dietaryTag,
           venueId: action.venueId,
-          quip: action.quip,
+          quip: action.quip ? sanitizeText(action.quip, 140) : undefined,
         }) ?? existing;
       break;
     }
@@ -80,22 +96,44 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       break;
     }
     case "confirm_booking": {
+      if (!canFinalizeOuting) {
+        return NextResponse.json(
+          {
+            error:
+              "Forbidden: only the outing creator, captain, or admin can book the squad table.",
+            code: "FORBIDDEN",
+          },
+          { status: 403 }
+        );
+      }
       updated =
         saveReservation(id, {
-          bookingId: action.bookingId,
-          confirmationCode: action.confirmationCode,
+          bookingId: sanitizeText(action.bookingId, 40),
+          confirmationCode: sanitizeText(action.confirmationCode, 24),
           restaurantId: action.restaurantId,
-          restaurantName: action.restaurantName,
+          restaurantName: sanitizeText(action.restaurantName, 100),
           slotId: action.slotId,
-          timeLabel: action.timeLabel,
+          timeLabel: sanitizeText(action.timeLabel, 40),
           partySize: action.partySize,
-          guestName: action.guestName,
+          guestName: sanitizeText(action.guestName || session.name, 80),
           instantDiscountPercent: action.instantDiscountPercent,
-          specialRequest: action.specialRequest,
+          specialRequest: action.specialRequest
+            ? sanitizeText(action.specialRequest, 180)
+            : undefined,
         }) ?? existing;
       break;
     }
     case "flip_to_pool": {
+      if (!canFinalizeOuting) {
+        return NextResponse.json(
+          {
+            error:
+              "Forbidden: only the outing creator, captain, or admin can trigger Stay-In Hostel Party Flip.",
+            code: "FORBIDDEN",
+          },
+          { status: 403 }
+        );
+      }
       updated = recordStayInFlip(id, action.flippedPoolId) ?? existing;
       break;
     }

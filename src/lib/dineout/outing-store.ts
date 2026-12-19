@@ -126,6 +126,8 @@ export function createOuting(input: CreateOutingInput): SquadOutingSession {
     votes: [creatorVote],
     winningVenueId,
     status: "voting",
+    creatorId: creatorVote.studentId,
+    creatorName: creatorVote.studentName,
     createdAtIso: new Date().toISOString(),
   };
 
