@@ -2,18 +2,31 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  FOOD_ITEMS_3D,
+  FoodSticker3D,
+  type FoodKind3D,
+} from "./FoodIcons3D";
 
-interface CursorBurst {
+interface FoodParticle {
+  key: string;
+  kind: FoodKind3D;
+  targetX: number;
+  peakY: number;
+  endY: number;
+  spinX: number;
+  spinY: number;
+  spinZ: number;
+  size: number;
+  delay: number;
+}
+
+interface FoodBurst {
   id: number;
   x: number;
   y: number;
+  items: FoodParticle[];
 }
-
-const SPARK_COUNT = 8;
-const SPARK_ANGLES = Array.from(
-  { length: SPARK_COUNT },
-  (_, idx) => (idx * 360) / SPARK_COUNT
-);
 
 function isInteractiveElement(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
@@ -24,14 +37,45 @@ function isInteractiveElement(target: EventTarget | null): boolean {
   );
 }
 
+function buildFoodParticles(burstId: number): FoodParticle[] {
+  // Scatter all 8 signature 3D food items + 1 bonus craving = 9 appetizing pieces
+  const pool: FoodKind3D[] = [
+    ...FOOD_ITEMS_3D,
+    FOOD_ITEMS_3D[burstId % FOOD_ITEMS_3D.length],
+  ];
+
+  return pool.map((kind, idx) => {
+    const baseAngle = (idx * 360) / pool.length;
+    const jitterAngle = ((idx * 37) % 24) - 12;
+    const rad = ((baseAngle + jitterAngle) * Math.PI) / 180;
+    const distance = 78 + ((idx * 23) % 44);
+    const targetX = Math.cos(rad) * distance;
+    const upwardKick = -56 - ((idx * 17) % 34);
+    const gravityDrop = Math.sin(rad) * 48 + 72;
+
+    return {
+      key: `${burstId}-${kind}-${idx}`,
+      kind,
+      targetX,
+      peakY: upwardKick,
+      endY: gravityDrop,
+      spinX: (idx % 2 === 0 ? 1 : -1) * (180 + (idx % 3) * 90),
+      spinY: (idx % 2 === 0 ? -1 : 1) * (200 + (idx % 2) * 140),
+      spinZ: (idx % 2 === 0 ? 1 : -1) * (120 + idx * 18),
+      size: 36 + (idx % 3) * 6,
+      delay: idx * 0.018,
+    };
+  });
+}
+
 /**
- * Global GPU-accelerated 3D double-click cursor animation.
- * Spawns a 3D tilted Swiggy-orange shockwave ring (rotateX 55deg),
- * rotating 3D core diamond, and 8 orbiting orange/gold micro-sparks.
+ * Global GPU-accelerated 3D Food Scatter Burst on double-click.
+ * Bursts 9 glossy 3D food items (burger, fries, chocolate, pizza, donut,
+ * ice cream, taco, biryani bowl) with outward scatter, 3D tumble, and gravity arc.
  */
 export function DoubleClick3DCursorFX() {
   const prefersReduced = useReducedMotion();
-  const [bursts, setBursts] = useState<CursorBurst[]>([]);
+  const [bursts, setBursts] = useState<FoodBurst[]>([]);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -40,17 +84,18 @@ export function DoubleClick3DCursorFX() {
       if (isInteractiveElement(event.target)) return;
 
       const id = Date.now() + Math.floor(Math.random() * 10000);
-      const next: CursorBurst = {
+      const next: FoodBurst = {
         id,
         x: event.clientX,
         y: event.clientY,
+        items: buildFoodParticles(id),
       };
 
-      setBursts((prev) => [...prev.slice(-4), next]);
+      setBursts((prev) => [...prev.slice(-2), next]);
 
       window.setTimeout(() => {
         setBursts((prev) => prev.filter((b) => b.id !== id));
-      }, 780);
+      }, 1050);
     };
 
     window.addEventListener("dblclick", handleDblClick, { passive: true });
@@ -74,99 +119,51 @@ export function DoubleClick3DCursorFX() {
               position: "fixed",
               left: burst.x,
               top: burst.y,
-              perspective: "700px",
+              perspective: "850px",
               transform: "translate(-50%, -50%)",
             }}
             className="h-0 w-0"
           >
-            {/* Primary 3D Tilted Swiggy Orange Shockwave Ring */}
-            <motion.div
-              initial={{
-                opacity: 0.95,
-                scale: 0.25,
-                rotateX: 55,
-                rotateZ: 0,
-              }}
-              animate={{
-                opacity: 0,
-                scale: 2.35,
-                rotateX: 55,
-                rotateZ: 90,
-              }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute -left-10 -top-10 h-20 w-20 rounded-full border-[3px] border-[#FF5200] shadow-[0_0_22px_rgba(255,82,0,0.65)]"
-            />
-
-            {/* Secondary Golden Inner 3D Orbital Ring */}
-            <motion.div
-              initial={{
-                opacity: 0.85,
-                scale: 0.15,
-                rotateX: -52,
-                rotateY: 32,
-              }}
-              animate={{
-                opacity: 0,
-                scale: 1.85,
-                rotateX: -52,
-                rotateY: 200,
-              }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute -left-8 -top-8 h-16 w-16 rounded-full border-2 border-[#FFB703]"
-            />
-
-            {/* Rotating 3D Core Diamond / Prism */}
-            <motion.div
-              initial={{
-                opacity: 1,
-                scale: 0.35,
-                rotate: 45,
-                rotateY: 0,
-              }}
-              animate={{
-                opacity: 0,
-                scale: 1.15,
-                rotate: 225,
-                rotateY: 360,
-              }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.58, ease: "easeOut" }}
-              className="absolute -left-3 -top-3 h-6 w-6 rounded-sm bg-gradient-to-br from-[#FFD166] via-[#FF7A1A] to-[#FF5200] shadow-[0_0_18px_rgba(255,82,0,0.75)]"
-            />
-
-            {/* 8 Orbiting Swiggy Orange / Gold Micro-Sparks */}
-            {SPARK_ANGLES.map((deg, idx) => {
-              const rad = (deg * Math.PI) / 180;
-              const radius = idx % 2 === 0 ? 56 : 40;
-              const dx = Math.cos(rad) * radius;
-              const dy = Math.sin(rad) * radius;
-              const isGold = idx % 2 === 1;
-
-              return (
-                <motion.span
-                  key={deg}
-                  initial={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                  animate={{
-                    opacity: 0,
-                    x: dx,
-                    y: dy,
-                    scale: 0.2,
-                  }}
-                  exit={{ opacity: 0 }}
-                  transition={{
-                    duration: 0.65,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={
-                    isGold
-                      ? "absolute -left-1 -top-1 h-2 w-2 rounded-full bg-[#FFD166] shadow-[0_0_10px_#FFD166]"
-                      : "absolute -left-1.5 -top-1.5 h-2.5 w-2.5 rounded-full bg-[#FF5200] shadow-[0_0_12px_#FF5200]"
-                  }
-                />
-              );
-            })}
+            {/* Scattered 3D Food Stickers with Spring Pop + 3D Spin + Gravity Arc */}
+            {burst.items.map((item) => (
+              <motion.div
+                key={item.key}
+                initial={{
+                  opacity: 0,
+                  x: 0,
+                  y: 0,
+                  scale: 0,
+                  rotateX: 0,
+                  rotateY: 0,
+                  rotateZ: 0,
+                }}
+                animate={{
+                  opacity: [0, 1, 1, 0],
+                  x: [0, item.targetX * 0.55, item.targetX],
+                  y: [0, item.peakY, item.endY],
+                  scale: [0, 1.15, 0.95, 0.72],
+                  rotateX: [0, item.spinX * 0.5, item.spinX],
+                  rotateY: [0, item.spinY * 0.5, item.spinY],
+                  rotateZ: [0, item.spinZ * 0.5, item.spinZ],
+                }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  duration: 0.92,
+                  delay: item.delay,
+                  times: [0, 0.25, 0.65, 1],
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                style={{
+                  position: "absolute",
+                  left: -item.size / 2,
+                  top: -item.size / 2,
+                  transformStyle: "preserve-3d",
+                }}
+                className="gpu-3d"
+              >
+                <FoodSticker3D kind={item.kind} size={item.size} />
+              </motion.div>
+            ))}
           </div>
         ))}
       </AnimatePresence>
