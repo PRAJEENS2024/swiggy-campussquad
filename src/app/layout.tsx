@@ -18,7 +18,6 @@ import { ScrollUp3DStage } from "@/components/motion/ScrollUp3DStage";
 import { AuthDrawer } from "@/components/auth/AuthDrawer";
 import { CampusGateModal } from "@/components/campus/CampusGateModal";
 import { McpTraceDrawer } from "@/components/mcp/McpTraceDrawer";
-import { JudgeDemoTourBar } from "@/components/demo/JudgeDemoTourBar";
 import { ToastContainer } from "@/components/ui/ToastContainer";
 
 const inter = Inter({
@@ -91,7 +90,6 @@ export default function RootLayout({
                     <AuthDrawer />
                     <CampusGateModal />
                     <McpTraceDrawer />
-                    <JudgeDemoTourBar />
                     <ScrollToTop3D />
                     <DoubleClick3DCursorFX />
                     <ToastContainer />
