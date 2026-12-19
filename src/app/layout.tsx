@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/context/AuthContext";
 import { CampusProvider } from "@/context/CampusContext";
 import { DemoTourProvider } from "@/context/DemoTourContext";
 import { McpTraceProvider } from "@/context/McpTraceContext";
@@ -67,7 +68,8 @@ export default function RootLayout({
         className={`${inter.variable} ${plusJakartaSans.variable} min-h-screen bg-[#F7F6F2] font-sans text-[#0F1117] antialiased overflow-x-hidden`}
       >
         <ToastProvider>
-          <McpTraceProvider>
+          <AuthProvider>
+            <McpTraceProvider>
             <CampusProvider>
               <PoolProvider>
                 <OutingProvider>
@@ -88,7 +90,8 @@ export default function RootLayout({
                 </OutingProvider>
               </PoolProvider>
             </CampusProvider>
-          </McpTraceProvider>
+            </McpTraceProvider>
+          </AuthProvider>
         </ToastProvider>
       </body>
     </html>
