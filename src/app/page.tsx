@@ -12,7 +12,7 @@ export default function HomePage() {
       <HeroBanner />
 
       {/* Bright White swiggy.com Discovery Lanes */}
-      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl space-y-12 px-4 pt-8 pb-12 sm:px-6 sm:pt-10 lg:px-8">
         <FadeInUp delay={0.04}>
           <HostelCravingCarousel />
         </FadeInUp>

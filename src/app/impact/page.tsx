@@ -41,7 +41,7 @@ export default function ImpactPage() {
     <div className="min-h-screen bg-[#FFF7F2]">
       {/* Seamless Full-Bleed #FF5200 Swiggy Orange Executive Header */}
       <FadeInUp>
-        <section className="swiggy-hero-canvas relative overflow-hidden pt-6 pb-12 text-white sm:pt-8 sm:pb-14">
+        <section className="swiggy-hero-canvas relative overflow-hidden pt-6 pb-8 md:pt-8 md:pb-10 text-white">
           <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/15 blur-3xl" />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -88,7 +88,7 @@ export default function ImpactPage() {
         </section>
       </FadeInUp>
 
-      <div className="mx-auto -mt-6 max-w-7xl space-y-7 px-4 pb-12 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl space-y-7 px-4 pt-6 md:pt-8 pb-12 sm:px-6 lg:px-8">
 
       {/* Interactive Assumptions & Scale Presets */}
       <CampusAssumptionsPanel value={input} onChange={setInput} />

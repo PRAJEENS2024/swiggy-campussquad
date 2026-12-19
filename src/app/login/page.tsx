@@ -16,7 +16,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-[calc(100vh-4.5rem)] bg-[#FFF7F2]">
       {/* Seamless #FF5200 top band flowing directly from orange Navbar */}
-      <div className="swiggy-hero-canvas pt-6 pb-20 px-4 sm:px-6 lg:px-8">
+      <div className="swiggy-hero-canvas py-6 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl flex items-center justify-between gap-3">
           <Link
             href="/"
@@ -31,7 +31,7 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <div className="mx-auto -mt-14 max-w-5xl px-4 pb-12 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-8 pb-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-[#FF5200]/15 bg-white shadow-2xl lg:grid-cols-12">
           {/* Authentic Swiggy Orange Side Panel */}
           <div className="relative flex flex-col justify-between bg-[#FF5200] p-7 sm:p-9 text-white lg:col-span-5">
