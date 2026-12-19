@@ -60,7 +60,7 @@ export function AuthFormPanel({
   onSuccess,
 }: AuthFormPanelProps) {
   const { login, register } = useAuth();
-  const { pushToast } = useToast();
+  const { showToast } = useToast();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -91,8 +91,7 @@ export function AuthFormPanel({
           setErrorMsg(res.error ?? "Sign-in failed.");
           return;
         }
-        pushToast({
-          title: "Signed in securely",
+        showToast("Signed in securely", {
           description: "AES-256-GCM HttpOnly session cookie issued.",
           tone: "success",
         });
@@ -110,8 +109,7 @@ export function AuthFormPanel({
           setErrorMsg(res.error ?? "Registration failed.");
           return;
         }
-        pushToast({
-          title: "Campus account created",
+        showToast("Campus account created", {
           description: "Verified student session started securely.",
           tone: "success",
         });

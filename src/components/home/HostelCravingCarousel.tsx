@@ -90,7 +90,7 @@ export function HostelCravingCarousel() {
             return (
               <Link
                 key={restaurant.id}
-                href={restaurant.dineoutEnabled ? "/dineout" : "/pool"}
+                href={restaurant.isDineoutPartner ? "/dineout" : "/pool"}
                 className="group overflow-hidden rounded-2xl border border-[#02060C]/10 bg-white transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="relative">
@@ -118,10 +118,10 @@ export function HostelCravingCarousel() {
                     </span>
                     <span>{restaurant.rating}</span>
                     <span className="text-[#686B78]">•</span>
-                    <span>{restaurant.deliveryTimeMins} mins</span>
+                    <span>{restaurant.deliveryMinutes} mins</span>
                   </div>
                   <p className="truncate text-xs text-[#686B78]">
-                    {restaurant.cuisines.join(", ")}
+                    {restaurant.cuisine.join(", ")}
                   </p>
                 </div>
               </Link>

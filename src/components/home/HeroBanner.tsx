@@ -29,7 +29,7 @@ export function HeroBanner() {
   const { outings } = useOutingStore();
   const [query, setQuery] = useState("");
 
-  const activePoolsCount = pools.filter((p) => p.status !== "delivered").length;
+  const activePoolsCount = pools.filter((p) => p.status !== "dispatched").length;
   const activeOutingsCount = outings.length;
 
   const trimmed = query.trim().toLowerCase();
@@ -58,7 +58,7 @@ export function HeroBanner() {
     const matchedRestaurants = RESTAURANTS.filter(
       (r) =>
         r.name.toLowerCase().includes(trimmed) ||
-        r.cuisines.some((c) => c.toLowerCase().includes(trimmed)) ||
+        r.cuisine.some((c) => c.toLowerCase().includes(trimmed)) ||
         r.menu.some((m) => m.name.toLowerCase().includes(trimmed))
     ).slice(0, 4);
 
@@ -227,7 +227,7 @@ export function HeroBanner() {
                             {r.name}
                           </p>
                           <p className="truncate text-[11px] text-[#686B78]">
-                            {r.cuisines.slice(0, 2).join(" • ")} · {r.deliveryTimeMins} mins
+                            {r.cuisine.slice(0, 2).join(" • ")} · {r.deliveryMinutes} mins
                           </p>
                         </div>
                         <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#00A86B] px-2 py-0.5 text-[10px] font-bold text-white">

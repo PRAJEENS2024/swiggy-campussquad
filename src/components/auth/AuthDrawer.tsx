@@ -20,13 +20,12 @@ export function AuthDrawer() {
     closeAuthDrawer,
     logout,
   } = useAuth();
-  const { pushToast } = useToast();
+  const { showToast } = useToast();
 
   const handleLogout = async () => {
     await logout();
     closeAuthDrawer();
-    pushToast({
-      title: "Signed out",
+    showToast("Signed out", {
       description: "Your server session has been revoked.",
       tone: "info",
     });
