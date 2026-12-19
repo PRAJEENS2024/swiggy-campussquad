@@ -66,7 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${plusJakartaSans.variable} min-h-screen bg-[#F7F6F2] font-sans text-[#0F1117] antialiased overflow-x-hidden`}
+        className={`${inter.variable} ${plusJakartaSans.variable} min-h-screen bg-[#FFFFFF] font-sans text-[#02060C] antialiased overflow-x-hidden`}
       >
         <ToastProvider>
           <AuthProvider>

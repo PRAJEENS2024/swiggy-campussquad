@@ -80,45 +80,49 @@ export default function PoolDropPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {/* Obsidian Flame Hub Hero Banner */}
-      <section className="surface-obsidian relative overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-8">
+      {/* Authentic Swiggy Flame Orange Hub Hero Banner */}
+      <section className="swiggy-hero-canvas relative overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[#FF5200]/22 blur-3xl"
+          className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-white/15 blur-3xl"
         />
 
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
-              <SwiggyPinMark size={18} />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+              <SwiggyPinMark size={18} tone="white" />
               <span>Swiggy Hostel Pool-Drop Engine</span>
             </div>
             <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
               Live Hostel Gate Drop Windows
             </h1>
-            <p className="max-w-2xl text-sm text-white/75">
+            <p className="max-w-2xl text-sm text-white/90">
               Join an active hostel batch to unlock ₹0 delivery + bulk Swiggy
               coupons, or launch a new gate drop powered by{" "}
-              <code className="text-[#FF7A1A]">mcp.swiggy.com/food</code>.
+              <code className="rounded bg-black/15 px-1.5 py-0.5 text-white">
+                mcp.swiggy.com/food
+              </code>
+              .
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Button
               type="button"
-              variant="secondary"
+              variant="glass"
               size="md"
-              className="border-white/20 bg-white/10 text-white hover:bg-white/18"
+              className="border-white/30 bg-white/15 text-white hover:bg-white/25"
               isLoading={isSyncingNearby}
               onClick={() => void handleSyncNearbyViaMcp()}
             >
-              <RefreshCw className="h-4 w-4 text-[#FF7A1A]" />
+              <RefreshCw className="h-4 w-4 text-white" />
               Sync Nearby via MCP
             </Button>
             <Button
               type="button"
-              variant="primary"
+              variant="secondary"
               size="md"
+              className="bg-white text-[#FF5200] hover:bg-[#FFF5EF] border-transparent font-extrabold shadow-md"
               onClick={() => setCreateOpen(true)}
             >
               <Plus className="h-4 w-4" />

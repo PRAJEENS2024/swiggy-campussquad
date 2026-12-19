@@ -27,7 +27,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "btn-shine bg-gradient-to-r from-[#FF5200] via-[#FF681A] to-[#FF7A1A] text-white shadow-[0_12px_28px_-6px_rgba(255,82,0,0.42)] hover:brightness-[1.04]",
   dineout:
-    "btn-shine bg-gradient-to-r from-[#5B3DF5] to-[#7C3AED] text-white shadow-[0_12px_28px_-6px_rgba(91,61,245,0.38)] hover:brightness-[1.06]",
+    "btn-shine bg-gradient-to-r from-[#00A86B] to-[#059669] text-white shadow-[0_12px_28px_-6px_rgba(0,168,107,0.38)] hover:brightness-[1.06]",
   savings:
     "btn-shine bg-gradient-to-r from-[#00A86B] to-[#059669] text-white shadow-[0_10px_22px_-6px_rgba(0,168,107,0.35)] hover:brightness-[1.04]",
   secondary:
