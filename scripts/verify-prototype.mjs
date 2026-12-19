@@ -49,6 +49,14 @@ const requiredFiles = [
   "src/lib/impact/food-economics.ts",
   "src/lib/impact/dineout-economics.ts",
   "src/lib/impact/scale-projector.ts",
+
+  // Auth, Custom Brand Assets & 3D Food Motion System
+  "public/assets/swiggy-logo-primary.jpg",
+  "public/assets/swiggy-logo-alt.jpg",
+  "src/components/motion/FoodIcons3D.tsx",
+  "src/components/motion/ScrollDownFoodFX.tsx",
+  "src/components/motion/DoubleClick3DCursorFX.tsx",
+  "src/components/motion/PageTransitionWrapper.tsx",
 ];
 
 let failures = 0;
