@@ -16,22 +16,23 @@ export const SCALE_PRESETS: Record<
   }
 > = {
   "single-pilot": {
-    label: "Single Pilot Campus (IITB)",
+    label: "Single Pilot Campus (SECE)",
     shortLabel: "1 Campus Pilot",
     campusCount: 1,
-    description: "4-week controlled gate pilot at 1 residential campus",
+    description:
+      "4-week controlled hostel drop pilot at Sri Eshwar College of Engineering",
   },
   "tier2-cluster": {
     label: "Tier-2 City Cluster (10 Campuses)",
     shortLabel: "10 Campuses",
     campusCount: 10,
-    description: "City-wide expansion (e.g., Vellore / Trichy / Pune belt)",
+    description: "Regional expansion starting from the Coimbatore engineering belt",
   },
   "top-50": {
     label: "Top 50 Campuses",
     shortLabel: "50 Campuses",
     campusCount: 50,
-    description: "Premier IIT/NIT/VIT/BITS national campus cohort",
+    description: "Premier South & West India residential engineering campus cohort",
   },
   "national-300": {
     label: "National 300-Campus Scale",

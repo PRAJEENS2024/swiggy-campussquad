@@ -125,7 +125,7 @@ export function createPool(input: CreatePoolInput): PoolDropWindow {
   const captainId = input.captainId || "stu-arjun-24";
   const captainName = input.captainName || "Arjun S.";
   const captainBlock =
-    input.captainHostelBlock || gate.hostelBlocks[0] || "Hostel 10";
+    input.captainHostelBlock || gate.hostelBlocks[0] || "Boys Hostel · Block A";
 
   const starterDish = restaurant.menu[0];
   const starterItems: PoolOrderItem[] = starterDish

@@ -55,7 +55,7 @@ export const DINEOUT_MCP_TOOLS: McpToolDefinition[] = [
         label: "Squad of 8 Post-Exam Outing",
         description: "Find group venues under ₹450/head for mixed veg/non-veg squad",
         arguments: {
-          campusId: "iitb",
+          campusId: "sece-coimbatore",
           partySize: 8,
           budgetPerHeadINR: 450,
           vegPreference: "mixed",

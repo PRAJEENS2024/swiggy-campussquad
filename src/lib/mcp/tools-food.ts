@@ -88,20 +88,20 @@ export const FOOD_MCP_TOOLS: McpToolDefinition[] = [
     stage: "discover",
     requiresAuthInLive: true,
     inputSchemaSummary: {
-      campusId: "string (optional) — filter by campus ID (iitb, vit, bits-pilani, nitt)",
+      campusId: "string (optional) — campus ID (sece-coimbatore)",
       lat: "number (optional) — latitude",
       lng: "number (optional) — longitude",
     },
     samplePresets: [
       {
-        label: "Hostel Gate Addresses (IITB)",
-        description: "Resolve verified Hostel 10 & Main Gate drop coordinates",
-        arguments: { campusId: "iitb" },
+        label: "SECE Hostel Drop Points",
+        description: "Resolve verified Boys & Girls Hostel (Blocks A–F) drop points",
+        arguments: { campusId: "sece-coimbatore" },
       },
       {
-        label: "VIT Vellore Drop Gates",
-        description: "Fetch Men's & Ladies Hostel gate coordinates",
-        arguments: { campusId: "vit" },
+        label: "All Campus Drop Coordinates",
+        description: "Fetch Sri Eshwar College of Engineering drop coordinates",
+        arguments: { campusId: "sece-coimbatore" },
       },
     ],
   },
@@ -122,13 +122,13 @@ export const FOOD_MCP_TOOLS: McpToolDefinition[] = [
     samplePresets: [
       {
         label: "Late-Night Biryani Search",
-        description: "Find OPEN biryani & kebab kitchens near IITB",
-        arguments: { query: "biryani", campusId: "iitb", openOnly: true },
+        description: "Find OPEN biryani & kebab kitchens near SECE Coimbatore",
+        arguments: { query: "biryani", campusId: "sece-coimbatore", openOnly: true },
       },
       {
         label: "Veg Hostel Cravings",
         description: "Filter veg-friendly campus spots",
-        arguments: { campusId: "vit", openOnly: true, vegOnly: true },
+        arguments: { campusId: "sece-coimbatore", openOnly: true, vegOnly: true },
       },
     ],
   },
@@ -204,11 +204,11 @@ export const FOOD_MCP_TOOLS: McpToolDefinition[] = [
         description: "Simulate 4 hostel students adding bowls into one pool cart",
         arguments: {
           restaurantId: "rest-behrouz-royal",
-          addressId: "iitb-h10-gate",
+          addressId: "sece-boys-hostel",
           mode: "replace",
           items: [
-            { menuItemId: "m-beh-1", quantity: 2, studentName: "Arjun S.", hostelBlock: "Hostel 10" },
-            { menuItemId: "m-beh-2", quantity: 2, studentName: "Riya K.", hostelBlock: "Hostel 10" },
+            { menuItemId: "m-beh-1", quantity: 2, studentName: "Arjun S.", hostelBlock: "Boys Hostel · Block A" },
+            { menuItemId: "m-beh-2", quantity: 2, studentName: "Riya K.", hostelBlock: "Girls Hostel · Block C" },
           ],
         },
       },
@@ -340,11 +340,11 @@ export const FOOD_MCP_TOOLS: McpToolDefinition[] = [
     samplePresets: [
       {
         label: "Dispatch Hostel Gate Crate",
-        description: "Place consolidated batch order to Hostel 10 Drop Point",
+        description: "Place consolidated batch order to Boys Hostel · Block A",
         arguments: {
-          addressId: "iitb-h10-gate",
+          addressId: "sece-boys-hostel",
           paymentMethod: "SQUAD_SPLIT_UPI",
-          deliveryInstructions: "Drop labeled Squad Crate at H10 Security Bay",
+          deliveryInstructions: "Drop labeled Squad Crate at Boys Hostel · Block A",
         },
       },
     ],

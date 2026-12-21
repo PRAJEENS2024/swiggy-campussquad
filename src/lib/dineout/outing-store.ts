@@ -99,7 +99,8 @@ export function createOuting(input: CreateOutingInput): SquadOutingSession {
     id: `vote_${Date.now().toString(36)}`,
     studentId: input.creatorId ?? "stu-arjun-24",
     studentName: input.creatorName ?? "Arjun S.",
-    hostelBlock: input.creatorHostelBlock ?? gate.hostelBlocks[0] ?? "Hostel 10",
+    hostelBlock:
+      input.creatorHostelBlock ?? gate.hostelBlocks[0] ?? "Boys Hostel · Block A",
     roomNumber: "214",
     dietaryTag: input.vegCount >= input.nonVegCount ? "veg" : "non-veg",
     venueId: winningVenueId,

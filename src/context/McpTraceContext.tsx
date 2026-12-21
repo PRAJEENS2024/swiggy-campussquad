@@ -61,12 +61,13 @@ const INITIAL_SEED_TRACES: McpTraceEntry[] = [
     endpointUrl: "https://mcp.swiggy.com/food",
     latencyMs: 38,
     startedAtIso: "2026-12-16T14:40:02.000Z",
-    summary: "Resolved 3 verified campus hostel gate addresses for IIT Bombay.",
+    summary:
+      "Resolved 2 verified hostel drop points (Boys & Girls Hostel, Blocks A–F) for Sri Eshwar College of Engineering.",
     jsonRpcRequest: {
       jsonrpc: "2.0",
       id: "tr_seed_food_01",
       method: "tools/call",
-      params: { name: "get_addresses", arguments: { campusId: "iitb" } },
+      params: { name: "get_addresses", arguments: { campusId: "sece-coimbatore" } },
     },
     jsonRpcResponse: {
       jsonrpc: "2.0",
@@ -74,8 +75,8 @@ const INITIAL_SEED_TRACES: McpTraceEntry[] = [
       result: {
         isError: false,
         structuredContent: {
-          defaultAddressId: "iitb-h10-gate",
-          verifiedCount: 3,
+          defaultAddressId: "sece-boys-hostel",
+          verifiedCount: 2,
         },
       },
     },
