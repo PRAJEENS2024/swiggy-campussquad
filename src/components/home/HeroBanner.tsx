@@ -14,6 +14,7 @@ import {
   UtensilsCrossed,
   X,
 } from "lucide-react";
+import { HOSTEL_BLOCKS, type HostelBlock, type HostelType } from "@/types/campus";
 import { RESTAURANTS } from "@/data/restaurants";
 import { useAuth } from "@/context/AuthContext";
 import { useCampus } from "@/context/CampusContext";
@@ -26,7 +27,15 @@ import {
 
 export function HeroBanner() {
   const { isAuthenticated, openAuthDrawer } = useAuth();
-  const { selectedCampus, selectedGate, setGateModalOpen } = useCampus();
+  const {
+    selectedCampus,
+    selectedHostel,
+    selectedBlock,
+    dropPointLabel,
+    setSelectedHostel,
+    setSelectedBlock,
+    setGateModalOpen,
+  } = useCampus();
   const { pools } = usePoolStore();
   const { outings } = useOutingStore();
   const [query, setQuery] = useState("");
@@ -105,15 +114,15 @@ export function HeroBanner() {
           </h1>
           <p className="mt-3 text-sm sm:text-base font-medium text-white/90">
             {isAuthenticated
-              ? `Batch orders at ${selectedGate.name} for ₹0 delivery • Split bills automatically • ${activePoolsCount} live drops & ${activeOutingsCount} squad polls`
-              : "Batch hostel orders for ₹0 delivery • Plan Squad Dineouts with AI • Sign in with your campus account to unlock live drops"}
+              ? `Batch orders at ${selectedCampus.name} · ${dropPointLabel} for ₹0 delivery • ${activePoolsCount} live drops & ${activeOutingsCount} squad polls`
+              : `Exclusive to ${selectedCampus.name} • Batch hostel orders for ₹0 delivery • Sign in with @sece.ac.in to unlock live drops`}
           </p>
         </motion.div>
 
         {/* Iconic Swiggy Dual Search Bar */}
         <div className="relative mx-auto mt-7 max-w-3xl">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-            {/* Left Pill: Hostel Gate Location Selector */}
+            {/* Left Pill: SECE Hostel & Block Location Selector */}
             <button
               type="button"
               onClick={() => setGateModalOpen(true)}
@@ -122,11 +131,11 @@ export function HeroBanner() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <MapPin className="h-5 w-5 shrink-0 text-[#FF5200]" />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-[#02060C]">
+                  <p className="truncate text-xs sm:text-sm font-bold text-[#02060C]">
                     {selectedCampus.shortName}
                   </p>
                   <p className="truncate text-[11px] font-medium text-[#686B78]">
-                    {selectedGate.name}
+                    {dropPointLabel}
                   </p>
                 </div>
               </div>
@@ -155,6 +164,55 @@ export function HeroBanner() {
               ) : (
                 <Search className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#686B78]" />
               )}
+            </div>
+          </div>
+
+          {/* Quick Inline Hostel (Boys/Girls) & Block (A-F) Selector */}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <div
+              role="group"
+              aria-label="Select hostel"
+              className="inline-flex items-center rounded-full border border-white/30 bg-black/15 p-0.5 backdrop-blur-sm"
+            >
+              {(
+                [
+                  { value: "boys", label: "Boys Hostel" },
+                  { value: "girls", label: "Girls Hostel" },
+                ] as Array<{ value: HostelType; label: string }>
+              ).map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setSelectedHostel(opt.value)}
+                  aria-pressed={selectedHostel === opt.value}
+                  className={`rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                    selectedHostel === opt.value
+                      ? "bg-white text-[#FF5200] shadow-xs"
+                      : "text-white/90 hover:text-white"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative inline-flex items-center">
+              <label htmlFor="hero-block-select" className="sr-only">
+                Select Hostel Block
+              </label>
+              <select
+                id="hero-block-select"
+                value={selectedBlock}
+                onChange={(e) => setSelectedBlock(e.target.value as HostelBlock)}
+                className="appearance-none rounded-full border border-white/35 bg-white/95 py-1.5 pl-3.5 pr-8 text-xs font-bold text-[#02060C] shadow-xs focus:outline-none focus:ring-2 focus:ring-white cursor-pointer"
+              >
+                {HOSTEL_BLOCKS.map((block) => (
+                  <option key={block} value={block}>
+                    Block {block}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#FF5200]" />
             </div>
           </div>
 

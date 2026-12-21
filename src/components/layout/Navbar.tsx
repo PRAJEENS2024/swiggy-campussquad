@@ -34,7 +34,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const { user, isAuthenticated, openAuthDrawer } = useAuth();
-  const { selectedCampus, selectedGate, setGateModalOpen } = useCampus();
+  const { selectedCampus, dropPointLabel, setGateModalOpen } = useCampus();
   const { traces, unreadCount, isInvoking, setDrawerOpen } = useSwiggyMcp();
 
   return (
@@ -55,19 +55,19 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setGateModalOpen(true)}
-                aria-label={`Switch campus gate, current: ${selectedCampus.shortName} ${selectedGate.name}`}
+                aria-label={`Switch hostel drop, current: ${selectedCampus.name} ${dropPointLabel}`}
                 className="hidden sm:flex items-center gap-2 rounded-xl border border-white/25 bg-white/15 px-2.5 py-1.5 text-left text-white transition hover:bg-white/25 min-w-0 cursor-pointer"
               >
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-white" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-1 whitespace-nowrap">
-                    <span className="truncate text-xs font-bold max-w-[110px]">
+                    <span className="truncate text-xs font-bold max-w-[155px]">
                       {selectedCampus.shortName}
                     </span>
                     <ChevronDown className="h-3 w-3 shrink-0 opacity-85" />
                   </div>
-                  <p className="truncate text-[10px] font-medium text-white/85 max-w-[140px]">
-                    {selectedGate.name}
+                  <p className="truncate text-[10px] font-medium text-white/85 whitespace-nowrap max-w-[155px]">
+                    {dropPointLabel}
                   </p>
                 </div>
               </button>
