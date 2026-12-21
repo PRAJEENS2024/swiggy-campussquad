@@ -4,11 +4,23 @@ import React, { useEffect, useState } from "react";
 import {
   Building2,
   CheckCircle2,
+  ChevronDown,
   Clock,
   GraduationCap,
   MapPin,
   ShieldCheck,
 } from "lucide-react";
+import {
+  HOSTEL_BLOCKS,
+  formatHostelDropPoint,
+  type HostelBlock,
+  type HostelType,
+} from "@/types/campus";
+import {
+  SECE_BOYS_HOSTEL_ID,
+  SECE_CAMPUS,
+  SECE_GIRLS_HOSTEL_ID,
+} from "@/data/campuses";
 import { useCampus } from "@/context/CampusContext";
 import { studentVerificationSchema } from "@/lib/schemas/campus-schemas";
 import { cn } from "@/lib/utils";
@@ -19,19 +31,18 @@ import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
 
 export function CampusGateModal() {
   const {
-    campuses,
     selectedCampus,
-    selectedGate,
+    selectedHostel,
+    selectedBlock,
     student,
     isGateModalOpen,
     setGateModalOpen,
-    selectCampusAndGate,
+    selectHostelAndBlock,
     updateStudentIdentity,
   } = useCampus();
 
-  const [draftCampusId, setDraftCampusId] = useState(selectedCampus.id);
-  const [draftGateId, setDraftGateId] = useState(selectedGate.id);
-  const [draftHostelBlock, setDraftHostelBlock] = useState(student.hostelBlock);
+  const [draftHostel, setDraftHostel] = useState<HostelType>(selectedHostel);
+  const [draftBlock, setDraftBlock] = useState<HostelBlock>(selectedBlock);
   const [draftName, setDraftName] = useState(student.name);
   const [draftEmail, setDraftEmail] = useState(student.collegeEmail);
   const [draftRoll, setDraftRoll] = useState(student.rollNumber);
@@ -39,41 +50,18 @@ export function CampusGateModal() {
 
   useEffect(() => {
     if (isGateModalOpen) {
-      setDraftCampusId(selectedCampus.id);
-      setDraftGateId(selectedGate.id);
-      setDraftHostelBlock(student.hostelBlock);
+      setDraftHostel(selectedHostel);
+      setDraftBlock(selectedBlock);
       setDraftName(student.name);
       setDraftEmail(student.collegeEmail);
       setDraftRoll(student.rollNumber);
       setFormError(null);
     }
-  }, [isGateModalOpen, selectedCampus, selectedGate, student]);
+  }, [isGateModalOpen, selectedHostel, selectedBlock, student]);
 
-  const activeCampusObj =
-    campuses.find((c) => c.id === draftCampusId) ?? campuses[0];
-  const activeGateObj =
-    activeCampusObj.gates.find((g) => g.id === draftGateId) ??
-    activeCampusObj.gates[0];
-
-  const handleCampusPick = (campusId: string) => {
-    const nextCampus = campuses.find((c) => c.id === campusId) ?? campuses[0];
-    const nextGate = nextCampus.gates[0];
-    setDraftCampusId(nextCampus.id);
-    setDraftGateId(nextGate.id);
-    setDraftHostelBlock(nextGate.hostelBlocks[0] ?? "Main Hostel");
-    setDraftEmail(
-      `${draftName.split(" ")[0]?.toLowerCase() || "student"}@${nextCampus.emailDomain}`
-    );
-    setFormError(null);
-  };
-
-  const handleGatePick = (gateId: string) => {
-    const nextGate =
-      activeCampusObj.gates.find((g) => g.id === gateId) ??
-      activeCampusObj.gates[0];
-    setDraftGateId(nextGate.id);
-    setDraftHostelBlock(nextGate.hostelBlocks[0] ?? draftHostelBlock);
-  };
+  const activeGateId =
+    draftHostel === "boys" ? SECE_BOYS_HOSTEL_ID : SECE_GIRLS_HOSTEL_ID;
+  const formattedDropPoint = formatHostelDropPoint(draftHostel, draftBlock);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,22 +70,28 @@ export function CampusGateModal() {
       name: draftName,
       collegeEmail: draftEmail,
       rollNumber: draftRoll,
-      campusId: draftCampusId,
-      gateId: activeGateObj.id,
-      hostelBlock: draftHostelBlock,
+      campusId: SECE_CAMPUS.id,
+      gateId: activeGateId,
+      hostelType: draftHostel,
+      blockCode: draftBlock,
+      hostelBlock: formattedDropPoint,
     });
 
     if (!parsed.success) {
-      setFormError(parsed.error.issues[0]?.message ?? "Check your student details");
+      setFormError(
+        parsed.error.issues[0]?.message ?? "Check your student details"
+      );
       return;
     }
 
-    selectCampusAndGate(draftCampusId, activeGateObj.id, draftHostelBlock);
+    selectHostelAndBlock(draftHostel, draftBlock);
     updateStudentIdentity({
       name: parsed.data.name,
       collegeEmail: parsed.data.collegeEmail,
       rollNumber: parsed.data.rollNumber,
-      hostelBlock: parsed.data.hostelBlock,
+      hostelType: draftHostel,
+      blockCode: draftBlock,
+      hostelBlock: formattedDropPoint,
       isVerified: true,
       hasSwiggyStudentRewards: true,
     });
@@ -108,107 +102,82 @@ export function CampusGateModal() {
     <Modal
       isOpen={isGateModalOpen}
       onClose={() => setGateModalOpen(false)}
-      title="Campus Gate & Student ID"
-      subtitle="Switch your college drop point and verify your academic email for Student Rewards."
+      title="Hostel Drop & Student ID"
+      subtitle="Select your hostel and block at Sri Eshwar College of Engineering."
     >
       <form onSubmit={handleSave} className="space-y-5">
-        {/* Official Swiggy Student Rewards Banner */}
+        {/* Fixed Campus Identity Banner */}
         <div className="surface-obsidian flex items-center justify-between gap-3 rounded-2xl p-3.5 text-white">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
             <SwiggyPinMark size={30} />
-            <div>
-              <p className="font-display text-xs font-extrabold tracking-tight">
-                Swiggy Student Rewards Active
+            <div className="min-w-0">
+              <p className="truncate font-display text-xs font-extrabold tracking-tight">
+                {selectedCampus.name}
               </p>
-              <p className="text-[11px] text-white/70">
-                {student.rewardTier} • Zero-fee Pool-Drops &amp; DineCash
+              <p className="text-[11px] text-white/75">
+                {selectedCampus.city}, Tamil Nadu • Exclusive Campus Hub
               </p>
             </div>
           </div>
-          <Badge variant="savings" className="text-[10px]">
+          <Badge variant="savings" className="shrink-0 text-[10px]">
             <ShieldCheck className="h-3 w-3" />
-            Verified .ac.in
+            @sece.ac.in
           </Badge>
         </div>
 
-        {/* Campus Picker */}
+        {/* 1. Boys Hostel / Girls Hostel Toggle Cards */}
         <div>
           <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#535665]">
-            1. Select Campus
+            1. Select Hostel
           </label>
-          <div className="grid grid-cols-2 gap-2.5">
-            {campuses.map((campus) => {
-              const selected = campus.id === draftCampusId;
-              return (
-                <button
-                  key={campus.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => handleCampusPick(campus.id)}
-                  className={cn(
-                    "rounded-2xl border p-3 text-left transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200]",
-                    selected
-                      ? "border-[#FF5200] bg-[#FFF1E8] shadow-xs"
-                      : "border-[#0F1117]/10 bg-white hover:border-[#FF5200]/45"
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="font-display text-sm font-extrabold text-[#0F1117]">
-                      {campus.shortName}
-                    </span>
-                    {selected && (
-                      <CheckCircle2 className="h-4 w-4 text-[#FF5200]" />
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-[11px] text-[#535665]">
-                    {campus.city} • {campus.activeStudentCount.toLocaleString("en-IN")} students
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Gate Picker */}
-        <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#535665]">
-            2. Hostel Drop Gate
-          </label>
-          <div className="space-y-2">
-            {activeCampusObj.gates.map((gate) => {
-              const selected = gate.id === activeGateObj.id;
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {SECE_CAMPUS.gates.map((gate) => {
+              const hostelValue: HostelType =
+                gate.id === SECE_GIRLS_HOSTEL_ID ? "girls" : "boys";
+              const selected = draftHostel === hostelValue;
               return (
                 <button
                   key={gate.id}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => handleGatePick(gate.id)}
+                  onClick={() => {
+                    setDraftHostel(hostelValue);
+                    setFormError(null);
+                  }}
                   className={cn(
-                    "flex w-full items-center justify-between gap-3 rounded-2xl border p-3 text-left transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200]",
+                    "flex flex-col justify-between gap-2 rounded-2xl border p-3.5 text-left transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5200]",
                     selected
-                      ? "border-[#FF5200] bg-[#FFF1E8]/70 shadow-xs"
+                      ? "border-[#FF5200] bg-[#FFF1E8] shadow-xs"
                       : "border-[#0F1117]/10 bg-white hover:border-[#FF5200]/45"
                   )}
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FC8019]" />
-                      <span className="truncate text-sm font-semibold text-[#1B1E24]">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <MapPin
+                        className={cn(
+                          "h-4 w-4 shrink-0",
+                          selected ? "text-[#FF5200]" : "text-[#686B78]"
+                        )}
+                      />
+                      <span className="truncate font-display text-sm font-extrabold text-[#0F1117]">
                         {gate.name}
                       </span>
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-[#535665]">
-                      {gate.landmark}
-                    </p>
+                    {selected && (
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FF5200]" />
+                    )}
                   </div>
-                  <div className="shrink-0 text-right">
-                    <Badge variant="savings" className="text-[11px]">
-                      <Clock className="h-3 w-3" />
+                  <p className="text-[11px] leading-snug text-[#535665]">
+                    {gate.landmark}
+                  </p>
+                  <div className="flex items-center justify-between gap-2 pt-0.5">
+                    <Badge variant="savings" className="text-[10px]">
+                      <Clock className="h-2.5 w-2.5" />
                       {gate.batchedWaitMinutes}m drop
                     </Badge>
-                    <p className="mt-1 text-[11px] text-[#535665]">
-                      {gate.activePoolsCount} active pools
-                    </p>
+                    <span className="text-[11px] font-semibold text-[#535665]">
+                      {gate.activePoolsCount} live drops
+                    </span>
                   </div>
                 </button>
               );
@@ -216,35 +185,39 @@ export function CampusGateModal() {
           </div>
         </div>
 
-        {/* Hostel Block Picker */}
+        {/* 2. Block Dropdown (A - F) */}
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#535665]">
-            3. Hostel Block
+          <label
+            htmlFor="sece-block-select"
+            className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#535665]"
+          >
+            2. Select Hostel Block (A–F)
           </label>
-          <div className="flex flex-wrap gap-2">
-            {activeGateObj.hostelBlocks.map((block) => (
-              <button
-                key={block}
-                type="button"
-                aria-pressed={draftHostelBlock === block}
-                onClick={() => setDraftHostelBlock(block)}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FC8019] cursor-pointer",
-                  draftHostelBlock === block
-                    ? "border-[#1B1E24] bg-[#1B1E24] text-white"
-                    : "border-[#ECE7E2] bg-white text-[#535665] hover:border-[#1B1E24]/40"
-                )}
-              >
-                <Building2 className="h-3 w-3" />
-                {block}
-              </button>
-            ))}
+          <div className="relative">
+            <Building2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#FF5200]" />
+            <select
+              id="sece-block-select"
+              value={draftBlock}
+              onChange={(e) => setDraftBlock(e.target.value as HostelBlock)}
+              className="w-full appearance-none rounded-xl border border-[#0F1117]/15 bg-white py-2.5 pl-10 pr-10 text-sm font-bold text-[#0F1117] focus:border-[#FF5200] focus:outline-none focus:ring-2 focus:ring-[#FF5200]/20 cursor-pointer"
+            >
+              {HOSTEL_BLOCKS.map((block) => (
+                <option key={block} value={block}>
+                  Block {block}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#535665]" />
           </div>
+          <p className="mt-1.5 text-[11px] font-medium text-[#535665]">
+            Active drop point:{" "}
+            <strong className="text-[#FF5200]">{formattedDropPoint}</strong>
+          </p>
         </div>
 
-        {/* Verified Academic Email & Roll */}
+        {/* 3. Verified Academic Email & Roll */}
         <div className="rounded-2xl border border-[#1BA672]/25 bg-[#E8F8F1]/60 p-4 space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <GraduationCap className="h-4 w-4 text-[#1BA672]" />
               <span className="text-xs font-bold text-[#147A53]">
@@ -270,8 +243,8 @@ export function CampusGateModal() {
                 type="text"
                 value={draftName}
                 onChange={(e) => setDraftName(e.target.value)}
-                className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none focus:ring-2 focus:ring-[#FC8019]/25"
-                placeholder="Arjun Sharma"
+                className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FF5200] focus:outline-none focus:ring-2 focus:ring-[#FF5200]/25"
+                placeholder="Arjun Subramanian"
               />
             </div>
             <div>
@@ -286,8 +259,8 @@ export function CampusGateModal() {
                 type="text"
                 value={draftRoll}
                 onChange={(e) => setDraftRoll(e.target.value)}
-                className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none focus:ring-2 focus:ring-[#FC8019]/25"
-                placeholder="22B090412"
+                className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FF5200] focus:outline-none focus:ring-2 focus:ring-[#FF5200]/25"
+                placeholder="22CS104"
               />
             </div>
           </div>
@@ -297,15 +270,15 @@ export function CampusGateModal() {
               htmlFor="student-email-input"
               className="mb-1 block text-[11px] font-semibold text-[#535665]"
             >
-              College Email (.ac.in / .edu.in / .edu)
+              College Email (@sece.ac.in)
             </label>
             <input
               id="student-email-input"
               type="email"
               value={draftEmail}
               onChange={(e) => setDraftEmail(e.target.value)}
-              className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FC8019] focus:outline-none focus:ring-2 focus:ring-[#FC8019]/25"
-              placeholder={`student@${activeCampusObj.emailDomain}`}
+              className="w-full rounded-xl border border-[#ECE7E2] bg-white px-3 py-2 text-xs font-medium text-[#1B1E24] focus:border-[#FF5200] focus:outline-none focus:ring-2 focus:ring-[#FF5200]/25"
+              placeholder="name@sece.ac.in"
             />
           </div>
         </div>
@@ -325,7 +298,7 @@ export function CampusGateModal() {
             Cancel
           </Button>
           <Button type="submit" variant="primary">
-            Apply Gate & Verify ID
+            Apply Hostel &amp; Block
           </Button>
         </div>
       </form>
