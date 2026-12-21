@@ -31,16 +31,16 @@ interface FeaturedQuickAction {
 
 const FEATURED_PRESETS: FeaturedQuickAction[] = [
   {
-    label: "Hostel Gate Addresses",
+    label: "SECE Hostel Addresses",
     server: "food",
     tool: "get_addresses",
-    args: { campusId: "iitb" },
+    args: { campusId: "sece-coimbatore" },
   },
   {
     label: "Late-Night Biryani Search",
     server: "food",
     tool: "search_restaurants",
-    args: { query: "biryani", campusId: "iitb", openOnly: true },
+    args: { query: "biryani", campusId: "sece-coimbatore", openOnly: true },
   },
   {
     label: "Fetch High-AOV Pool Coupons",

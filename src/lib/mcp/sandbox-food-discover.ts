@@ -23,11 +23,12 @@ export function handleFoodDiscoverTool(
       const addresses = campusesToUse.flatMap((campus) =>
         campus.gates.map((gate) => ({
           addressId: gate.id,
-          label: `${campus.shortName} • ${gate.name}`,
+          label: `${campus.name} • ${gate.name}`,
           campusId: campus.id,
           campusName: campus.name,
           landmark: gate.landmark,
           hostelBlocks: gate.hostelBlocks,
+          blocks: campus.blocks,
           avgSoloWaitMinutes: gate.avgWaitMinutes,
           batchedGateWaitMinutes: gate.batchedWaitMinutes,
           activePoolsCount: gate.activePoolsCount,
@@ -38,7 +39,7 @@ export function handleFoodDiscoverTool(
       );
 
       return {
-        summary: `Resolved ${addresses.length} verified campus gate addresses.`,
+        summary: `Resolved ${addresses.length} verified Sri Eshwar College of Engineering hostel addresses (Blocks A–F).`,
         data: {
           addresses,
           defaultAddressId: addresses[0]?.addressId,
@@ -48,7 +49,7 @@ export function handleFoodDiscoverTool(
 
     case "search_restaurants": {
       const campusId =
-        typeof args.campusId === "string" ? args.campusId : "iitb";
+        typeof args.campusId === "string" ? args.campusId : "sece-coimbatore";
       const query =
         typeof args.query === "string" ? args.query.trim().toLowerCase() : "";
       const vegOnly = Boolean(args.vegOnly);
