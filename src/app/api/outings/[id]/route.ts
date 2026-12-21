@@ -14,18 +14,32 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-export async function GET(_request: NextRequest, context: RouteContext) {
+export async function GET(request: NextRequest, context: RouteContext) {
+  const auth = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    checkCsrf: false,
+    rateLimitKey: "outings:get",
+    rateLimitMax: 120,
+  });
+  if (!auth.ok) return auth.response;
+
   const { id } = await context.params;
   const outing = getOutingById(id);
 
   if (!outing) {
     return NextResponse.json(
       { error: `Outing "${id}" not found` },
-      { status: 404 }
+      { status: 404, headers: { "Cache-Control": "no-store, private" } }
     );
   }
 
-  return NextResponse.json({ outing }, { status: 200 });
+  return NextResponse.json(
+    { outing },
+    {
+      status: 200,
+      headers: { "Cache-Control": "no-store, private" },
+    }
+  );
 }
 
 export async function PATCH(request: NextRequest, context: RouteContext) {

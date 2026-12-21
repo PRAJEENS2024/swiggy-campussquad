@@ -5,6 +5,14 @@ import { requireAuth } from "@/lib/security/auth-guard";
 import { sanitizeText } from "@/lib/security/sanitize";
 
 export async function GET(request: NextRequest) {
+  const auth = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    checkCsrf: false,
+    rateLimitKey: "pools:list",
+    rateLimitMax: 120,
+  });
+  if (!auth.ok) return auth.response;
+
   const campusId = request.nextUrl.searchParams.get("campusId") ?? undefined;
   const gateId = request.nextUrl.searchParams.get("gateId") ?? undefined;
 
@@ -14,7 +22,10 @@ export async function GET(request: NextRequest) {
       count: pools.length,
       pools,
     },
-    { status: 200 }
+    {
+      status: 200,
+      headers: { "Cache-Control": "no-store, private" },
+    }
   );
 }
 

@@ -17,14 +17,22 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-export async function GET(_request: NextRequest, context: RouteContext) {
+export async function GET(request: NextRequest, context: RouteContext) {
+  const auth = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    checkCsrf: false,
+    rateLimitKey: "pools:get",
+    rateLimitMax: 120,
+  });
+  if (!auth.ok) return auth.response;
+
   const { id } = await context.params;
   const pool = getPoolById(id);
 
   if (!pool) {
     return NextResponse.json(
       { error: `Pool "${id}" not found` },
-      { status: 404 }
+      { status: 404, headers: { "Cache-Control": "no-store, private" } }
     );
   }
 
@@ -33,7 +41,10 @@ export async function GET(_request: NextRequest, context: RouteContext) {
       pool,
       paidStudentIds: getPaidStudentIds(id),
     },
-    { status: 200 }
+    {
+      status: 200,
+      headers: { "Cache-Control": "no-store, private" },
+    }
   );
 }
 
