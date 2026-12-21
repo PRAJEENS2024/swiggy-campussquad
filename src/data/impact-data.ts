@@ -53,7 +53,7 @@ export const ROLLOUT_PHASES: RolloutPhase[] = [
     timeline: "Weeks 1–4",
     title: "Single-Campus Controlled Gate Pilot",
     scope:
-      "Launch Hostel Pool-Drop & Squad Dineout at 1 residential campus (e.g., IIT Bombay / VIT) across 3 verified security gates with 8–10 partner kitchens.",
+      "Launch Hostel Pool-Drop & Squad Dineout exclusively at Sri Eshwar College of Engineering (Coimbatore) across Boys Hostel & Girls Hostel (Blocks A–F) with 8–10 partner kitchens.",
     estimatedBudgetINR: "₹1.85L",
     dependencies: [
       "Campus gate geo-fence pins & security bay signage",
@@ -71,10 +71,10 @@ export const ROLLOUT_PHASES: RolloutPhase[] = [
     timeline: "Months 2–3",
     title: "Tier-2 University Cluster Expansion (25 Campuses)",
     scope:
-      "Scale across high-density hostel belts (Vellore, Trichy, Pilani, Pune, Kota) with automated WhatsApp Squad Bot invites & Hostel Legend tier rewards.",
+      "Scale across high-density hostel belts starting from Coimbatore and neighboring Tamil Nadu engineering clusters with automated WhatsApp Squad Bot invites & Hostel Legend tier rewards.",
     estimatedBudgetINR: "₹14.5L",
     dependencies: [
-      "Automated .ac.in / .edu.in SSO verification pipeline",
+      "Automated @sece.ac.in / .ac.in SSO verification pipeline",
       "Swiggy Rider app labeled Squad Crate SOP rollout",
       "Regional Dineout merchant long-table inventory sync",
     ],

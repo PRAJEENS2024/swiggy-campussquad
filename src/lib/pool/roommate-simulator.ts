@@ -68,9 +68,10 @@ export function generateSimulatedRoommateJoin(
   const campus = CAMPUSES.find((c) => c.id === pool.campusId) ?? CAMPUSES[0];
   const gate =
     campus.gates.find((g) => g.id === pool.gateId) ?? campus.gates[0];
-  const hostelBlock =
+  const blockCode =
     gate.hostelBlocks[pool.participants.length % gate.hostelBlocks.length] ??
-    "Main Hostel";
+    "Block A";
+  const hostelBlock = `${gate.name} · ${blockCode}`;
 
   const restaurant =
     RESTAURANTS.find((r) => r.id === pool.restaurantId) ?? RESTAURANTS[0];

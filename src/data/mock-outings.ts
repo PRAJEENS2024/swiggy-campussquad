@@ -2,7 +2,7 @@ import { rankDineoutVenues } from "@/lib/dineout/venue-scorer";
 import type { SquadOutingSession } from "@/types/dineout";
 
 const blockBVenues = rankDineoutVenues({
-  campusId: "iitb",
+  campusId: "sece-coimbatore",
   partySize: 8,
   budgetPerHeadINR: 400,
   vegCount: 3,
@@ -11,7 +11,7 @@ const blockBVenues = rankDineoutVenues({
 });
 
 const clubDinnerVenues = rankDineoutVenues({
-  campusId: "vit",
+  campusId: "sece-coimbatore",
   partySize: 10,
   budgetPerHeadINR: 450,
   vegCount: 6,
@@ -20,7 +20,7 @@ const clubDinnerVenues = rankDineoutVenues({
 });
 
 const wingFarewellVenues = rankDineoutVenues({
-  campusId: "bits-pilani",
+  campusId: "sece-coimbatore",
   partySize: 6,
   budgetPerHeadINR: 350,
   vegCount: 3,
@@ -32,9 +32,9 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
   {
     id: "outing-block-b-bday",
     title: "Block B Birthday Treat",
-    campusId: "iitb",
-    gateId: "iitb-h10-gate",
-    gateName: "Hostel 10 & 11 Drop Point",
+    campusId: "sece-coimbatore",
+    gateId: "sece-boys-hostel",
+    gateName: "Boys Hostel · Block B",
     occasion: "Birthday Treat",
     vibe: "birthday-bash",
     rawPrompt:
@@ -52,7 +52,7 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
         id: "v-bb-1",
         studentId: "stu-arjun-24",
         studentName: "Arjun S.",
-        hostelBlock: "Hostel 10",
+        hostelBlock: "Boys Hostel · Block B",
         roomNumber: "214",
         dietaryTag: "non-veg",
         venueId: blockBVenues[0]?.restaurantId ?? "rest-social-table",
@@ -63,7 +63,7 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
         id: "v-bb-2",
         studentId: "stu-priya-11",
         studentName: "Priya N.",
-        hostelBlock: "Hostel 10",
+        hostelBlock: "Boys Hostel · Block B",
         roomNumber: "104",
         dietaryTag: "veg",
         venueId: blockBVenues[0]?.restaurantId ?? "rest-social-table",
@@ -74,7 +74,7 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
         id: "v-bb-3",
         studentId: "stu-samar-42",
         studentName: "Samar V.",
-        hostelBlock: "Hostel 11",
+        hostelBlock: "Boys Hostel · Block A",
         roomNumber: "311",
         dietaryTag: "non-veg",
         venueId: blockBVenues[1]?.restaurantId ?? "rest-ovenstory-pizza",
@@ -87,9 +87,9 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
   {
     id: "outing-coding-club-dinner",
     title: "Coding Club Post-Hackathon Dinner",
-    campusId: "vit",
-    gateId: "vit-mh-gate2",
-    gateName: "Men's Hostel Gate 2 (Q & R Block)",
+    campusId: "sece-coimbatore",
+    gateId: "sece-girls-hostel",
+    gateName: "Girls Hostel · Block C",
     occasion: "Club Dinner",
     vibe: "post-exam-treat",
     rawPrompt:
@@ -107,7 +107,7 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
         id: "v-cc-1",
         studentId: "stu-dev-12",
         studentName: "Devansh R.",
-        hostelBlock: "Q Block",
+        hostelBlock: "Girls Hostel · Block C",
         roomNumber: "618",
         dietaryTag: "non-veg",
         venueId: clubDinnerVenues[0]?.restaurantId ?? "rest-social-table",
@@ -118,7 +118,7 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
         id: "v-cc-2",
         studentId: "stu-tanya-14",
         studentName: "Tanya B.",
-        hostelBlock: "Q Block",
+        hostelBlock: "Girls Hostel · Block C",
         roomNumber: "501",
         dietaryTag: "veg",
         venueId: clubDinnerVenues[0]?.restaurantId ?? "rest-social-table",
@@ -131,9 +131,9 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
   {
     id: "outing-wing-farewell",
     title: "Wing Farewell Outing",
-    campusId: "bits-pilani",
-    gateId: "bits-rotunda-gate",
-    gateName: "Clock Tower / Rotunda Gate",
+    campusId: "sece-coimbatore",
+    gateId: "sece-girls-hostel",
+    gateName: "Girls Hostel · Block E",
     occasion: "Wing Farewell",
     vibe: "club-farewell",
     rawPrompt:
@@ -151,7 +151,7 @@ export const MOCK_OUTINGS: SquadOutingSession[] = [
         id: "v-wf-1",
         studentId: "stu-meera-02",
         studentName: "Meera K.",
-        hostelBlock: "Meera Bhawan",
+        hostelBlock: "Girls Hostel · Block E",
         roomNumber: "207",
         dietaryTag: "veg",
         venueId: wingFarewellVenues[0]?.restaurantId ?? "rest-ovenstory-pizza",

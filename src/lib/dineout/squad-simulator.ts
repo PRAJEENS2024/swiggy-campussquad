@@ -88,9 +88,10 @@ export function generateSimulatedSquadVotes(
       };
 
     const targetVenueId = i === 2 && shortlisted.length > 1 ? secondVenueId : topVenueId;
-    const hostelBlock =
+    const blockCode =
       gate.hostelBlocks[(outing.votes.length + i) % gate.hostelBlocks.length] ??
-      "Hostel 10";
+      "Block A";
+    const hostelBlock = `${gate.name} · ${blockCode}`;
 
     generated.push({
       id: `vote_sim_${Date.now().toString(36)}_${i}`,
