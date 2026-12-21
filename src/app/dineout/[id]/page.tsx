@@ -7,6 +7,7 @@ import { ArrowLeft, UtensilsCrossed } from "lucide-react";
 import { useOutingStore } from "@/context/OutingContext";
 import type { DineoutSlotOption } from "@/types/dineout";
 import { Button } from "@/components/ui/Button";
+import { ProtectedRouteGate } from "@/components/auth/ProtectedRouteGate";
 import { ConfirmedBookingPass } from "@/components/dineout/ConfirmedBookingPass";
 import { DineoutSlotPicker } from "@/components/dineout/DineoutSlotPicker";
 import { OutingRoomHeader } from "@/components/dineout/OutingRoomHeader";
@@ -41,6 +42,7 @@ export default function SquadOutingRoomPage() {
 
   if (!outing) {
     return (
+      <ProtectedRouteGate>
       <div className="mx-auto max-w-3xl px-4 py-12 text-center space-y-4">
         <UtensilsCrossed className="mx-auto h-10 w-10 text-[#FF5200]" />
         <h1 className="font-display text-2xl font-extrabold text-[#02060C]">
@@ -60,6 +62,7 @@ export default function SquadOutingRoomPage() {
           </Button>
         </Link>
       </div>
+      </ProtectedRouteGate>
     );
   }
 
@@ -69,6 +72,7 @@ export default function SquadOutingRoomPage() {
     ) ?? outing.shortlistedVenues[0];
 
   return (
+    <ProtectedRouteGate>
     <div className="relative z-10 mx-auto max-w-7xl space-y-6 px-4 pt-6 md:pt-8 pb-12 sm:px-6 lg:px-8">
       <OutingRoomHeader outing={outing} />
 
@@ -115,5 +119,6 @@ export default function SquadOutingRoomPage() {
         />
       )}
     </div>
+    </ProtectedRouteGate>
   );
 }

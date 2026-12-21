@@ -12,6 +12,7 @@ import {
 import { rankDineoutVenues } from "@/lib/dineout/venue-scorer";
 import type { ScoredDineoutVenue } from "@/types/dineout";
 import { Badge } from "@/components/ui/Badge";
+import { ProtectedRouteGate } from "@/components/auth/ProtectedRouteGate";
 import { ActiveOutingCard } from "@/components/dineout/ActiveOutingCard";
 import { DietaryAndBudgetBar } from "@/components/dineout/DietaryAndBudgetBar";
 import { LiveDineoutResultsGrid } from "@/components/dineout/LiveDineoutResultsGrid";
@@ -156,6 +157,7 @@ export default function SquadDineoutPage() {
   };
 
   return (
+    <ProtectedRouteGate>
     <div className="min-h-screen bg-[#FFF7F2]">
       {/* Seamless Full-Bleed #FF5200 Swiggy Orange Hero Header */}
       <section className="swiggy-hero-canvas relative overflow-hidden pt-6 pb-8 md:pt-8 md:pb-10 text-white">
@@ -241,5 +243,6 @@ export default function SquadDineoutPage() {
       />
       </div>
     </div>
+    </ProtectedRouteGate>
   );
 }

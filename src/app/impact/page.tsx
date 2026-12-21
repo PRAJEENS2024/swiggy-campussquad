@@ -13,6 +13,7 @@ import type { CampusEconomicsInput } from "@/types/impact";
 import { SwiggyDineoutLockup } from "@/components/brand/SwiggyLogo";
 import { FadeInUp } from "@/components/motion/MotionPrimitives";
 import { Button } from "@/components/ui/Button";
+import { ProtectedRouteGate } from "@/components/auth/ProtectedRouteGate";
 import { CampusAssumptionsPanel } from "@/components/impact/CampusAssumptionsPanel";
 import { CampusValidationInsightsCard } from "@/components/impact/CampusValidationInsightsCard";
 import { ExecutiveKpiStrip } from "@/components/impact/ExecutiveKpiStrip";
@@ -38,6 +39,7 @@ export default function ImpactPage() {
   );
 
   return (
+    <ProtectedRouteGate>
     <div className="min-h-screen bg-[#FFF7F2]">
       {/* Seamless Full-Bleed #FF5200 Swiggy Orange Executive Header */}
       <FadeInUp>
@@ -134,5 +136,6 @@ export default function ImpactPage() {
       />
       </div>
     </div>
+    </ProtectedRouteGate>
   );
 }

@@ -16,6 +16,7 @@ import { computePoolBillSplit } from "@/lib/pool/bill-splitter";
 import { cn, formatINR } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { ProtectedRouteGate } from "@/components/auth/ProtectedRouteGate";
 import { AiCouponOptimizerCard } from "@/components/pool/AiCouponOptimizerCard";
 import { GateBatchingImpactStrip } from "@/components/pool/GateBatchingImpactStrip";
 import { LiveGateDropTracker } from "@/components/pool/LiveGateDropTracker";
@@ -54,6 +55,7 @@ export default function PoolRoomPage() {
 
   if (!pool) {
     return (
+      <ProtectedRouteGate>
       <div className="mx-auto max-w-3xl px-4 py-12 text-center space-y-4">
         <PackageCheck className="mx-auto h-10 w-10 text-[#FF5200]" />
         <h1 className="font-display text-2xl font-extrabold text-[#02060C]">
@@ -73,6 +75,7 @@ export default function PoolRoomPage() {
           </Button>
         </Link>
       </div>
+      </ProtectedRouteGate>
     );
   }
 
@@ -82,6 +85,7 @@ export default function PoolRoomPage() {
   );
 
   return (
+    <ProtectedRouteGate>
     <div className="relative z-10 mx-auto max-w-7xl space-y-6 px-4 pt-6 md:pt-8 pb-36 sm:px-6 lg:px-8 lg:pb-12">
       {/* Room Header */}
       <PoolRoomHeader pool={pool} />
@@ -209,5 +213,6 @@ export default function PoolRoomPage() {
         onClose={() => setCheckoutOpen(false)}
       />
     </div>
+    </ProtectedRouteGate>
   );
 }

@@ -8,6 +8,7 @@ import { usePoolStore } from "@/context/PoolContext";
 import { SwiggyPinMark } from "@/components/brand/SwiggyLogo";
 import { StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
 import { Button } from "@/components/ui/Button";
+import { ProtectedRouteGate } from "@/components/auth/ProtectedRouteGate";
 import { CreatePoolModal } from "@/components/pool/CreatePoolModal";
 import { PoolDropCard } from "@/components/pool/PoolDropCard";
 import {
@@ -79,6 +80,7 @@ export default function PoolDropPage() {
   };
 
   return (
+    <ProtectedRouteGate>
     <div className="min-h-screen bg-[#FFF7F2]">
       {/* Seamless full-bleed #FF5200 Swiggy Orange Hub Hero Banner */}
       <section className="swiggy-hero-canvas relative overflow-hidden pt-6 pb-8 md:pt-8 md:pb-10 text-white">
@@ -201,5 +203,6 @@ export default function PoolDropPage() {
       />
       </div>
     </div>
+    </ProtectedRouteGate>
   );
 }

@@ -13,6 +13,7 @@ import {
   SwiggyDineoutLockup,
 } from "@/components/brand/SwiggyLogo";
 import { FadeInUp } from "@/components/motion/MotionPrimitives";
+import { ProtectedRouteGate } from "@/components/auth/ProtectedRouteGate";
 import { McpConnectionPanel } from "@/components/mcp/McpConnectionPanel";
 import { McpToolPlayground } from "@/components/mcp/McpToolPlayground";
 import { SecurityAuthStatusCard } from "@/components/security/SecurityAuthStatusCard";
@@ -46,6 +47,7 @@ export default async function McpPlaygroundPage({
   }
 
   return (
+    <ProtectedRouteGate>
     <div className="min-h-screen bg-[#FFF7F2]">
       {/* Seamless Full-Bleed #FF5200 Swiggy Orange MCP Hero Header */}
       <FadeInUp>
@@ -151,5 +153,6 @@ export default async function McpPlaygroundPage({
       <McpToolPlayground />
       </div>
     </div>
+    </ProtectedRouteGate>
   );
 }
