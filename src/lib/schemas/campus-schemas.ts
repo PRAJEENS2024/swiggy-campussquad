@@ -1,7 +1,11 @@
 import { z } from "zod";
+import { HOSTEL_BLOCKS } from "@/types/campus";
 
 const ACADEMIC_EMAIL_REGEX =
   /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(edu|ac\.in|edu\.in)$/i;
+
+export const hostelTypeSchema = z.enum(["boys", "girls"]);
+export const hostelBlockSchema = z.enum(HOSTEL_BLOCKS);
 
 export const studentVerificationSchema = z.object({
   name: z
@@ -15,19 +19,21 @@ export const studentVerificationSchema = z.object({
     .email("Enter a valid email address")
     .regex(
       ACADEMIC_EMAIL_REGEX,
-      "Use a verified college email ending in .ac.in, .edu.in, or .edu"
+      "Use a verified Sri Eshwar College of Engineering email (@sece.ac.in)"
     ),
   rollNumber: z
     .string()
     .trim()
     .min(4, "Enter a valid college roll / registration number")
     .max(24, "Roll number is too long"),
-  campusId: z.string().min(1, "Select your campus"),
-  gateId: z.string().min(1, "Select your nearest hostel gate"),
+  campusId: z.string().min(1, "Campus is required"),
+  hostelType: hostelTypeSchema.default("boys"),
+  blockCode: hostelBlockSchema.default("A"),
+  gateId: z.string().min(1, "Select Boys Hostel or Girls Hostel"),
   hostelBlock: z
     .string()
     .trim()
-    .min(2, "Select or enter your hostel block")
+    .min(2, "Select your hostel block (A–F)")
     .max(40, "Hostel block name is too long"),
 });
 
@@ -38,7 +44,7 @@ export const createPoolWindowSchema = z.object({
     .min(4, "Give your pool drop a clear title (min 4 chars)")
     .max(50, "Title must be 50 characters or fewer"),
   campusId: z.string().min(1, "Campus is required"),
-  gateId: z.string().min(1, "Hostel gate is required"),
+  gateId: z.string().min(1, "Hostel selection is required"),
   restaurantId: z.string().min(1, "Select a restaurant for this drop"),
   durationMinutes: z
     .number()
