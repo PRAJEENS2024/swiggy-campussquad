@@ -2,7 +2,9 @@
 
 import React, { useState } from "react";
 import {
+  Building2,
   CheckCircle2,
+  ChevronDown,
   Eye,
   EyeOff,
   Lock,
@@ -10,7 +12,13 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react";
-import { CAMPUSES } from "@/data/campuses";
+import {
+  HOSTEL_BLOCKS,
+  formatHostelDropPoint,
+  type HostelBlock,
+  type HostelType,
+} from "@/types/campus";
+import { SECE_CAMPUS } from "@/data/campuses";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { cn } from "@/lib/utils";
@@ -34,8 +42,8 @@ export function AuthFormPanel({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [campusId, setCampusId] = useState(CAMPUSES[0]?.id ?? "iit-bombay");
-  const [hostelBlock, setHostelBlock] = useState("Hostel 5");
+  const [hostelType, setHostelType] = useState<HostelType>("boys");
+  const [blockCode, setBlockCode] = useState<HostelBlock>("A");
   const [roomNumber, setRoomNumber] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -63,8 +71,8 @@ export function AuthFormPanel({
           name,
           email,
           password,
-          campusId,
-          hostelBlock,
+          campusId: SECE_CAMPUS.id,
+          hostelBlock: formatHostelDropPoint(hostelType, blockCode),
           roomNumber: roomNumber || undefined,
         });
         if (!res.ok) {
@@ -149,7 +157,7 @@ export function AuthFormPanel({
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@iitb.ac.in"
+              placeholder="name@sece.ac.in"
               className="w-full rounded-xl border border-[#02060C]/15 bg-white py-2.5 pl-10 pr-3.5 text-sm font-medium text-[#02060C] focus:border-[#FF5200] focus:outline-none"
             />
           </div>
@@ -209,35 +217,60 @@ export function AuthFormPanel({
               ))}
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div className="space-y-1">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#686B78]">
-                  Campus
-                </label>
-                <select
-                  value={campusId}
-                  onChange={(e) => setCampusId(e.target.value)}
-                  className="w-full rounded-xl border border-[#02060C]/15 bg-white px-3 py-2 text-xs font-semibold text-[#02060C] focus:border-[#FF5200] focus:outline-none"
-                >
-                  {CAMPUSES.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.shortName}
-                    </option>
-                  ))}
-                </select>
+            <div className="space-y-2.5">
+              <div className="rounded-xl border border-[#FF5200]/20 bg-[#FFF5EF] px-3 py-2 text-xs font-bold text-[#02060C] flex items-center gap-2">
+                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#FF5200]" />
+                <span className="truncate">{SECE_CAMPUS.name}</span>
               </div>
-              <div className="space-y-1">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#686B78]">
-                  Hostel Block
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={hostelBlock}
-                  onChange={(e) => setHostelBlock(e.target.value)}
-                  placeholder="Hostel 5"
-                  className="w-full rounded-xl border border-[#02060C]/15 bg-white px-3 py-2 text-xs font-semibold text-[#02060C] focus:border-[#FF5200] focus:outline-none"
-                />
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <label
+                    htmlFor="signup-hostel-select"
+                    className="text-[11px] font-bold uppercase tracking-wider text-[#686B78]"
+                  >
+                    Hostel
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="signup-hostel-select"
+                      value={hostelType}
+                      onChange={(e) =>
+                        setHostelType(e.target.value as HostelType)
+                      }
+                      className="w-full appearance-none rounded-xl border border-[#02060C]/15 bg-white py-2 pl-3 pr-8 text-xs font-semibold text-[#02060C] focus:border-[#FF5200] focus:outline-none cursor-pointer"
+                    >
+                      <option value="boys">Boys Hostel</option>
+                      <option value="girls">Girls Hostel</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#686B78]" />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <label
+                    htmlFor="signup-block-select"
+                    className="text-[11px] font-bold uppercase tracking-wider text-[#686B78]"
+                  >
+                    Block (A–F)
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="signup-block-select"
+                      value={blockCode}
+                      onChange={(e) =>
+                        setBlockCode(e.target.value as HostelBlock)
+                      }
+                      className="w-full appearance-none rounded-xl border border-[#02060C]/15 bg-white py-2 pl-3 pr-8 text-xs font-semibold text-[#02060C] focus:border-[#FF5200] focus:outline-none cursor-pointer"
+                    >
+                      {HOSTEL_BLOCKS.map((block) => (
+                        <option key={block} value={block}>
+                          Block {block}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#686B78]" />
+                  </div>
+                </div>
               </div>
             </div>
 

@@ -34,7 +34,7 @@ export const registerSchema = z.object({
         "Use a verified college email (.edu, .ac.in, .edu.in) or @swiggy.com.",
     }),
   password: strongPasswordSchema,
-  campusId: z.string().trim().min(2).max(60).default("iit-bombay"),
+  campusId: z.string().trim().min(2).max(60).default("sece-coimbatore"),
   hostelBlock: z
     .string()
     .trim()
