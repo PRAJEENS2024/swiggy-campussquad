@@ -21,11 +21,19 @@ interface FoodParticle {
   delay: number;
 }
 
+interface SparkleDroplet {
+  key: string;
+  dx: number;
+  dy: number;
+  isGold: boolean;
+}
+
 interface FoodBurst {
   id: number;
   x: number;
   y: number;
   items: FoodParticle[];
+  droplets: SparkleDroplet[];
 }
 
 function isInteractiveElement(target: EventTarget | null): boolean {
@@ -38,20 +46,22 @@ function isInteractiveElement(target: EventTarget | null): boolean {
 }
 
 function buildFoodParticles(burstId: number): FoodParticle[] {
-  // Scatter all 8 signature 3D food items + 1 bonus craving = 9 appetizing pieces
+  // 11 glossy 3D food items: all 8 signatures + 3 bonus favorites
   const pool: FoodKind3D[] = [
     ...FOOD_ITEMS_3D,
     FOOD_ITEMS_3D[burstId % FOOD_ITEMS_3D.length],
+    FOOD_ITEMS_3D[(burstId + 3) % FOOD_ITEMS_3D.length],
+    FOOD_ITEMS_3D[(burstId + 5) % FOOD_ITEMS_3D.length],
   ];
 
   return pool.map((kind, idx) => {
     const baseAngle = (idx * 360) / pool.length;
-    const jitterAngle = ((idx * 37) % 24) - 12;
+    const jitterAngle = ((idx * 31) % 22) - 11;
     const rad = ((baseAngle + jitterAngle) * Math.PI) / 180;
-    const distance = 78 + ((idx * 23) % 44);
+    const distance = 92 + ((idx * 29) % 52);
     const targetX = Math.cos(rad) * distance;
-    const upwardKick = -56 - ((idx * 17) % 34);
-    const gravityDrop = Math.sin(rad) * 48 + 72;
+    const upwardKick = -74 - ((idx * 19) % 44);
+    const gravityDrop = Math.sin(rad) * 56 + 96;
 
     return {
       key: `${burstId}-${kind}-${idx}`,
@@ -59,19 +69,32 @@ function buildFoodParticles(burstId: number): FoodParticle[] {
       targetX,
       peakY: upwardKick,
       endY: gravityDrop,
-      spinX: (idx % 2 === 0 ? 1 : -1) * (180 + (idx % 3) * 90),
-      spinY: (idx % 2 === 0 ? -1 : 1) * (200 + (idx % 2) * 140),
-      spinZ: (idx % 2 === 0 ? 1 : -1) * (120 + idx * 18),
-      size: 36 + (idx % 3) * 6,
-      delay: idx * 0.018,
+      spinX: (idx % 2 === 0 ? 1 : -1) * (240 + (idx % 3) * 110),
+      spinY: (idx % 2 === 0 ? -1 : 1) * (260 + (idx % 2) * 150),
+      spinZ: (idx % 2 === 0 ? 1 : -1) * (150 + idx * 22),
+      size: 38 + (idx % 3) * 7,
+      delay: idx * 0.014,
+    };
+  });
+}
+
+function buildDroplets(burstId: number): SparkleDroplet[] {
+  return Array.from({ length: 8 }, (_, idx) => {
+    const rad = ((idx * 45 + 22) * Math.PI) / 180;
+    const radius = idx % 2 === 0 ? 66 : 48;
+    return {
+      key: `${burstId}-drop-${idx}`,
+      dx: Math.cos(rad) * radius,
+      dy: Math.sin(rad) * radius - 14,
+      isGold: idx % 2 === 1,
     };
   });
 }
 
 /**
- * Global GPU-accelerated 3D Food Scatter Burst on double-click.
- * Bursts 9 glossy 3D food items (burger, fries, chocolate, pizza, donut,
- * ice cream, taco, biryani bowl) with outward scatter, 3D tumble, and gravity arc.
+ * True 3D perspective Double-Click Food Explosion at exact cursor coordinates.
+ * Renders dual angled 3D shockwave rings (rotateX 62deg), 11 tumbling 3D food items
+ * with parabolic gravity arcs + Z-pop scaling, and 8 sparkle droplets.
  */
 export function DoubleClick3DCursorFX() {
   const prefersReduced = useReducedMotion();
@@ -91,15 +114,16 @@ export function DoubleClick3DCursorFX() {
         x: event.clientX,
         y: event.clientY,
         items: buildFoodParticles(id),
+        droplets: buildDroplets(id),
       };
 
-      // Cap concurrent bursts cleanly at 3 for locked 60fps on rapid double-clicks
+      // Cap concurrent bursts cleanly at 3 for locked 60fps
       setBursts((prev) => [...prev.slice(-2), next]);
 
       const timer = window.setTimeout(() => {
         setBursts((prev) => prev.filter((b) => b.id !== id));
         activeTimers.delete(timer);
-      }, 1050);
+      }, 1150);
       activeTimers.add(timer);
     };
 
@@ -128,28 +152,50 @@ export function DoubleClick3DCursorFX() {
               position: "fixed",
               left: burst.x,
               top: burst.y,
-              perspective: "850px",
+              perspective: "900px",
+              transformStyle: "preserve-3d",
               transform: "translate(-50%, -50%)",
             }}
             className="h-0 w-0"
           >
-            {/* Subtle Swiggy #FF5200 3D Ripple Ring */}
+            {/* Dual Angled 3D Swiggy-Orange & Gold Shockwave Rings */}
             <motion.div
-              initial={{ opacity: 0.85, scale: 0.2, rotateX: 52 }}
-              animate={{ opacity: 0, scale: 2.2, rotateX: 52 }}
+              initial={{ opacity: 0.92, scale: 0.2, rotateX: 62, rotateZ: 0 }}
+              animate={{ opacity: 0, scale: 2.55, rotateX: 62, rotateZ: 80 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute -left-11 -top-11 h-22 w-22 rounded-full border-[3px] border-[#FF5200] shadow-[0_0_20px_rgba(255,82,0,0.45)]"
+              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute -left-12 -top-12 h-24 w-24 rounded-full border-[3.5px] border-[#FF5200] shadow-[0_0_26px_rgba(255,82,0,0.65)]"
             />
             <motion.div
-              initial={{ opacity: 0.6, scale: 0.15, rotateX: 52 }}
-              animate={{ opacity: 0, scale: 1.5, rotateX: 52 }}
+              initial={{ opacity: 0.85, scale: 0.14, rotateX: 62, rotateZ: 0 }}
+              animate={{ opacity: 0, scale: 1.9, rotateX: 62, rotateZ: -65 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.52, ease: "easeOut" }}
-              className="absolute -left-8 -top-8 h-16 w-16 rounded-full border-2 border-[#FFB703]"
+              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute -left-10 -top-10 h-20 w-20 rounded-full border-[2.5px] border-[#FFD166] shadow-[0_0_18px_rgba(255,209,102,0.55)]"
             />
 
-            {/* Scattered 3D Food Stickers with Spring Pop + 3D Spin + Gravity Arc */}
+            {/* 8 Subtle Swiggy Orange & Gold Sparkle Droplets */}
+            {burst.droplets.map((drop) => (
+              <motion.span
+                key={drop.key}
+                initial={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                animate={{
+                  opacity: [1, 0.95, 0],
+                  x: drop.dx,
+                  y: drop.dy,
+                  scale: [1, 0.85, 0.15],
+                }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
+                className={
+                  drop.isGold
+                    ? "absolute -left-1 -top-1 h-2 w-2 rounded-full bg-[#FFD166] shadow-[0_0_10px_#FFD166]"
+                    : "absolute -left-1.5 -top-1.5 h-2.5 w-2.5 rounded-full bg-[#FF5200] shadow-[0_0_12px_#FF5200]"
+                }
+              />
+            ))}
+
+            {/* 11 Tumbling 3D Food Items with Z-Pop + Parabolic Gravity Arc */}
             {burst.items.map((item) => (
               <motion.div
                 key={item.key}
@@ -164,18 +210,18 @@ export function DoubleClick3DCursorFX() {
                 }}
                 animate={{
                   opacity: [0, 1, 1, 0],
-                  x: [0, item.targetX * 0.55, item.targetX],
+                  x: [0, item.targetX * 0.56, item.targetX],
                   y: [0, item.peakY, item.endY],
-                  scale: [0, 1.15, 0.95, 0.72],
+                  scale: [0, 1.25, 0.85, 0.65],
                   rotateX: [0, item.spinX * 0.5, item.spinX],
                   rotateY: [0, item.spinY * 0.5, item.spinY],
                   rotateZ: [0, item.spinZ * 0.5, item.spinZ],
                 }}
                 exit={{ opacity: 0 }}
                 transition={{
-                  duration: 0.92,
+                  duration: 1.0,
                   delay: item.delay,
-                  times: [0, 0.25, 0.65, 1],
+                  times: [0, 0.24, 0.66, 1],
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{
