@@ -2,12 +2,18 @@ import type { NextRequest } from "next/server";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
-function normalizeHost(raw: string | null): string | null {
+function normalizeHost(raw: string | null | undefined): string | null {
   if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
   try {
-    return new URL(raw).host.toLowerCase();
+    return new URL(trimmed).host.toLowerCase();
   } catch {
-    return null;
+    try {
+      return new URL(`https://${trimmed}`).host.toLowerCase();
+    } catch {
+      return null;
+    }
   }
 }
 
@@ -17,8 +23,8 @@ export interface CsrfCheckResult {
 }
 
 /**
- * Validates Origin / Referer against the request host (and configured NEXT_PUBLIC_APP_URL)
- * for all state-changing HTTP methods.
+ * Validates Origin / Referer against the request host, Next.js origin,
+ * and Vercel / Netlify deployment URLs for all state-changing HTTP methods.
  */
 export function verifyCsrfOrigin(req: NextRequest): CsrfCheckResult {
   if (SAFE_METHODS.has(req.method.toUpperCase())) {
@@ -26,24 +32,33 @@ export function verifyCsrfOrigin(req: NextRequest): CsrfCheckResult {
   }
 
   const expectedHosts = new Set<string>();
-  const requestHost = req.headers.get("host")?.toLowerCase();
-  const forwardedHost = req.headers.get("x-forwarded-host")?.split(",")[0]?.trim().toLowerCase();
-  const configuredAppHost = normalizeHost(process.env.NEXT_PUBLIC_APP_URL ?? null);
+  const candidates = [
+    req.nextUrl.origin,
+    req.headers.get("host"),
+    req.headers.get("x-forwarded-host")?.split(",")[0]?.trim(),
+    process.env.NEXT_PUBLIC_APP_URL,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : null,
+    process.env.URL, // Netlify production URL
+    process.env.DEPLOY_PRIME_URL, // Netlify deploy preview URL
+  ];
 
-  if (requestHost) expectedHosts.add(requestHost);
-  if (forwardedHost) expectedHosts.add(forwardedHost);
-  if (configuredAppHost) expectedHosts.add(configuredAppHost);
+  for (const candidate of candidates) {
+    const normalized = normalizeHost(candidate);
+    if (normalized) expectedHosts.add(normalized);
+  }
 
   const originHeader = req.headers.get("origin");
   const refererHeader = req.headers.get("referer");
+  const secFetchSite = req.headers.get("sec-fetch-site");
 
-  // Allow non-browser server-to-server / curl calls only if explicitly no Origin & no Referer in dev;
-  // in production, require same-origin Fetch Metadata or Origin/Referer.
+  if (secFetchSite === "cross-site") {
+    return { ok: false, reason: "Cross-site request blocked." };
+  }
+
   if (!originHeader && !refererHeader) {
-    const secFetchSite = req.headers.get("sec-fetch-site");
-    if (secFetchSite === "cross-site") {
-      return { ok: false, reason: "Cross-site request blocked." };
-    }
     if (process.env.NODE_ENV !== "production") {
       return { ok: true };
     }
