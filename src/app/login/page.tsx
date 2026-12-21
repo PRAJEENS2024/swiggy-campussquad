@@ -1,18 +1,38 @@
 "use client";
 
-import React from "react";
-import { useRouter } from "next/navigation";
+import React, { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { sanitizeRedirectPath } from "@/lib/security/redirect";
 import {
   SwiggyBannerLogo,
   SwiggyBrandLockup,
 } from "@/components/brand/SwiggyLogo";
 import { AuthFormPanel } from "@/components/auth/AuthFormPanel";
 
-export default function LoginPage() {
+function LoginFormWithRedirect() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const safeNext = sanitizeRedirectPath(searchParams.get("next"), "/pool");
 
+  return (
+    <AuthFormPanel
+      mode="login"
+      onModeChange={(nextMode) => {
+        if (nextMode === "register") {
+          router.push(`/register?next=${encodeURIComponent(safeNext)}`);
+        }
+      }}
+      onSuccess={() => {
+        router.replace(safeNext);
+        router.refresh();
+      }}
+    />
+  );
+}
+
+export default function LoginPage() {
   return (
     <div className="min-h-[calc(100vh-4.5rem)] bg-[#FFF7F2]">
       {/* Seamless #FF5200 top band flowing directly from orange Navbar */}
@@ -44,7 +64,7 @@ export default function LoginPage() {
               <p className="text-sm text-white/90 leading-relaxed">
                 Enter your campus email and password to authenticate securely.
                 Every shared cart, vote, coupon checkout, and table booking is
-                protected by server-side RBAC.
+                protected by Web Crypto Edge middleware and server-side RBAC.
               </p>
             </div>
 
@@ -55,7 +75,7 @@ export default function LoginPage() {
               </p>
               <ul className="space-y-1 text-white/90 text-[11px]">
                 <li>• scrypt password hashing + timingSafeEqual</li>
-                <li>• AES-256-GCM + HMAC HttpOnly session cookies</li>
+                <li>• Web Crypto AES-256-GCM + HMAC HttpOnly cookies</li>
                 <li>• CSRF origin checks &amp; per-IP rate limiting</li>
               </ul>
             </div>
@@ -63,13 +83,13 @@ export default function LoginPage() {
 
           {/* Crisp White Form Panel */}
           <div className="p-6 sm:p-9 lg:col-span-7">
-            <AuthFormPanel
-              mode="login"
-              onModeChange={(next) => {
-                if (next === "register") router.push("/register");
-              }}
-              onSuccess={() => router.push("/")}
-            />
+            <Suspense
+              fallback={
+                <div className="h-64 rounded-2xl bg-[#FFF7F2] animate-pulse" />
+              }
+            >
+              <LoginFormWithRedirect />
+            </Suspense>
           </div>
         </div>
       </div>

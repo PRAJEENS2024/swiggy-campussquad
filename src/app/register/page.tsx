@@ -1,18 +1,38 @@
 "use client";
 
-import React from "react";
-import { useRouter } from "next/navigation";
+import React, { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { sanitizeRedirectPath } from "@/lib/security/redirect";
 import {
   SwiggyBannerLogo,
   SwiggyBrandLockup,
 } from "@/components/brand/SwiggyLogo";
 import { AuthFormPanel } from "@/components/auth/AuthFormPanel";
 
-export default function RegisterPage() {
+function RegisterFormWithRedirect() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const safeNext = sanitizeRedirectPath(searchParams.get("next"), "/pool");
 
+  return (
+    <AuthFormPanel
+      mode="register"
+      onModeChange={(nextMode) => {
+        if (nextMode === "login") {
+          router.push(`/login?next=${encodeURIComponent(safeNext)}`);
+        }
+      }}
+      onSuccess={() => {
+        router.replace(safeNext);
+        router.refresh();
+      }}
+    />
+  );
+}
+
+export default function RegisterPage() {
   return (
     <div className="min-h-[calc(100vh-4.5rem)] bg-[#FFF7F2]">
       {/* Seamless #FF5200 top band flowing directly from orange Navbar */}
@@ -43,8 +63,8 @@ export default function RegisterPage() {
               </h1>
               <p className="text-sm text-white/90 leading-relaxed">
                 New accounts automatically receive verified student perks,
-                ₹0-delivery Pool-Drop eligibility, and least-privilege RBAC
-                protection.
+                ₹0-delivery Pool-Drop eligibility, encrypted serverless session
+                persistence, and least-privilege RBAC protection.
               </p>
             </div>
 
@@ -71,13 +91,13 @@ export default function RegisterPage() {
 
           {/* Crisp White Form Panel */}
           <div className="p-6 sm:p-9 lg:col-span-7">
-            <AuthFormPanel
-              mode="register"
-              onModeChange={(next) => {
-                if (next === "login") router.push("/login");
-              }}
-              onSuccess={() => router.push("/")}
-            />
+            <Suspense
+              fallback={
+                <div className="h-64 rounded-2xl bg-[#FFF7F2] animate-pulse" />
+              }
+            >
+              <RegisterFormWithRedirect />
+            </Suspense>
           </div>
         </div>
       </div>
