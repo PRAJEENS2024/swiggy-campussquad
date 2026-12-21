@@ -120,17 +120,24 @@ export function ScrollDownFoodFX() {
   const prefersReduced = useReducedMotion();
   const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 32,
-    mass: 0.5,
+    stiffness: 150,
+    damping: 34,
+    mass: 0.6,
+    restDelta: 0.0005,
   });
 
   const scrollVelocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(scrollVelocity, {
-    stiffness: 240,
-    damping: 36,
+    stiffness: 190,
+    damping: 38,
+    mass: 0.65,
   });
-  const velocityShift = useTransform(smoothVelocity, [-1800, 0, 1800], [-1, 0, 1]);
+  const velocityShift = useTransform(
+    smoothVelocity,
+    [-2200, 0, 2200],
+    [-1, 0, 1],
+    { clamp: true }
+  );
 
   if (prefersReduced) return null;
 

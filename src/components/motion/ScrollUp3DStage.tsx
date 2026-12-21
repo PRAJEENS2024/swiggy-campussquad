@@ -15,9 +15,10 @@ interface ScrollUp3DStageProps {
 export function ScrollUp3DStage({ children }: ScrollUp3DStageProps) {
   const { scrollY, scrollYProgress } = useScroll();
   const smoothScaleX = useSpring(scrollYProgress, {
-    stiffness: 300,
-    damping: 36,
-    restDelta: 0.001,
+    stiffness: 220,
+    damping: 34,
+    mass: 0.5,
+    restDelta: 0.0005,
   });
 
   const lastYRef = useRef(0);
