@@ -5,6 +5,10 @@ const globalForSecrets = globalThis as unknown as {
   __swiggyEphemeralMcpKey?: string;
 };
 
+function isBuildPhase(): boolean {
+  return process.env.NEXT_PHASE === "phase-production-build";
+}
+
 function resolveSecret(
   envValue: string | undefined,
   globalSlot: "__swiggyEphemeralAuthKey" | "__swiggyEphemeralMcpKey",
@@ -15,17 +19,23 @@ function resolveSecret(
     return trimmed;
   }
 
-  if (process.env.NODE_ENV === "production") {
+  if (process.env.NODE_ENV === "production" && !isBuildPhase()) {
     throw new Error(
       `Missing required production secret: ${label} (must be at least 16 characters).`
     );
   }
 
-  // In local dev/build preview, generate a cryptographically secure ephemeral secret per process.
+  // During local dev or static Next.js build pre-rendering, generate a secure ephemeral key.
   if (!globalForSecrets[globalSlot]) {
     globalForSecrets[globalSlot] = crypto.randomBytes(32).toString("hex");
   }
   return globalForSecrets[globalSlot]!;
+}
+
+export function isProductionSecretConfigured(): boolean {
+  const auth = process.env.AUTH_SESSION_SECRET?.trim() ?? "";
+  const mcp = process.env.SWIGGY_MCP_SESSION_SECRET?.trim() ?? "";
+  return auth.length >= 16 || mcp.length >= 16;
 }
 
 export function getAuthEncryptionKey(): Buffer {
