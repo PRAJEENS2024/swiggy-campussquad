@@ -5,9 +5,11 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { EASE_PREMIUM } from "@/lib/motion/springs";
 import { cn } from "@/lib/utils";
 
 interface Tilt3DCardProps {
@@ -32,17 +34,19 @@ export function Tilt3DCard({
   disabled = false,
 }: Tilt3DCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
 
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
   const isHovered = useMotionValue(0);
 
-  const springConfig = { stiffness: 260, damping: 24, mass: 0.6 };
+  const springConfig = { stiffness: 200, damping: 28, mass: 0.7 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
-  const smoothHover = useSpring(isHovered, { stiffness: 220, damping: 25 });
+  const smoothHover = useSpring(isHovered, { stiffness: 200, damping: 28 });
 
-  const maxDeg = DEPTH_DEGREES[depth];
+  const maxDeg = prefersReduced || disabled ? 0 : DEPTH_DEGREES[depth];
+  void EASE_PREMIUM;
   const rotateX = useTransform(smoothY, [0, 1], [maxDeg, -maxDeg]);
   const rotateY = useTransform(smoothX, [0, 1], [-maxDeg, maxDeg]);
 

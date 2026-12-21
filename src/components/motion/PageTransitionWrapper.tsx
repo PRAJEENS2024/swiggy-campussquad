@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { EASE_PREMIUM } from "@/lib/motion/springs";
 import { FoodSticker3D, type FoodKind3D } from "./FoodIcons3D";
 
 const SWEEP_FOODS: Array<{
@@ -89,7 +90,7 @@ export function PageTransitionWrapper({
                 transition={{
                   duration: 0.46,
                   delay: item.delay,
-                  ease: [0.22, 1, 0.36, 1],
+                  ease: EASE_PREMIUM,
                 }}
                 style={{
                   position: "fixed",
@@ -114,7 +115,7 @@ export function PageTransitionWrapper({
         animate={
           prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }
         }
-        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.36, ease: EASE_PREMIUM }}
       >
         {children}
       </motion.div>
