@@ -53,10 +53,23 @@ const requiredFiles = [
   // Auth, Custom Brand Assets & 3D Food Motion System
   "public/assets/swiggy-logo-primary.jpg",
   "public/assets/swiggy-logo-alt.jpg",
+  "src/lib/auth/edge-token.ts",
+  "src/lib/auth/session.ts",
+  "src/lib/auth/user-store.ts",
+  "src/lib/security/redirect.ts",
+  "src/lib/security/csrf.ts",
+  "src/middleware.ts",
+  "src/components/auth/ProtectedRouteGate.tsx",
+  "src/lib/motion/springs.ts",
+  "src/components/motion/MotionRootProvider.tsx",
   "src/components/motion/FoodIcons3D.tsx",
   "src/components/motion/ScrollDownFoodFX.tsx",
   "src/components/motion/DoubleClick3DCursorFX.tsx",
   "src/components/motion/PageTransitionWrapper.tsx",
+
+  // Production Deployment Packaging
+  "vercel.json",
+  "netlify.toml",
 ];
 
 let failures = 0;
