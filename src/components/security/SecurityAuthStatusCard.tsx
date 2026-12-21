@@ -20,31 +20,31 @@ export function SecurityAuthStatusCard() {
   const controls = [
     {
       icon: KeyRound,
-      label: "Password Hashing",
+      label: "Password Hashing & Vault",
       value:
         securityPosture?.passwordHashing ??
-        "scrypt (16-byte salt + timingSafeEqual)",
+        "scrypt (16-byte salt) + encrypted HttpOnly vault",
     },
     {
       icon: Lock,
-      label: "Session Cookie",
+      label: "Web Crypto Edge Token",
       value:
         securityPosture?.sessionCookie ??
-        "AES-256-GCM + HMAC-SHA256 HttpOnly",
+        "AES-256-GCM + HMAC-SHA256 HttpOnly (Edge + Node)",
     },
     {
       icon: ShieldCheck,
-      label: "CSRF & Origin Guard",
+      label: "CSRF & Open-Redirect Guard",
       value:
         securityPosture?.csrfProtection ??
-        "Strict Origin/Referer check on mutations",
+        "Strict Origin/Referer check (Vercel/Netlify aware)",
     },
     {
       icon: Zap,
-      label: "Rate Limiting",
+      label: "Rate Limiting & No-Store",
       value:
         securityPosture?.rateLimiting ??
-        "Sliding-window 10/min auth, 60/min API",
+        "Sliding-window 10/min auth, 60/min API + no-store",
     },
   ];
 
@@ -57,11 +57,11 @@ export function SecurityAuthStatusCard() {
           </div>
           <div>
             <h2 className="font-display text-lg font-extrabold text-[#02060C]">
-              Security, Auth &amp; RBAC Posture
+              Web Crypto Auth Wall, RBAC &amp; Serverless Security
             </h2>
             <p className="text-xs text-[#686B78]">
-              Defense-in-depth protections enforced across pages, middleware,
-              and API handlers.
+              Strict landing-page-only public access. Every inner route and API
+              verifies cryptographic tokens at Edge &amp; Node layers.
             </p>
           </div>
         </div>
@@ -77,9 +77,9 @@ export function SecurityAuthStatusCard() {
               type="button"
               variant="primary"
               size="sm"
-              onClick={() => openAuthDrawer("login")}
+              onClick={() => openAuthDrawer("login", "/mcp")}
             >
-              Sign In / Test RBAC Roles
+              Sign In to Verify Session
             </Button>
           )}
         </div>
@@ -91,7 +91,7 @@ export function SecurityAuthStatusCard() {
           return (
             <div
               key={item.label}
-              className="rounded-2xl border border-[#02060C]/10 bg-[#F9F9FA] p-3.5 space-y-1.5"
+              className="rounded-2xl border border-[#02060C]/10 bg-[#FFF7F2] p-3.5 space-y-1.5"
             >
               <div className="flex items-center justify-between">
                 <Icon className="h-4 w-4 text-[#FF5200]" />
@@ -110,12 +110,14 @@ export function SecurityAuthStatusCard() {
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#02060C]/10 bg-[#FFF5EF] px-4 py-2.5 text-[11px] text-[#4B5563]">
         <span>
-          <strong className="text-[#02060C]">Headers Active:</strong> CSP ·
-          HSTS · X-Frame-Options: DENY · nosniff · Referrer-Policy ·
-          Permissions-Policy
+          <strong className="text-[#02060C]">Active Defenses:</strong> Edge
+          Web Crypto Auth Wall · CSP · HSTS · X-Frame-Options: DENY · nosniff ·
+          Referrer-Policy · Permissions-Policy
         </span>
         <span className="font-mono font-bold text-[#00A86B]">
-          Key Mode: {securityPosture?.secretMode ?? "csprng-verified"}
+          Edge Crypto:{" "}
+          {securityPosture?.edgeCryptoVerified !== false ? "VERIFIED" : "OFF"} ·{" "}
+          {securityPosture?.secretMode ?? "runtime-enforced"}
         </span>
       </div>
     </Card>
