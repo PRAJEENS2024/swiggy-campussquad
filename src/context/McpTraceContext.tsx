@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { useAuth } from "@/context/AuthContext";
 import type {
   McpAuthStatus,
   McpExecutionMode,
@@ -124,6 +125,7 @@ export function McpTraceProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const { isAuthenticated } = useAuth();
   const [traces, setTraces] = useState<McpTraceEntry[]>(INITIAL_SEED_TRACES);
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [isDrawerOpen, setIsDrawerOpenState] = useState<boolean>(false);
@@ -133,6 +135,7 @@ export function McpTraceProvider({
     useState<McpAuthStatus>(DEFAULT_AUTH_STATUS);
 
   const refreshAuthStatus = useCallback(async () => {
+    if (!isAuthenticated) return;
     try {
       const res = await fetch("/api/mcp/status", { cache: "no-store" });
       if (!res.ok) return;
@@ -141,11 +144,16 @@ export function McpTraceProvider({
     } catch {
       // Keep last known status if offline
     }
-  }, []);
+  }, [isAuthenticated]);
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      setAuthStatus(DEFAULT_AUTH_STATUS);
+      setIsDrawerOpenState(false);
+      return;
+    }
     void refreshAuthStatus();
-  }, [refreshAuthStatus]);
+  }, [isAuthenticated, refreshAuthStatus]);
 
   const setDrawerOpen = useCallback((open: boolean) => {
     setIsDrawerOpenState(open);

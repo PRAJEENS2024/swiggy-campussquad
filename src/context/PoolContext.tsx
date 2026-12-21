@@ -8,6 +8,7 @@ import React, {
   useState,
 } from "react";
 import { MOCK_POOLS } from "@/data/mock-pools";
+import { useAuth } from "@/context/AuthContext";
 import { useCampus } from "@/context/CampusContext";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
 import {
@@ -60,6 +61,7 @@ function upsertPoolInList(
 }
 
 export function PoolProvider({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuth();
   const { student } = useCampus();
   const { invokeTool } = useSwiggyMcp();
 
@@ -77,6 +79,7 @@ export function PoolProvider({ children }: { children: React.ReactNode }) {
   >({});
 
   const refreshPools = useCallback(async () => {
+    if (!isAuthenticated) return;
     setIsLoading(true);
     try {
       const res = await fetch("/api/pools", { cache: "no-store" });
@@ -88,11 +91,17 @@ export function PoolProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [isAuthenticated]);
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      setPaidStudentIdsByPool({});
+      setSyncStepsByPool({});
+      setCouponReportsByPool({});
+      return;
+    }
     void refreshPools();
-  }, [refreshPools]);
+  }, [isAuthenticated, refreshPools]);
 
   const getPool = useCallback(
     (poolId: string) => pools.find((p) => p.id === poolId),

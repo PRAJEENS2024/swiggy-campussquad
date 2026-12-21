@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import { MOCK_OUTINGS } from "@/data/mock-outings";
 import { RESTAURANTS } from "@/data/restaurants";
+import { useAuth } from "@/context/AuthContext";
 import { useCampus } from "@/context/CampusContext";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
 import { usePoolStore } from "@/context/PoolContext";
@@ -86,6 +87,7 @@ function upsertOutingInList(
 }
 
 export function OutingProvider({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuth();
   const { student, selectedCampus, selectedGate } = useCampus();
   const { invokeTool } = useSwiggyMcp();
   const { createNewPool, simulateRoommateJoin } = usePoolStore();
@@ -95,6 +97,7 @@ export function OutingProvider({ children }: { children: React.ReactNode }) {
   const [isBusyMcp, setIsBusyMcp] = useState<boolean>(false);
 
   const refreshOutings = useCallback(async () => {
+    if (!isAuthenticated) return;
     setIsLoading(true);
     try {
       const res = await fetch("/api/outings", { cache: "no-store" });
@@ -106,11 +109,12 @@ export function OutingProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [isAuthenticated]);
 
   useEffect(() => {
+    if (!isAuthenticated) return;
     void refreshOutings();
-  }, [refreshOutings]);
+  }, [isAuthenticated, refreshOutings]);
 
   const getOuting = useCallback(
     (outingId: string) => outings.find((o) => o.id === outingId),
