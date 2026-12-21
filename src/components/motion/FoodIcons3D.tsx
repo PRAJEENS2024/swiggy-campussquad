@@ -284,22 +284,49 @@ export function BiryaniBowl3D({ size = 48, className }: { size?: number; classNa
 }
 
 export function FoodSticker3D({ kind, size = 48, className }: FoodSticker3DProps) {
-  switch (kind) {
-    case "burger":
-      return <Burger3D size={size} className={className} />;
-    case "fries":
-      return <Fries3D size={size} className={className} />;
-    case "chocolate":
-      return <Chocolate3D size={size} className={className} />;
-    case "pizza":
-      return <Pizza3D size={size} className={className} />;
-    case "donut":
-      return <Donut3D size={size} className={className} />;
-    case "icecream":
-      return <IceCream3D size={size} className={className} />;
-    case "taco":
-      return <Taco3D size={size} className={className} />;
-    case "bowl":
-      return <BiryaniBowl3D size={size} className={className} />;
-  }
+  const renderSticker = () => {
+    switch (kind) {
+      case "burger":
+        return <Burger3D size={size} className={className} />;
+      case "fries":
+        return <Fries3D size={size} className={className} />;
+      case "chocolate":
+        return <Chocolate3D size={size} className={className} />;
+      case "pizza":
+        return <Pizza3D size={size} className={className} />;
+      case "donut":
+        return <Donut3D size={size} className={className} />;
+      case "icecream":
+        return <IceCream3D size={size} className={className} />;
+      case "taco":
+        return <Taco3D size={size} className={className} />;
+      case "bowl":
+        return <BiryaniBowl3D size={size} className={className} />;
+    }
+  };
+
+  return (
+    <span
+      className="relative inline-flex items-center justify-center"
+      style={{
+        width: size,
+        height: size,
+        transformStyle: "preserve-3d",
+      }}
+    >
+      {/* Ambient soft 3D contact halo giving sticker elevation */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle,rgba(255,214,153,0.45)_0%,rgba(255,82,0,0.14)_52%,rgba(255,82,0,0)_76%)] blur-[3px]"
+      />
+      <span className="relative" style={{ transform: "translateZ(6px)" }}>
+        {renderSticker()}
+      </span>
+      {/* Subtle top-left specular rim glint */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[18%] top-[14%] h-[22%] w-[26%] rounded-full bg-white/25 blur-[2px]"
+      />
+    </span>
+  );
 }
