@@ -12,6 +12,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { DoubleClick3DCursorFX } from "@/components/motion/DoubleClick3DCursorFX";
+import { MotionRootProvider } from "@/components/motion/MotionRootProvider";
 import { PageTransitionWrapper } from "@/components/motion/PageTransitionWrapper";
 import { ScrollDownFoodFX } from "@/components/motion/ScrollDownFoodFX";
 import { ScrollToTop3D } from "@/components/motion/ScrollToTop3D";
@@ -71,6 +72,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${plusJakartaSans.variable} min-h-screen bg-[#FFFFFF] font-sans text-[#02060C] antialiased overflow-x-hidden`}
       >
+        <MotionRootProvider>
         <ToastProvider>
           <AuthProvider>
             <McpTraceProvider>
@@ -102,6 +104,7 @@ export default function RootLayout({
             </McpTraceProvider>
           </AuthProvider>
         </ToastProvider>
+        </MotionRootProvider>
       </body>
     </html>
   );
