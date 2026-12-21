@@ -3,11 +3,23 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import { RESTAURANTS } from "@/data/restaurants";
 import { HOSTEL_CRAVINGS } from "@/components/brand/SwiggyHeroArtwork";
 import { CulinaryBanner } from "@/components/brand/CulinaryBanner";
 
 export function HostelCravingCarousel() {
+  const { isAuthenticated, openAuthDrawer } = useAuth();
+
+  const handleGatedClick = (
+    e: React.MouseEvent,
+    targetPath: string
+  ) => {
+    if (!isAuthenticated) {
+      e.preventDefault();
+      openAuthDrawer("login", targetPath);
+    }
+  };
   return (
     <section className="space-y-10">
       {/* "What's on your hostel mind?" Horizontal Carousel */}
@@ -24,20 +36,24 @@ export function HostelCravingCarousel() {
           </div>
           <Link
             href="/pool"
+            onClick={(e) => handleGatedClick(e, "/pool")}
             className="hidden sm:inline-flex items-center gap-1 text-xs font-extrabold text-[#FF5200] hover:underline whitespace-nowrap"
           >
-            See all pools
+            {isAuthenticated ? "See all pools" : "Sign in to join pools"}
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         <div className="no-scrollbar flex items-stretch gap-4 overflow-x-auto pb-2">
-          {HOSTEL_CRAVINGS.map((item) => (
-            <Link
-              key={item.id}
-              href={item.id === "dineout" ? "/dineout" : "/pool"}
-              className="group flex shrink-0 flex-col items-center gap-2 text-center w-24 sm:w-28"
-            >
+          {HOSTEL_CRAVINGS.map((item) => {
+            const dest = item.id === "dineout" ? "/dineout" : "/pool";
+            return (
+              <Link
+                key={item.id}
+                href={dest}
+                onClick={(e) => handleGatedClick(e, dest)}
+                className="group flex shrink-0 flex-col items-center gap-2 text-center w-24 sm:w-28"
+              >
               <div
                 className={`relative flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full border bg-gradient-to-br ${item.gradient} ${item.ring} shadow-sm transition group-hover:-translate-y-1 group-hover:shadow-md`}
               >
@@ -52,7 +68,8 @@ export function HostelCravingCarousel() {
                 {item.label}
               </span>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -91,6 +108,12 @@ export function HostelCravingCarousel() {
               <Link
                 key={restaurant.id}
                 href={restaurant.isDineoutPartner ? "/dineout" : "/pool"}
+                onClick={(e) =>
+                  handleGatedClick(
+                    e,
+                    restaurant.isDineoutPartner ? "/dineout" : "/pool"
+                  )
+                }
                 className="group overflow-hidden rounded-2xl border border-[#02060C]/10 bg-white transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="relative">

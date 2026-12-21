@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock, Flame, Radio, Users } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import { useCampus } from "@/context/CampusContext";
 import { usePoolStore } from "@/context/PoolContext";
 import { formatCountdown, formatINR } from "@/lib/utils";
@@ -10,16 +11,21 @@ import { Tilt3DCard } from "@/components/motion/Tilt3DCard";
 import { Badge } from "@/components/ui/Badge";
 
 export function LiveGateTicker() {
+  const { isAuthenticated } = useAuth();
   const { selectedCampus } = useCampus();
   const { pools } = usePoolStore();
   const [elapsedSec, setElapsedSec] = useState(0);
 
   useEffect(() => {
+    if (!isAuthenticated) return;
     const timer = window.setInterval(() => {
       setElapsedSec((prev) => prev + 1);
     }, 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isAuthenticated]);
+
+  // Strict Landing-Page-Only mode: hide private live hostel gate drops until signed in.
+  if (!isAuthenticated) return null;
 
   const campusPools = pools.filter(
     (pool) => pool.campusId === selectedCampus.id

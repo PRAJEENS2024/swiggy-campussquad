@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { RESTAURANTS } from "@/data/restaurants";
+import { useAuth } from "@/context/AuthContext";
 import { useCampus } from "@/context/CampusContext";
 import { useOutingStore } from "@/context/OutingContext";
 import { usePoolStore } from "@/context/PoolContext";
@@ -24,36 +25,50 @@ import {
 } from "@/components/brand/SwiggyHeroArtwork";
 
 export function HeroBanner() {
+  const { isAuthenticated, openAuthDrawer } = useAuth();
   const { selectedCampus, selectedGate, setGateModalOpen } = useCampus();
   const { pools } = usePoolStore();
   const { outings } = useOutingStore();
   const [query, setQuery] = useState("");
 
-  const activePoolsCount = pools.filter((p) => p.status !== "dispatched").length;
-  const activeOutingsCount = outings.length;
+  const activePoolsCount = isAuthenticated
+    ? pools.filter((p) => p.status !== "dispatched").length
+    : 0;
+  const activeOutingsCount = isAuthenticated ? outings.length : 0;
+
+  const handleFeatureClick = (e: React.MouseEvent, targetPath: string) => {
+    if (!isAuthenticated) {
+      e.preventDefault();
+      openAuthDrawer("login", targetPath);
+    }
+  };
 
   const trimmed = query.trim().toLowerCase();
 
   const searchResults = useMemo(() => {
     if (!trimmed) return null;
 
-    const matchedPools = pools
-      .filter(
-        (p) =>
-          p.title.toLowerCase().includes(trimmed) ||
-          p.restaurantName.toLowerCase().includes(trimmed) ||
-          p.gateName.toLowerCase().includes(trimmed)
-      )
-      .slice(0, 3);
+    const matchedPools = isAuthenticated
+      ? pools
+          .filter(
+            (p) =>
+              p.title.toLowerCase().includes(trimmed) ||
+              p.restaurantName.toLowerCase().includes(trimmed) ||
+              p.gateName.toLowerCase().includes(trimmed)
+          )
+          .slice(0, 3)
+      : [];
 
-    const matchedOutings = outings
-      .filter(
-        (o) =>
-          o.title.toLowerCase().includes(trimmed) ||
-          o.occasion.toLowerCase().includes(trimmed) ||
-          o.rawPrompt.toLowerCase().includes(trimmed)
-      )
-      .slice(0, 2);
+    const matchedOutings = isAuthenticated
+      ? outings
+          .filter(
+            (o) =>
+              o.title.toLowerCase().includes(trimmed) ||
+              o.occasion.toLowerCase().includes(trimmed) ||
+              o.rawPrompt.toLowerCase().includes(trimmed)
+          )
+          .slice(0, 2)
+      : [];
 
     const matchedRestaurants = RESTAURANTS.filter(
       (r) =>
@@ -63,7 +78,7 @@ export function HeroBanner() {
     ).slice(0, 4);
 
     return { matchedPools, matchedOutings, matchedRestaurants };
-  }, [trimmed, pools, outings]);
+  }, [trimmed, isAuthenticated, pools, outings]);
 
   const totalMatches = searchResults
     ? searchResults.matchedPools.length +
@@ -89,9 +104,9 @@ export function HeroBanner() {
             Order hostel cravings &amp; squad dineouts. Swiggy it!
           </h1>
           <p className="mt-3 text-sm sm:text-base font-medium text-white/90">
-            Batch orders at {selectedGate.name} for ₹0 delivery • Split bills
-            automatically • {activePoolsCount} live drops &amp;{" "}
-            {activeOutingsCount} squad polls
+            {isAuthenticated
+              ? `Batch orders at ${selectedGate.name} for ₹0 delivery • Split bills automatically • ${activePoolsCount} live drops & ${activeOutingsCount} squad polls`
+              : "Batch hostel orders for ₹0 delivery • Plan Squad Dineouts with AI • Sign in with your campus account to unlock live drops"}
           </p>
         </motion.div>
 
@@ -248,6 +263,7 @@ export function HeroBanner() {
           {/* Card 1: Hostel Pool-Drop */}
           <Link
             href="/pool"
+            onClick={(e) => handleFeatureClick(e, "/pool")}
             className="swiggy-bento-card group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-6"
           >
             <div>
@@ -275,6 +291,7 @@ export function HeroBanner() {
           {/* Card 2: Squad Dineout */}
           <Link
             href="/dineout"
+            onClick={(e) => handleFeatureClick(e, "/dineout")}
             className="swiggy-bento-card group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-6"
           >
             <div>
@@ -302,6 +319,7 @@ export function HeroBanner() {
           {/* Card 3: Swiggy MCP & Impact */}
           <Link
             href="/impact"
+            onClick={(e) => handleFeatureClick(e, "/impact")}
             className="swiggy-bento-card group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-6"
           >
             <div>
