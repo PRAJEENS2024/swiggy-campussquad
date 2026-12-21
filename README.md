@@ -193,3 +193,35 @@ src/
 
 - Keep this repository **private** in accordance with Swiggy **Food for Thought 2.0** competition guidelines.
 - Never commit `.env.local` or live OAuth tokens (`SWIGGY_MCP_AUTH_TOKEN`, `SWIGGY_MCP_SESSION_SECRET`). Live Swiggy MCP OAuth tokens are stored exclusively in AES-256-GCM encrypted `HttpOnly` server cookies.
+
+---
+
+## Production Security & Strict Auth Wall (Step 10)
+
+- **Public routes only:** `/`, `/login`, `/register`, `/api/health`, `/api/auth/login`, `/api/auth/register`, `/api/auth/logout`, `/api/auth/me`.
+- **Authenticated routes & APIs:** `/pool*`, `/dineout*`, `/impact*`, `/mcp*`, `/api/pools*`, `/api/outings*`, `/api/impact*`, `/api/mcp/*`, `/api/demo/reset`.
+- **Universal Web Crypto Auth Token (`src/lib/auth/edge-token.ts`):** AES-256-GCM + HMAC-SHA256 stateless token verified identically in Vercel Edge Middleware (`src/middleware.ts`) and Node.js API handlers (`requireAuth()`).
+- **Serverless Signup Persistence:** Newly registered accounts are hashed with `crypto.scrypt` (16-byte random salt, `timingSafeEqual` verification) and persisted both in memory and inside an encrypted `HttpOnly` backup cookie (`swiggy_reg_vault`) so accounts survive Vercel serverless cold starts.
+- **Hardened Defenses:** Open-redirect sanitizer (`sanitizeRedirectPath`), Vercel/Netlify-aware CSRF `Origin`/`Referer` verification, sliding-window per-IP rate limiting (`429` + `Retry-After`), `Cache-Control: no-store` on private responses, and strict CSP/HSTS/COOP security headers in `next.config.ts`.
+
+---
+
+## Vercel Production Deployment Guide (`bom1` Mumbai Region)
+
+1. Import this **private** GitHub repository in **Vercel** (`vercel.json` pre-configures `framework: "nextjs"`, `regions: ["bom1"]`, and immutable asset caching).
+2. In **Project Settings → Environment Variables** (Production & Preview), add:
+   ```bash
+   NEXT_PUBLIC_APP_URL=https://your-project.vercel.app
+   AUTH_SESSION_SECRET=<32+-char-random-hex>
+   SWIGGY_MCP_SESSION_SECRET=<32+-char-random-hex>
+   SWIGGY_MCP_FOOD_URL=https://mcp.swiggy.com/food
+   SWIGGY_MCP_DINEOUT_URL=https://mcp.swiggy.com/dineout
+   SWIGGY_MCP_MODE=sandbox
+   ```
+   Generate strong secrets locally with:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+3. Deploy — then verify `GET /api/health` returns `{ "status": "ok", "security": { "authWall": "enabled", "edgeCrypto": true, "envConfigured": true } }`.
+4. **Optional Netlify Fallback:** `netlify.toml` is included with `@netlify/plugin-nextjs`; configure the same environment variables in Netlify Site Settings.
+5. **Private Competition Submission Note:** Keep this repository **private** per Swiggy Food for Thought 2.0 rules, and never commit `.env.local` or real secrets.
