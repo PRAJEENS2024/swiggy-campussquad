@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { listOutings } from "@/lib/dineout/outing-store";
 import { calculateDineoutSquadEconomics } from "@/lib/impact/dineout-economics";
 import { calculateFoodPoolEconomics } from "@/lib/impact/food-economics";
@@ -7,8 +7,16 @@ import {
   DEFAULT_ECONOMICS_INPUT,
 } from "@/lib/impact/scale-projector";
 import { listPools } from "@/lib/pool/pool-store";
+import { requireAuth } from "@/lib/security/auth-guard";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const auth = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    checkCsrf: false,
+    rateLimitKey: "impact:summary",
+    rateLimitMax: 60,
+  });
+  if (!auth.ok) return auth.response;
   const pools = listPools();
   const outings = listOutings();
 
@@ -54,6 +62,9 @@ export async function GET() {
         projections,
       },
     },
-    { status: 200 }
+    {
+      status: 200,
+      headers: { "Cache-Control": "no-store, private" },
+    }
   );
 }

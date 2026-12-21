@@ -2,9 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { discoverSwiggyOAuth } from "@/lib/mcp/oauth-discovery";
 import { createSignedOAuthState, generatePkcePair } from "@/lib/mcp/pkce";
 import { setPendingPkceState } from "@/lib/mcp/session";
+import { requireAuth } from "@/lib/security/auth-guard";
 import type { McpServerKey } from "@/types/mcp";
 
 export async function GET(request: NextRequest) {
+  const auth = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    checkCsrf: false,
+    rateLimitKey: "mcp:oauth_start",
+    rateLimitMax: 20,
+  });
+  if (!auth.ok) return auth.response;
   const serverParam = request.nextUrl.searchParams.get("server");
   const server: McpServerKey =
     serverParam === "dineout" ? "dineout" : "food";

@@ -4,9 +4,17 @@ import {
   getToolsForServer,
   getToolsGroupedByStage,
 } from "@/lib/mcp/registry";
+import { requireAuth } from "@/lib/security/auth-guard";
 import type { McpServerKey } from "@/types/mcp";
 
 export async function GET(request: NextRequest) {
+  const auth = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    checkCsrf: false,
+    rateLimitKey: "mcp:tools",
+    rateLimitMax: 120,
+  });
+  if (!auth.ok) return auth.response;
   const serverParam = request.nextUrl.searchParams.get("server");
 
   if (serverParam && serverParam !== "food" && serverParam !== "dineout") {
@@ -28,6 +36,9 @@ export async function GET(request: NextRequest) {
       tools,
       byStage: getToolsGroupedByStage(server),
     },
-    { status: 200 }
+    {
+      status: 200,
+      headers: { "Cache-Control": "no-store, private" },
+    }
   );
 }

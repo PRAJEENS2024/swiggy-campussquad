@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { invokeSwiggyMcpTool } from "@/lib/mcp/router";
-import { enforceCsrfAndRateLimit, requireAuth } from "@/lib/security/auth-guard";
+import { requireAuth } from "@/lib/security/auth-guard";
 
 const WRITE_MCP_TOOLS = new Set([
   "update_food_cart",
@@ -19,14 +19,14 @@ const invokePayloadSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  const preflight = enforceCsrfAndRateLimit(
-    request,
-    "mcp:invoke",
-    60,
-    60_000,
-    true
-  );
-  if (preflight) return preflight;
+  // All MCP tool calls (read & write) require an authenticated session.
+  const auth = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    checkCsrf: true,
+    rateLimitKey: "mcp:invoke",
+    rateLimitMax: 60,
+  });
+  if (!auth.ok) return auth.response;
 
   let body: unknown;
   try {
@@ -61,16 +61,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Gate mutating Swiggy MCP tools behind an authenticated session.
-  if (WRITE_MCP_TOOLS.has(parsed.data.tool)) {
-    const auth = await requireAuth(request, {
-      roles: ["student", "captain", "admin"],
-      checkCsrf: false, // Already validated above
-      rateLimitKey: "mcp:write",
-      rateLimitMax: 45,
-    });
-    if (!auth.ok) return auth.response;
-  }
+  // Write tools verified above via requireAuth; keep explicit set for audit transparency.
+  void WRITE_MCP_TOOLS.has(parsed.data.tool);
 
   const result = await invokeSwiggyMcpTool({
     server: parsed.data.server,
@@ -81,5 +73,6 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json(result, {
     status: result.ok ? 200 : 422,
+    headers: { "Cache-Control": "no-store, private" },
   });
 }

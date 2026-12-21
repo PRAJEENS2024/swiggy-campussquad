@@ -1,9 +1,17 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getServerEndpointUrl, getToolsForServer } from "@/lib/mcp/registry";
 import { getMcpSession, resolveLiveAccessToken } from "@/lib/mcp/session";
+import { requireAuth } from "@/lib/security/auth-guard";
 import type { McpAuthStatus } from "@/types/mcp";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const authGuard = await requireAuth(request, {
+    roles: ["student", "captain", "admin"],
+    checkCsrf: false,
+    rateLimitKey: "mcp:status",
+    rateLimitMax: 120,
+  });
+  if (!authGuard.ok) return authGuard.response;
   const auth = await resolveLiveAccessToken();
   const session = await getMcpSession();
 
@@ -39,5 +47,8 @@ export async function GET() {
     sessionExpired: auth.expired,
   };
 
-  return NextResponse.json(statusPayload, { status: 200 });
+  return NextResponse.json(statusPayload, {
+    status: 200,
+    headers: { "Cache-Control": "no-store, private" },
+  });
 }
