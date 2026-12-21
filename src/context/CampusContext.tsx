@@ -1,13 +1,22 @@
 "use client";
 
 import React, { createContext, useContext, useMemo, useState } from "react";
-import { CAMPUSES, DEFAULT_VERIFIED_STUDENT } from "@/data/campuses";
+import {
+  CAMPUSES,
+  DEFAULT_VERIFIED_STUDENT,
+  SECE_BOYS_HOSTEL_ID,
+  SECE_CAMPUS,
+  SECE_GIRLS_HOSTEL_ID,
+} from "@/data/campuses";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
-import type {
-  Campus,
-  HostelGate,
-  McpExecutionMode,
-  VerifiedStudent,
+import {
+  formatHostelDropPoint,
+  type Campus,
+  type HostelBlock,
+  type HostelGate,
+  type HostelType,
+  type McpExecutionMode,
+  type VerifiedStudent,
 } from "@/types/campus";
 import type { McpToolCallTrace } from "@/types/mcp";
 
@@ -15,12 +24,22 @@ interface CampusContextValue {
   campuses: Campus[];
   selectedCampus: Campus;
   selectedGate: HostelGate;
+  selectedHostel: HostelType;
+  selectedBlock: HostelBlock;
+  dropPointLabel: string;
   student: VerifiedStudent;
   mcpMode: McpExecutionMode;
   mcpTraces: McpToolCallTrace[];
   isGateModalOpen: boolean;
   isMcpDrawerOpen: boolean;
-  selectCampusAndGate: (campusId: string, gateId?: string, hostelBlock?: string) => void;
+  selectHostelAndBlock: (hostel: HostelType, block: HostelBlock) => void;
+  setSelectedHostel: (hostel: HostelType) => void;
+  setSelectedBlock: (block: HostelBlock) => void;
+  selectCampusAndGate: (
+    campusId: string,
+    gateId?: string,
+    hostelBlock?: string
+  ) => void;
   updateStudentIdentity: (updates: Partial<VerifiedStudent>) => void;
   setMcpMode: (mode: McpExecutionMode) => void;
   toggleMcpMode: () => void;
@@ -42,13 +61,14 @@ const INITIAL_TRACES: McpToolCallTrace[] = [
     startedAtIso: "2026-12-16T14:40:02.000Z",
     latencyMs: 118,
     requestPayload: {
-      campusId: "iitb",
-      gateHint: "Hostel 10 & 11 Drop Point",
+      campusId: "sece-coimbatore",
+      gateHint: "Boys Hostel · Block A",
     },
-    responseSummary: "Resolved 3 verified campus hostel drop gates for IIT Bombay.",
+    responseSummary:
+      "Resolved Boys Hostel & Girls Hostel (Blocks A–F) for Sri Eshwar College of Engineering.",
     responsePayload: {
-      verifiedGateId: "iitb-h10-gate",
-      deliveryNote: "Batched crate drop at Hostel 10 security bay",
+      verifiedGateId: SECE_BOYS_HOSTEL_ID,
+      deliveryNote: "Batched crate drop at SECE Boys Hostel · Block A",
     },
   },
   {
@@ -65,7 +85,8 @@ const INITIAL_TRACES: McpToolCallTrace[] = [
       cartTotalINR: 655,
       studentRewardsActive: true,
     },
-    responseSummary: "Applied HOSTELNIGHT50 (-₹110) + Student Rewards zero-fee batching.",
+    responseSummary:
+      "Applied HOSTELNIGHT50 (-₹110) + Student Rewards zero-fee batching.",
     responsePayload: {
       couponCode: "HOSTELNIGHT50",
       discountINR: 110,
@@ -76,6 +97,14 @@ const INITIAL_TRACES: McpToolCallTrace[] = [
 
 const CampusContext = createContext<CampusContextValue | undefined>(undefined);
 
+function resolveHostelFromGateId(gateId?: string): HostelType {
+  return gateId === SECE_GIRLS_HOSTEL_ID ? "girls" : "boys";
+}
+
+function resolveGateId(hostel: HostelType): string {
+  return hostel === "girls" ? SECE_GIRLS_HOSTEL_ID : SECE_BOYS_HOSTEL_ID;
+}
+
 export function CampusProvider({ children }: { children: React.ReactNode }) {
   const {
     mode: mcpMode,
@@ -84,84 +113,118 @@ export function CampusProvider({ children }: { children: React.ReactNode }) {
     isDrawerOpen: isMcpDrawerOpen,
     setDrawerOpen: setMcpDrawerOpen,
   } = useSwiggyMcp();
-  const [selectedCampusId, setSelectedCampusId] = useState<string>(CAMPUSES[0].id);
-  const [selectedGateId, setSelectedGateId] = useState<string>(CAMPUSES[0].gates[0].id);
-  const [student, setStudent] = useState<VerifiedStudent>(DEFAULT_VERIFIED_STUDENT);
+
+  // Single exclusive campus: Sri Eshwar College of Engineering
+  const selectedCampus = SECE_CAMPUS;
+
+  const [selectedHostel, setSelectedHostelState] = useState<HostelType>("boys");
+  const [selectedBlock, setSelectedBlockState] = useState<HostelBlock>("A");
+  const [student, setStudent] = useState<VerifiedStudent>(
+    DEFAULT_VERIFIED_STUDENT
+  );
   const [mcpTraces, setMcpTraces] = useState<McpToolCallTrace[]>(INITIAL_TRACES);
   const [isGateModalOpen, setGateModalOpen] = useState<boolean>(false);
 
-  const selectedCampus = useMemo(
-    () => CAMPUSES.find((c) => c.id === selectedCampusId) ?? CAMPUSES[0],
-    [selectedCampusId]
-  );
-
   const selectedGate = useMemo(
     () =>
-      selectedCampus.gates.find((g) => g.id === selectedGateId) ??
+      selectedCampus.gates.find((g) => g.id === resolveGateId(selectedHostel)) ??
       selectedCampus.gates[0],
-    [selectedCampus, selectedGateId]
+    [selectedCampus, selectedHostel]
   );
 
-  const selectCampusAndGate = (
-    campusId: string,
-    gateId?: string,
-    hostelBlock?: string
-  ) => {
-    const campus = CAMPUSES.find((c) => c.id === campusId) ?? CAMPUSES[0];
-    const gate =
-      (gateId ? campus.gates.find((g) => g.id === gateId) : undefined) ??
-      campus.gates[0];
+  const dropPointLabel = useMemo(
+    () => formatHostelDropPoint(selectedHostel, selectedBlock),
+    [selectedHostel, selectedBlock]
+  );
 
-    setSelectedCampusId(campus.id);
-    setSelectedGateId(gate.id);
+  const selectHostelAndBlock = (hostel: HostelType, block: HostelBlock) => {
+    const gateId = resolveGateId(hostel);
+    const label = formatHostelDropPoint(hostel, block);
+    setSelectedHostelState(hostel);
+    setSelectedBlockState(block);
     setStudent((prev) => ({
       ...prev,
-      campusId: campus.id,
-      gateId: gate.id,
-      hostelBlock: hostelBlock ?? gate.hostelBlocks[0] ?? prev.hostelBlock,
+      campusId: SECE_CAMPUS.id,
+      gateId,
+      hostelType: hostel,
+      blockCode: block,
+      hostelBlock: label,
     }));
   };
 
+  const setSelectedHostel = (hostel: HostelType) => {
+    selectHostelAndBlock(hostel, selectedBlock);
+  };
+
+  const setSelectedBlock = (block: HostelBlock) => {
+    selectHostelAndBlock(selectedHostel, block);
+  };
+
+  const selectCampusAndGate = (
+    _campusId: string,
+    gateId?: string,
+    hostelBlock?: string
+  ) => {
+    const hostel = resolveHostelFromGateId(gateId);
+    const matchedBlock = hostelBlock?.match(/([A-F])$/i)?.[1]?.toUpperCase();
+    const block =
+      matchedBlock &&
+      ["A", "B", "C", "D", "E", "F"].includes(matchedBlock)
+        ? (matchedBlock as HostelBlock)
+        : selectedBlock;
+    selectHostelAndBlock(hostel, block);
+  };
+
   const updateStudentIdentity = (updates: Partial<VerifiedStudent>) => {
-    setStudent((prev) => ({ ...prev, ...updates }));
+    setStudent((prev) => ({
+      ...prev,
+      ...updates,
+      campusId: SECE_CAMPUS.id,
+    }));
   };
 
   const addMcpTrace = (trace: McpToolCallTrace) => {
-    setMcpTraces((prev) => [trace, ...prev].slice(0, 50));
+    setMcpTraces((prev) => [trace, ...prev].slice(0, 25));
   };
 
-  const clearMcpTraces = () => {
-    setMcpTraces([]);
-  };
-
-  const value: CampusContextValue = {
-    campuses: CAMPUSES,
-    selectedCampus,
-    selectedGate,
-    student,
-    mcpMode,
-    mcpTraces,
-    isGateModalOpen,
-    isMcpDrawerOpen,
-    selectCampusAndGate,
-    updateStudentIdentity,
-    setMcpMode,
-    toggleMcpMode,
-    addMcpTrace,
-    clearMcpTraces,
-    setGateModalOpen,
-    setMcpDrawerOpen,
-  };
+  const clearMcpTraces = () => setMcpTraces([]);
 
   return (
-    <CampusContext.Provider value={value}>{children}</CampusContext.Provider>
+    <CampusContext.Provider
+      value={{
+        campuses: CAMPUSES,
+        selectedCampus,
+        selectedGate,
+        selectedHostel,
+        selectedBlock,
+        dropPointLabel,
+        student,
+        mcpMode,
+        mcpTraces,
+        isGateModalOpen,
+        isMcpDrawerOpen,
+        selectHostelAndBlock,
+        setSelectedHostel,
+        setSelectedBlock,
+        selectCampusAndGate,
+        updateStudentIdentity,
+        setMcpMode,
+        toggleMcpMode,
+        addMcpTrace,
+        clearMcpTraces,
+        setGateModalOpen,
+        setMcpDrawerOpen,
+      }}
+    >
+      {children}
+    </CampusContext.Provider>
   );
 }
 
 export function useCampus(): CampusContextValue {
   const ctx = useContext(CampusContext);
   if (!ctx) {
-    throw new Error("useCampus must be used within a CampusProvider");
+    throw new Error("useCampus must be used inside CampusProvider");
   }
   return ctx;
 }
