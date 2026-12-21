@@ -8,6 +8,8 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { useRouter } from "next/navigation";
+import { sanitizeRedirectPath } from "@/lib/security/redirect";
 import type { AuthUser, UserRole } from "@/types/auth";
 
 export interface SecurityPostureInfo {
@@ -17,6 +19,7 @@ export interface SecurityPostureInfo {
   rateLimiting: string;
   rbacRoles: string[];
   secretMode: string;
+  edgeCryptoVerified?: boolean;
 }
 
 export interface RegisterPayload {
@@ -41,7 +44,8 @@ interface AuthContextValue {
   securityPosture: SecurityPostureInfo | null;
   isAuthDrawerOpen: boolean;
   authDrawerMode: "login" | "register";
-  openAuthDrawer: (mode?: "login" | "register") => void;
+  pendingRedirectPath: string | null;
+  openAuthDrawer: (mode?: "login" | "register", nextPath?: string) => void;
   closeAuthDrawer: () => void;
   setAuthDrawerMode: (mode: "login" | "register") => void;
   login: (email: string, password: string) => Promise<AuthResult>;
@@ -54,6 +58,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [securityPosture, setSecurityPosture] =
     useState<SecurityPostureInfo | null>(null);
@@ -61,6 +66,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
   const [authDrawerMode, setAuthDrawerMode] = useState<"login" | "register">(
     "login"
+  );
+  const [pendingRedirectPath, setPendingRedirectPath] = useState<string | null>(
+    null
   );
 
   const refreshSession = useCallback(async () => {
@@ -110,17 +118,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!res.ok || !data.user) {
           return {
             ok: false,
-            error: data.error ?? "Invalid email or password.",
+            error: data.error ?? "Invalid email or password",
           };
         }
         setUser(data.user);
         setIsAuthDrawerOpen(false);
+        void refreshSession();
+        if (pendingRedirectPath) {
+          const safeTarget = sanitizeRedirectPath(pendingRedirectPath, "/pool");
+          setPendingRedirectPath(null);
+          router.push(safeTarget);
+        }
         return { ok: true };
       } catch {
         return { ok: false, error: "Network error while signing in." };
       }
     },
-    []
+    [pendingRedirectPath, refreshSession, router]
   );
 
   const register = useCallback(
@@ -144,12 +158,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         setUser(data.user);
         setIsAuthDrawerOpen(false);
+        void refreshSession();
+        if (pendingRedirectPath) {
+          const safeTarget = sanitizeRedirectPath(pendingRedirectPath, "/pool");
+          setPendingRedirectPath(null);
+          router.push(safeTarget);
+        }
         return { ok: true };
       } catch {
         return { ok: false, error: "Network error while creating account." };
       }
     },
-    []
+    [pendingRedirectPath, refreshSession, router]
   );
 
   const logout = useCallback(async () => {
@@ -160,16 +180,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
     } finally {
       setUser(null);
+      setPendingRedirectPath(null);
+      setIsAuthDrawerOpen(false);
+      router.push("/");
+      router.refresh();
     }
-  }, []);
+  }, [router]);
 
-  const openAuthDrawer = useCallback((mode: "login" | "register" = "login") => {
-    setAuthDrawerMode(mode);
-    setIsAuthDrawerOpen(true);
-  }, []);
+  const openAuthDrawer = useCallback(
+    (mode: "login" | "register" = "login", nextPath?: string) => {
+      setAuthDrawerMode(mode);
+      setPendingRedirectPath(
+        nextPath ? sanitizeRedirectPath(nextPath, "/pool") : null
+      );
+      setIsAuthDrawerOpen(true);
+    },
+    []
+  );
 
   const closeAuthDrawer = useCallback(() => {
     setIsAuthDrawerOpen(false);
+    setPendingRedirectPath(null);
   }, []);
 
   const hasRole = useCallback(
@@ -186,6 +217,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       securityPosture,
       isAuthDrawerOpen,
       authDrawerMode,
+      pendingRedirectPath,
       openAuthDrawer,
       closeAuthDrawer,
       setAuthDrawerMode,
@@ -201,6 +233,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       securityPosture,
       isAuthDrawerOpen,
       authDrawerMode,
+      pendingRedirectPath,
       openAuthDrawer,
       closeAuthDrawer,
       login,
