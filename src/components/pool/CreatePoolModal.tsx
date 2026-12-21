@@ -3,13 +3,26 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  Building2,
   CheckCircle2,
+  ChevronDown,
   Clock,
   MapPin,
   Search,
   Sparkles,
   Star,
 } from "lucide-react";
+import {
+  HOSTEL_BLOCKS,
+  formatHostelDropPoint,
+  type HostelBlock,
+  type HostelType,
+} from "@/types/campus";
+import {
+  SECE_BOYS_HOSTEL_ID,
+  SECE_CAMPUS,
+  SECE_GIRLS_HOSTEL_ID,
+} from "@/data/campuses";
 import { RESTAURANTS } from "@/data/restaurants";
 import { useCampus } from "@/context/CampusContext";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
@@ -43,12 +56,14 @@ const VIBES = [
 
 export function CreatePoolModal({ isOpen, onClose }: CreatePoolModalProps) {
   const router = useRouter();
-  const { selectedCampus, selectedGate, student } = useCampus();
+  const { selectedCampus, selectedHostel, selectedBlock, student } =
+    useCampus();
   const { invokeTool } = useSwiggyMcp();
   const { createNewPool } = usePoolStore();
 
   const [title, setTitle] = useState("Midnight Hostel Biryani Drop");
-  const [gateId, setGateId] = useState(selectedGate.id);
+  const [hostelType, setHostelType] = useState<HostelType>(selectedHostel);
+  const [blockCode, setBlockCode] = useState<HostelBlock>(selectedBlock);
   const [durationMinutes, setDurationMinutes] = useState<number>(15);
   const [vibeTag, setVibeTag] =
     useState<(typeof VIBES)[number]>("Late-Night Study");
@@ -72,10 +87,11 @@ export function CreatePoolModal({ isOpen, onClose }: CreatePoolModalProps) {
 
   useEffect(() => {
     if (isOpen) {
-      setGateId(selectedGate.id);
+      setHostelType(selectedHostel);
+      setBlockCode(selectedBlock);
       setErrorMsg(null);
     }
-  }, [isOpen, selectedGate.id]);
+  }, [isOpen, selectedHostel, selectedBlock]);
 
   const handleMcpRestaurantSearch = async (searchQuery: string) => {
     setIsSearchingMcp(true);
@@ -102,17 +118,21 @@ export function CreatePoolModal({ isOpen, onClose }: CreatePoolModalProps) {
     e.preventDefault();
     setErrorMsg(null);
 
+    const gateId =
+      hostelType === "girls" ? SECE_GIRLS_HOSTEL_ID : SECE_BOYS_HOSTEL_ID;
+    const dropPoint = formatHostelDropPoint(hostelType, blockCode);
+
     const parsed = createPoolSchema.safeParse({
       title,
       vibeTag,
-      campusId: selectedCampus.id,
+      campusId: SECE_CAMPUS.id,
       gateId,
       restaurantId: selectedRestaurantId,
       durationMinutes,
       targetParticipants: 6,
       captainId: student.id,
       captainName: student.name,
-      captainHostelBlock: student.hostelBlock,
+      captainHostelBlock: dropPoint,
     });
 
     if (!parsed.success) {
@@ -158,25 +178,48 @@ export function CreatePoolModal({ isOpen, onClose }: CreatePoolModalProps) {
           />
         </div>
 
-        {/* Hostel Gate & Duration */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {/* Hostel (Boys/Girls), Block (A-F) & Duration */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
             <label className="mb-1 block text-xs font-bold text-[#1B1E24]">
-              Drop Gate
+              Hostel
             </label>
             <div className="relative">
-              <MapPin className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#FC8019]" />
+              <MapPin className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#FF5200]" />
               <select
-                value={gateId}
-                onChange={(e) => setGateId(e.target.value)}
-                className="w-full rounded-xl border border-[#ECE7E2] bg-white py-2 pl-9 pr-3 text-xs font-semibold text-[#1B1E24] focus:border-[#FC8019] focus:outline-none"
+                value={hostelType}
+                onChange={(e) => setHostelType(e.target.value as HostelType)}
+                className="w-full appearance-none rounded-xl border border-[#ECE7E2] bg-white py-2 pl-9 pr-8 text-xs font-semibold text-[#1B1E24] focus:border-[#FF5200] focus:outline-none cursor-pointer"
               >
-                {selectedCampus.gates.map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.name}
+                <option value="boys">Boys Hostel</option>
+                <option value="girls">Girls Hostel</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 text-[#535665]" />
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="create-pool-block-select"
+              className="mb-1 block text-xs font-bold text-[#1B1E24]"
+            >
+              Block (A–F)
+            </label>
+            <div className="relative">
+              <Building2 className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#FF5200]" />
+              <select
+                id="create-pool-block-select"
+                value={blockCode}
+                onChange={(e) => setBlockCode(e.target.value as HostelBlock)}
+                className="w-full appearance-none rounded-xl border border-[#ECE7E2] bg-white py-2 pl-9 pr-8 text-xs font-semibold text-[#1B1E24] focus:border-[#FF5200] focus:outline-none cursor-pointer"
+              >
+                {HOSTEL_BLOCKS.map((block) => (
+                  <option key={block} value={block}>
+                    Block {block}
                   </option>
                 ))}
               </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 text-[#535665]" />
             </div>
           </div>
 
@@ -193,7 +236,7 @@ export function CreatePoolModal({ isOpen, onClose }: CreatePoolModalProps) {
                   className={cn(
                     "inline-flex items-center justify-center gap-1 rounded-xl border py-2 text-xs font-bold transition cursor-pointer",
                     durationMinutes === mins
-                      ? "border-[#FC8019] bg-[#FFF1E6] text-[#D86304]"
+                      ? "border-[#FF5200] bg-[#FFF1E6] text-[#D86304]"
                       : "border-[#ECE7E2] bg-white text-[#535665]"
                   )}
                 >

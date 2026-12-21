@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Cpu, Plus, RefreshCw, Sparkles } from "lucide-react";
+import type { HostelBlock } from "@/types/campus";
 import { useCampus } from "@/context/CampusContext";
 import { useSwiggyMcp } from "@/context/McpTraceContext";
 import { usePoolStore } from "@/context/PoolContext";
@@ -22,6 +23,9 @@ export default function PoolDropPage() {
   const { pools } = usePoolStore();
 
   const [selectedGateFilter, setSelectedGateFilter] = useState<string>("all");
+  const [selectedBlockFilter, setSelectedBlockFilter] = useState<
+    "all" | HostelBlock
+  >("all");
   const [selectedVibeFilter, setSelectedVibeFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<PoolStatusFilter>("all");
   const [isCreateOpen, setCreateOpen] = useState(false);
@@ -35,6 +39,16 @@ export default function PoolDropPage() {
         pool.gateId !== selectedGateFilter
       ) {
         return false;
+      }
+      if (selectedBlockFilter !== "all") {
+        const blockToken = `block ${selectedBlockFilter.toLowerCase()}`;
+        const matchesGate = pool.gateName.toLowerCase().includes(blockToken);
+        const matchesParticipant = pool.participants.some((p) =>
+          p.hostelBlock.toLowerCase().includes(blockToken)
+        );
+        if (!matchesGate && !matchesParticipant) {
+          return false;
+        }
       }
       if (
         selectedVibeFilter !== "all" &&
@@ -50,7 +64,13 @@ export default function PoolDropPage() {
       }
       return true;
     });
-  }, [pools, selectedGateFilter, selectedVibeFilter, statusFilter]);
+  }, [
+    pools,
+    selectedGateFilter,
+    selectedBlockFilter,
+    selectedVibeFilter,
+    statusFilter,
+  ]);
 
   const handleSyncNearbyViaMcp = async () => {
     setIsSyncingNearby(true);
@@ -147,6 +167,8 @@ export default function PoolDropPage() {
         pools={pools}
         selectedGateFilter={selectedGateFilter}
         onGateFilterChange={setSelectedGateFilter}
+        selectedBlockFilter={selectedBlockFilter}
+        onBlockFilterChange={setSelectedBlockFilter}
         selectedVibeFilter={selectedVibeFilter}
         onVibeFilterChange={setSelectedVibeFilter}
         statusFilter={statusFilter}
@@ -171,6 +193,7 @@ export default function PoolDropPage() {
               size="sm"
               onClick={() => {
                 setSelectedGateFilter("all");
+                setSelectedBlockFilter("all");
                 setSelectedVibeFilter("all");
                 setStatusFilter("all");
               }}
