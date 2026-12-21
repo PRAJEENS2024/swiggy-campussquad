@@ -1,9 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { registerSchema } from "@/lib/schemas/auth-schemas";
 import { enforceCsrfAndRateLimit } from "@/lib/security/auth-guard";
-import { toSafeErrorMessage } from "@/lib/security/sanitize";
-import { issueRotatedAuthSession } from "@/lib/security/session";
-import { createUser } from "@/lib/security/user-store";
+import { sanitizeEmail, toSafeErrorMessage } from "@/lib/security/sanitize";
+import { issueRotatedAuthSession } from "@/lib/auth/session";
+import {
+  createUserRecord,
+  findUserByEmailWithVault,
+  saveRegisteredUserToVault,
+  toPublicUser,
+} from "@/lib/auth/user-store";
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, private",
+};
 
 export async function POST(req: NextRequest) {
   const blocked = enforceCsrfAndRateLimit(
@@ -13,7 +22,10 @@ export async function POST(req: NextRequest) {
     60_000,
     true
   );
-  if (blocked) return blocked;
+  if (blocked) {
+    blocked.headers.set("Cache-Control", NO_STORE_HEADERS["Cache-Control"]);
+    return blocked;
+  }
 
   try {
     const body = await req.json().catch(() => null);
@@ -21,18 +33,36 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) {
       return NextResponse.json(
         {
-          error: parsed.error.issues[0]?.message ?? "Invalid registration details.",
+          error:
+            parsed.error.issues[0]?.message ?? "Invalid registration details.",
           code: "VALIDATION_ERROR",
           issues: parsed.error.issues.map((i) => ({
             field: i.path.join("."),
             message: i.message,
           })),
         },
-        { status: 400 }
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
-    const user = createUser(parsed.data);
+    const normalizedEmail = sanitizeEmail(parsed.data.email);
+    const existing = await findUserByEmailWithVault(normalizedEmail);
+    if (existing) {
+      return NextResponse.json(
+        {
+          error: "An account with this campus email already exists.",
+          code: "EMAIL_EXISTS",
+        },
+        { status: 409, headers: NO_STORE_HEADERS }
+      );
+    }
+
+    const record = createUserRecord({
+      ...parsed.data,
+      email: normalizedEmail,
+    });
+    await saveRegisteredUserToVault(record);
+    const user = toPublicUser(record);
     const session = await issueRotatedAuthSession(user);
 
     return NextResponse.json(
@@ -44,7 +74,7 @@ export async function POST(req: NextRequest) {
           expiresAtMs: session.expiresAtMs,
         },
       },
-      { status: 201 }
+      { status: 201, headers: NO_STORE_HEADERS }
     );
   } catch (err) {
     if (err instanceof Error && err.message === "EMAIL_EXISTS") {
@@ -53,7 +83,7 @@ export async function POST(req: NextRequest) {
           error: "An account with this campus email already exists.",
           code: "EMAIL_EXISTS",
         },
-        { status: 409 }
+        { status: 409, headers: NO_STORE_HEADERS }
       );
     }
 
@@ -62,7 +92,7 @@ export async function POST(req: NextRequest) {
         error: toSafeErrorMessage(err, "Unable to register account right now."),
         code: "REGISTER_ERROR",
       },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }
