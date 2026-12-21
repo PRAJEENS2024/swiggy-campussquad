@@ -11,7 +11,7 @@ export const RESTAURANTS: RestaurantSummary[] = [
     priceForTwoINR: 540,
     discountBadge: "FLAT ₹150 OFF on ₹699+ Pool",
     isDineoutPartner: false,
-    campusIds: ["iitb", "vit", "bits-pilani", "nitt"],
+    campusIds: ["sece-coimbatore"],
     menu: [
       {
         id: "m-beh-1",
@@ -60,7 +60,7 @@ export const RESTAURANTS: RestaurantSummary[] = [
     dineoutOfferText: "Flat 20% off total bill + Free Pepsi Pitchers for 6+",
     groupSeatingMax: 12,
     vibeTags: ["budget-chill", "late-night-hangout"],
-    campusIds: ["iitb", "vit", "nitt"],
+    campusIds: ["sece-coimbatore"],
     menu: [
       {
         id: "m-wow-1",
@@ -106,7 +106,7 @@ export const RESTAURANTS: RestaurantSummary[] = [
     priceForTwoINR: 380,
     discountBadge: "BUY 3 GET ₹120 OFF in Batch",
     isDineoutPartner: false,
-    campusIds: ["iitb", "vit", "bits-pilani", "nitt"],
+    campusIds: ["sece-coimbatore"],
     menu: [
       {
         id: "m-faa-1",
@@ -155,7 +155,7 @@ export const RESTAURANTS: RestaurantSummary[] = [
     dineoutOfferText: "25% off Midnight Squad Platters (10 PM – 2 AM)",
     groupSeatingMax: 14,
     vibeTags: ["late-night-hangout", "budget-chill"],
-    campusIds: ["iitb", "vit", "bits-pilani", "nitt"],
+    campusIds: ["sece-coimbatore"],
     menu: [
       {
         id: "m-cha-1",
@@ -203,7 +203,7 @@ export const RESTAURANTS: RestaurantSummary[] = [
     dineoutOfferText: "30% off Squad Dining + Unlimited Mocktail Upgrade",
     groupSeatingMax: 16,
     vibeTags: ["birthday-bash", "post-exam-treat", "club-farewell"],
-    campusIds: ["iitb", "vit", "bits-pilani", "nitt"],
+    campusIds: ["sece-coimbatore"],
     menu: [
       {
         id: "m-ove-1",
@@ -242,7 +242,7 @@ export const RESTAURANTS: RestaurantSummary[] = [
     dineoutOfferText: "Flat 35% off via Swiggy Dineout + Zero Cover Charge",
     groupSeatingMax: 24,
     vibeTags: ["post-exam-treat", "birthday-bash", "club-farewell"],
-    campusIds: ["iitb", "vit", "bits-pilani", "nitt"],
+    campusIds: ["sece-coimbatore"],
     menu: [
       {
         id: "m-cou-1",
